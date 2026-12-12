@@ -5,5 +5,26 @@
 [node name="SoundBus" type="Node" unique_id=966433901]
 script = ExtResource("1_4k06p")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=341655539]
+[node name="SFX" type="Node" parent="." unique_id=645842299]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=341655539]
+bus = &"SFX"
+playback_type = 1
+
+[node name="Music" type="Node" parent="." unique_id=1859014257]
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="Music" unique_id=353295889]
+bus = &"Music"
+playback_type = 1
+
+[node name="UI SFX" type="Node" parent="." unique_id=971032365]
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="UI SFX" unique_id=1901458296]
+bus = &"UI SFX"
+playback_type = 1
+
+[node name="Misc" type="Node" parent="." unique_id=1511015678]
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="Misc" unique_id=638034693]
+bus = &"Misc"
 playback_type = 1
