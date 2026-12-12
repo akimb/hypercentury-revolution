@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://baxwx7bg8qykn"]
+
+[ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
+[ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
+size = Vector3(0.30055237, 0.034942627, 1.0020142)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k672g"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
+albedo_color = Color(1, 0, 1, 1)
+
+[node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("ray_correctors")]
+motion_mode = 1
+wall_min_slide_angle = 0.0
+floor_stop_on_slope = false
+floor_block_on_wall = false
+floor_max_angle = 1.4503686
+floor_snap_length = 0.3
+script = ExtResource("1_qnw3k")
+ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
+ride_height = 0.2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
+smoothing_angle = 0.0
+size = Vector3(0.29785156, 0.03463745, 1)
+
+[node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, 0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastFront" type="RayCast3D" parent="." unique_id=1387842521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, -0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastBack2" type="RayCast3D" parent="." unique_id=1350636170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, 0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastFront2" type="RayCast3D" parent="." unique_id=86377661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, -0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1476795201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004348755, 0.0017852783, 0.00015258789)
+shape = SubResource("BoxShape3D_eqiye")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=2095325600 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.056011)
+top_level = true
+script = ExtResource("2_ud3an")
+target = NodePath("..")
+shoulder_offset = 0.3
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=551409217]
+shape = SubResource("SphereShape3D_k672g")
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=561666921]
+current = true
+
+[node name="LeftCorrector" type="RayCast3D" parent="." unique_id=626190353]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="RightCorrector" type="RayCast3D" parent="." unique_id=999596195]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="ForwardCorrector" type="RayCast3D" parent="." unique_id=858392643]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.40918636, 0)
+target_position = Vector3(0, -0.6, 0)
+
+[node name="BackwardCorrector" type="RayCast3D" parent="." unique_id=1157381251]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.40918636, 0)
+
+[node name="UpCorrector" type="RayCast3D" parent="." unique_id=1242062414]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.40918636, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1657148989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11261204, -0.41326147)
+radius = 0.1
+material = SubResource("StandardMaterial3D_map7a")

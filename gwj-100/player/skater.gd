@@ -2,12 +2,16 @@ extends CharacterBody3D
 
 const GRAVITY := 9.8
 
+@export var ray_correctors: Array[RayCast3D] = []
 
-
+@export var jump_velocity := 5.0
+@export var maximum_air_time := 0.25
 @export var lean_speed := 6.0
 @export var turn_rate_slow := 2.5
 @export var turn_rate_fast := 1.0
 @export var top_speed := 25.0
+@export var decelerate_speed := 25.0
+@export var bump_speed := 5.0
 @export var grip := 10.0
 @export var visual_lean_deg := 20.0
 
@@ -26,20 +30,46 @@ var ground_normal := Vector3.UP
 var was_grounded = true
 var last_steep_normal := Vector3.ZERO
 var steep_timer := 0.0
-
+var not_all_rays_colliding : bool = false
 var last_raw_normal := Vector3.UP
+var jump_timer := 0.0
+var reset_basis = Basis.IDENTITY
+var camera_hold := false
+var mouse_vis_toggle := false
+var left_perspective : bool = false
+var swap_tween: Tween
 
-@onready var rays: Array[RayCast3D] = [$RayCastBack, $RayCastFront]
+@onready var rays: Array[RayCast3D] = [
+	$RayCastBack, 
+	$RayCastFront, 
+	$RayCastBack2, 
+	$RayCastFront2
+]
+@onready var forward_corrector: RayCast3D = $ForwardCorrector
 
 func _ready() -> void:
-	pass
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		mouse_vis_toggle = !mouse_vis_toggle
+		
+		if mouse_vis_toggle:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta):
+	if reset_orientation():
+		return
+	
+	handle_front_crash()
 	
 	var sum := Vector3.ZERO
 	var hits := 0
 	var vert_launching := steep_timer > 0.0 and velocity.y > 0.0
-
+	
+	not_all_rays_colliding = false
 	for ray in rays:
 		if ray.is_colliding():
 			var n := ray.get_collision_normal()
@@ -50,10 +80,15 @@ func _physics_process(delta):
 				var weight = 1.0 / max(dist, 0.05)
 				sum += n * weight
 				hits += 1
+		else:
+			not_all_rays_colliding = true
 				
 	var forward := -global_basis.z
-	var grounded = hits > 0
+	jump_timer -= delta
 	steep_timer -= delta
+	
+	var grounded = hits > 0 and jump_timer <= 0.0
+	
 	if grounded:
 		was_grounded = true
 		var target := sum.normalized()
@@ -75,19 +110,18 @@ func _physics_process(delta):
 			global_position += vert_dir * 0.01
 	
 	if vert_air:
-		print(vert_dir)
-		print(self.basis)
 		velocity -= vert_dir * velocity.dot(vert_dir)
-		#var drift := velocity.dot(vert_dir)
-		#if drift < 0.0:
-		#	velocity -= vert_dir * drift
-		#velocity += vert_dir * vert_pull * delta
 	
 	if grounded:
 		if Input.is_action_pressed("forward"):
 			velocity += forward * delta * 3.0
 		if Input.is_action_pressed("backward"):
 			velocity -= forward * delta * 3.0
+	
+	if grounded and Input.is_action_just_pressed("jump"):
+		velocity.y = maxf(velocity.y, 0.0) + jump_velocity
+		grounded = false
+		jump_timer = maximum_air_time
 	
 	if !grounded:
 		velocity.y -= GRAVITY * delta
@@ -96,6 +130,7 @@ func _physics_process(delta):
 
 		var g := Vector3.DOWN * GRAVITY
 		velocity += (g - ground_normal * g.dot(ground_normal)) * delta
+		
 	
 	if grounded:
 		steer(delta)
@@ -103,7 +138,6 @@ func _physics_process(delta):
 	snap_to_ground(grounded)
 	
 	velocity *= 1.0 - 0.1 * delta
-	
 
 func steer(delta: float) -> void:
 
@@ -156,3 +190,44 @@ func snap_to_ground(grounded:bool) -> void:
 		return
 
 	move_and_collide(-global_basis.y * gap)
+
+func reset_orientation() -> bool:
+	
+	if not not_all_rays_colliding or global_basis.y.dot(Vector3.UP) > 0.99:
+		return false
+	
+	for ray in ray_correctors:
+		ray.force_raycast_update()
+		if ray.is_colliding():
+			velocity.x = move_toward(velocity.x, 0, decelerate_speed)
+			velocity.z = move_toward(velocity.z, 0, decelerate_speed)
+			global_basis.x = reset_basis.x
+			global_basis.y = reset_basis.y
+			ground_normal = Vector3.UP
+			vert_air = false
+			was_grounded = false
+			steep_timer = 0.0
+			jump_timer = 0.0
+			lean = 0.0
+			return true
+	
+	return false
+
+func handle_front_crash() -> void:
+	
+	var forward := -global_basis.z
+	if velocity.dot(forward) > 0.5:
+		camera_hold = false
+	
+	forward_corrector.force_raycast_update()
+	if not forward_corrector.is_colliding():
+		return
+	
+	var n := forward_corrector.get_collision_normal()
+	if n.dot(global_basis.y) > 0.3:
+		return
+	if velocity.dot(forward) <= 0.1:
+		return
+	
+	velocity = -forward * bump_speed
+	camera_hold = true

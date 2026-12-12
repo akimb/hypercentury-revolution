@@ -104,10 +104,10 @@ mesh = SubResource("BoxMesh_qjkh3")
 [node name="Camera Rotation" type="Node3D" parent="." unique_id=1907786503]
 
 [node name="Left Alignment" type="Marker3D" parent="Camera Rotation" unique_id=297906055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.889, 2.44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.889, 2)
 
 [node name="Right Alignment" type="Marker3D" parent="Camera Rotation" unique_id=771060279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.889, 2.44)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.889, 2)
 
 [node name="Camera Tilt" type="Node3D" parent="." unique_id=1688429863]
 

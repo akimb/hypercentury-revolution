@@ -42,25 +42,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	var n := Vector3.ZERO
-	if front_ray.is_colliding():
-		n += front_ray.get_collision_normal()
-	if back_ray.is_colliding():
-		n += back_ray.get_collision_normal()
-
-	if n.is_zero_approx():
-		n = Vector3.UP
-	else:
-		n = n.normalized()
-	
-	var xform = align_with_y(global_transform, n)
-	global_transform = global_transform.interpolate_with(xform, 12.0 * delta)
-
-func align_with_y(xform, new_y):
-	xform.basis.y = new_y
-	xform.basis.x = -xform.basis.z.cross(new_y)
-	xform.basis = xform.basis.orthonormalized()
-	return xform
+#	var n := Vector3.ZERO
+#	if front_ray.is_colliding():
+#		n += front_ray.get_collision_normal()
+#	if back_ray.is_colliding():
+#		n += back_ray.get_collision_normal()
+#
+#	if n.is_zero_approx():
+#		n = Vector3.UP
+#	else:
+#		n = n.normalized()
+#	
+#	var xform = align_with_y(global_transform, n)
+#	global_transform = global_transform.interpolate_with(xform, 12.0 * delta)
+#
+#func align_with_y(xform, new_y):
+#	xform.basis.y = new_y
+#	xform.basis.x = -xform.basis.z.cross(new_y)
+#	xform.basis = xform.basis.orthonormalized()
+#	return xform
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c1efcsgxhs1hf"]
 
-[ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://SkateControllerTest/skater.tscn" id="1_map7a"]
+[ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="1_map7a"]
 [ext_resource type="Texture2D" uid="uid://c3xqopq1b5wb2" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Dark/texture_02.png" id="2_vclie"]
 [ext_resource type="Texture2D" uid="uid://ccebst4h2etim" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Orange/texture_02.png" id="3_ec35o"]
 [ext_resource type="Texture2D" uid="uid://b11463ufacu8q" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Red/texture_02.png" id="4_2sa8c"]
