@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://6m5w4276usji"]
+
+[ext_resource type="Script" uid="uid://b6udfva6em23e" path="res://weapons/weapon_base.gd" id="1_7e6sf"]
+
+[node name="Weapon Base" type="Node3D" unique_id=1448404196]
+script = ExtResource("1_7e6sf")
+
+[node name="Weapon Raycast" type="RayCast3D" parent="." unique_id=1570971500]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -10, 0)
