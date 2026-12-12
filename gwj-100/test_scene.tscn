@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b5faj1cj1t670"]
 
+[ext_resource type="PackedScene" uid="uid://3tsuq4bokfms" path="res://player/player.tscn" id="1_uhqqe"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coq8p"]
 albedo_color = Color(0.16685283, 0.16685283, 0.16685283, 1)
 
@@ -35,3 +37,6 @@ shape = SubResource("BoxShape3D_uhqqe")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1568412004]
 environment = SubResource("Environment_ia1lp")
+
+[node name="Player" parent="." unique_id=730601314 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.726836, 1.4032813, 2.3206933)
