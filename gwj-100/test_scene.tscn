@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b5faj1cj1t670"]
 
+[ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_2nij2"]
 [ext_resource type="PackedScene" uid="uid://3tsuq4bokfms" path="res://player/player.tscn" id="1_uhqqe"]
 [ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="2_sasra"]
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="3_coq8p"]
@@ -15,19 +16,34 @@ size = Vector3(40, 1, 40)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uhqqe"]
 size = Vector3(40, 1, 40)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sasra"]
+[sub_resource type="Gradient" id="Gradient_coq8p"]
+colors = PackedColorArray(0.12857676, 0.12253917, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8pr8v"]
+gradient = SubResource("Gradient_coq8p")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7cbxl"]
+panorama = ExtResource("1_2nij2")
 
 [sub_resource type="Sky" id="Sky_6adnx"]
-sky_material = SubResource("ProceduralSkyMaterial_sasra")
+sky_material = SubResource("PanoramaSkyMaterial_7cbxl")
 
 [sub_resource type="Environment" id="Environment_ia1lp"]
 background_mode = 2
 sky = SubResource("Sky_6adnx")
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.25
+adjustment_enabled = true
+adjustment_contrast = 1.2
+adjustment_saturation = 0.7
+adjustment_color_correction = SubResource("GradientTexture1D_8pr8v")
 
 [node name="Test Scene" type="Node3D" unique_id=253676151]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1748407171]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.8660254, -0.43301278, 0.24999999, 0.4869154, -0.84401035, 0.22485515, 0.11363745, 0.31645918, 0.94177496, 0, 0, 0)
 shadow_enabled = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2127152919]
@@ -47,10 +63,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.726836, 1.4032813, 2.32069
 [node name="Wedge" type="CSGPolygon3D" parent="." unique_id=1599685378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.50328124, 3)
 use_collision = true
-polygon = PackedVector2Array(0, 0, 2, 1, 2, 0)
+polygon = PackedVector2Array(0, 0, 3, 1.4967188, 3, 0)
 depth = 2.0
 material = ExtResource("2_sasra")
 script = ExtResource("3_coq8p")
+size = Vector3(3, 1.4967188, 2)
 
 [node name="CurvedWall" type="CSGPolygon3D" parent="." unique_id=1024056437]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2, 3.503281, 0)
