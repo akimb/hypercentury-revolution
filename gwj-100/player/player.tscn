@@ -3,18 +3,72 @@
 [ext_resource type="Script" uid="uid://cal3pf4c3tt1o" path="res://player/player.gd" id="1_qjkh3"]
 [ext_resource type="Script" uid="uid://dau0lr5hqttk3" path="res://player/crosshair.gd" id="2_rkbax"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8pr8v"]
+next_pass = SubResource("StandardMaterial3D_rkbax")
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
 [sub_resource type="BoxMesh" id="BoxMesh_kqu6x"]
+material = SubResource("StandardMaterial3D_8pr8v")
 size = Vector3(0.8, 0.2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kqu6x"]
 size = Vector3(0.8, 0.2, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1dw6"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yw30f"]
+next_pass = SubResource("StandardMaterial3D_g1dw6")
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_oul6g"]
+material = SubResource("StandardMaterial3D_yw30f")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oul6g"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6k8r"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
+next_pass = SubResource("StandardMaterial3D_g6k8r")
 albedo_color = Color(1, 0, 0, 1)
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
 
 [sub_resource type="BoxMesh" id="BoxMesh_qjkh3"]
 material = SubResource("StandardMaterial3D_qjkh3")
