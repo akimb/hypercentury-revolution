@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bmcp5c0v5k1yg"]
+
+[ext_resource type="Script" uid="uid://blnqdrdjd6yxa" path="res://globals/sound_bus.gd" id="1_4k06p"]
+
+[node name="SoundBus" type="Node" unique_id=966433901]
+script = ExtResource("1_4k06p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=341655539]
+playback_type = 1
