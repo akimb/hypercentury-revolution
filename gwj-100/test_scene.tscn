@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://b5faj1cj1t670"]
 
 [ext_resource type="PackedScene" uid="uid://3tsuq4bokfms" path="res://player/player.tscn" id="1_uhqqe"]
+[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="2_sasra"]
+[ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="3_coq8p"]
+[ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="4_coq8p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coq8p"]
 albedo_color = Color(0.16685283, 0.16685283, 0.16685283, 1)
@@ -40,3 +43,21 @@ environment = SubResource("Environment_ia1lp")
 
 [node name="Player" parent="." unique_id=730601314 instance=ExtResource("1_uhqqe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.726836, 1.4032813, 2.3206933)
+
+[node name="Wedge" type="CSGPolygon3D" parent="." unique_id=1599685378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.50328124, 3)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 2, 1, 2, 0)
+depth = 2.0
+material = ExtResource("2_sasra")
+script = ExtResource("3_coq8p")
+
+[node name="CurvedWall" type="CSGPolygon3D" parent="." unique_id=1024056437]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2, 3.503281, 0)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 3, 3.25, 3, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("2_sasra")
+script = ExtResource("4_coq8p")
