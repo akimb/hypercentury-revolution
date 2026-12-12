@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b1yhaocy2ecip"]
+
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="1_yd3jn"]
+
+[resource]
+Button/font_sizes/font_size = 48
+Button/fonts/font = ExtResource("1_yd3jn")

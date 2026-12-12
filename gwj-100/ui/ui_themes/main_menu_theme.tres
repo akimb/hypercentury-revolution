@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://y5nnl486vvka"]
+
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="1_ttrje"]
+
+[resource]
+RichTextLabel/colors/default_color = Color(0, 0.8737586, 0.9810056, 1)
+RichTextLabel/font_sizes/normal_font_size = 100
+RichTextLabel/fonts/normal_font = ExtResource("1_ttrje")
