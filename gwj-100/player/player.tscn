@@ -37,15 +37,11 @@ mesh = SubResource("CapsuleMesh_oul6g")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.921, 0)
 shape = SubResource("CapsuleShape3D_oul6g")
 
-[node name="Alignment Raycast Group" type="Node3D" parent="." unique_id=579374822]
+[node name="Front Ray" type="RayCast3D" parent="." unique_id=1856226053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2928472)
 
-[node name="Alignment Raycast" type="RayCast3D" parent="Alignment Raycast Group" unique_id=1471788461]
-
-[node name="Alignment Raycast2" type="RayCast3D" parent="Alignment Raycast Group" unique_id=1856226053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-
-[node name="Alignment Raycast3" type="RayCast3D" parent="Alignment Raycast Group" unique_id=1297992525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+[node name="Back Ray" type="RayCast3D" parent="." unique_id=1297992525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5201728)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=842821721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3795741, -0.31311393)

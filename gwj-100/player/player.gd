@@ -2,13 +2,15 @@ extends CharacterBody3D
 
 @export var mouse_sensitivity := 0.005
 
-@export var speed := 5.0
+@export var speed := 15.0
 @export var jump_velocity := 5.0
 
 @onready var camera_rotation: Node3D = $"Camera Rotation"
 @onready var camera_tilt: Node3D = $"Camera Tilt"
 @onready var left_alignment: Marker3D = $"Camera Rotation/Left Alignment"
 @onready var right_alignment: Marker3D = $"Camera Rotation/Right Alignment"
+@onready var front_ray: RayCast3D = $"Front Ray"
+@onready var back_ray: RayCast3D = $"Back Ray"
 
 var mouse_motion := Vector2.ZERO
 var mouse_vis_toggle : bool = false
@@ -39,6 +41,26 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed / 2.0)
 
 	move_and_slide()
+	
+	var n := Vector3.ZERO
+	if front_ray.is_colliding():
+		n += front_ray.get_collision_normal()
+	if back_ray.is_colliding():
+		n += back_ray.get_collision_normal()
+
+	if n.is_zero_approx():
+		n = Vector3.UP
+	else:
+		n = n.normalized()
+	
+	var xform = align_with_y(global_transform, n)
+	global_transform = global_transform.interpolate_with(xform, 12.0 * delta)
+
+func align_with_y(xform, new_y):
+	xform.basis.y = new_y
+	xform.basis.x = -xform.basis.z.cross(new_y)
+	xform.basis = xform.basis.orthonormalized()
+	return xform
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
