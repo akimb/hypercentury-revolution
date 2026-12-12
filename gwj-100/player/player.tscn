@@ -82,3 +82,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_rkbax")
+
+[node name="Weapon Positioner" type="Node3D" parent="." unique_id=1600179346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5754384, 0.9412186, -0.38280705)
