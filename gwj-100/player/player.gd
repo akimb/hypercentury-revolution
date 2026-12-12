@@ -96,7 +96,7 @@ func handle_camera_rotation() -> void:
 	camera_rotation.rotate_x(mouse_motion.y)
 	camera_rotation.rotation_degrees.x = clampf(
 		camera_rotation.rotation_degrees.x, 
-		-90.0, 
-		90.0
+		-30.0, 
+		30.0
 	)
 	mouse_motion = Vector2.ZERO
