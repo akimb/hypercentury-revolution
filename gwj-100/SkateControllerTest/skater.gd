@@ -1,0 +1,158 @@
+extends CharacterBody3D
+
+const GRAVITY := 9.8
+
+
+
+@export var lean_speed := 6.0
+@export var turn_rate_slow := 2.5
+@export var turn_rate_fast := 1.0
+@export var top_speed := 25.0
+@export var grip := 10.0
+@export var visual_lean_deg := 20.0
+
+@export var vert_pull := 0 
+
+@export var ride_height := 0.1 
+@export var snap_distance := 0.3
+
+@export var stick_angle_slow := 35.0
+@export var stick_angle_fast := 8.0
+
+var vert_air := false
+var vert_dir := Vector3.ZERO      
+var lean := 0.0
+var ground_normal := Vector3.UP
+var was_grounded = true
+var last_steep_normal := Vector3.ZERO
+var steep_timer := 0.0
+
+var last_raw_normal := Vector3.UP
+
+@onready var rays: Array[RayCast3D] = [$RayCastBack, $RayCastFront]
+
+func _ready() -> void:
+	pass
+
+func _physics_process(delta):
+	
+	var sum := Vector3.ZERO
+	var hits := 0
+	var vert_launching := steep_timer > 0.0 and velocity.y > 0.0
+
+	for ray in rays:
+		if ray.is_colliding():
+			var n := ray.get_collision_normal()
+			if (vert_launching or vert_air) and n.y > 0.5:
+				continue
+			if n.dot(global_basis.y) > 0.4:
+				var dist := ray.global_position.distance_to(ray.get_collision_point())
+				var weight = 1.0 / max(dist, 0.05)
+				sum += n * weight
+				hits += 1
+				
+	var forward := -global_basis.z
+	var grounded = hits > 0
+	steep_timer -= delta
+	if grounded:
+		was_grounded = true
+		var target := sum.normalized()
+		last_raw_normal = target
+		if target.y < 0.25:
+			last_steep_normal = target
+			steep_timer = 0.25
+		ground_normal = ground_normal.lerp(target, 1.0 - exp(-15.0 * delta)).normalized()
+		forward = (forward - ground_normal * forward.dot(ground_normal)).normalized()
+		global_basis = Basis.looking_at(forward, ground_normal)
+		vert_air = false
+		
+
+	elif was_grounded:
+		was_grounded = false
+		if steep_timer > 0.0 and velocity.y > 0.0:
+			vert_air = true
+			vert_dir = Vector3(last_steep_normal.x, 0.0, last_steep_normal.z).normalized()
+			global_position += vert_dir * 0.01
+	
+	if vert_air:
+		print(vert_dir)
+		print(self.basis)
+		velocity -= vert_dir * velocity.dot(vert_dir)
+		#var drift := velocity.dot(vert_dir)
+		#if drift < 0.0:
+		#	velocity -= vert_dir * drift
+		#velocity += vert_dir * vert_pull * delta
+	
+	if grounded:
+		if Input.is_action_pressed("forward"):
+			velocity += forward * delta * 3.0
+		if Input.is_action_pressed("backward"):
+			velocity -= forward * delta * 3.0
+	
+	if !grounded:
+		velocity.y -= GRAVITY * delta
+	else:
+		velocity -= ground_normal * velocity.dot(ground_normal)
+
+		var g := Vector3.DOWN * GRAVITY
+		velocity += (g - ground_normal * g.dot(ground_normal)) * delta
+	
+	if grounded:
+		steer(delta)
+	move_and_slide()
+	snap_to_ground(grounded)
+	
+	velocity *= 1.0 - 0.1 * delta
+	
+
+func steer(delta: float) -> void:
+
+	var input := Input.get_axis("right", "left")
+	lean = lerp(lean, input, 1.0 - exp(-lean_speed * delta))
+
+
+	var forward := -global_basis.z
+	var speed := absf(velocity.dot(forward))
+	var speed_t := clampf(speed / top_speed, 0.0, 1.0)
+	var turn_rate := lerpf(turn_rate_slow, turn_rate_fast, speed_t)
+	var can_turn := clampf(speed / 1.5, 0.0, 1.0)
+	var angle := lean * turn_rate * can_turn * delta
+
+	var rot := Basis(ground_normal.normalized(), angle)
+	global_basis = rot * global_basis
+	velocity = rot * velocity
+
+
+	var side := global_basis.x
+	velocity -= side * velocity.dot(side) * (1.0 - exp(-grip * delta))
+
+	$CSGBox3D.rotation.z = lean * deg_to_rad(visual_lean_deg)
+
+func snap_to_ground(grounded:bool) -> void:
+	if not grounded or velocity.dot(ground_normal) > 0.5:
+		return
+
+	if steep_timer > 0.0 and velocity.y > 0.0:
+		return 
+	var closest := INF
+	var new_normal := ground_normal
+	for ray in rays:
+		ray.force_raycast_update()
+		if ray.is_colliding():
+			var d := ray.global_position.distance_to(ray.get_collision_point())
+			if d < closest:
+				closest = d
+				new_normal = ray.get_collision_normal()
+
+	var gap := closest - ride_height
+	if gap <= 0.001 or gap >= snap_distance:
+		return
+
+
+	var bend := rad_to_deg(ground_normal.angle_to(new_normal))
+	var speed_t := clampf(velocity.length() / top_speed, 0.0, 1.0)
+	var max_bend := lerpf(stick_angle_slow, stick_angle_fast, speed_t)
+	if bend > max_bend:
+		return
+
+	move_and_collide(-global_basis.y * gap)
