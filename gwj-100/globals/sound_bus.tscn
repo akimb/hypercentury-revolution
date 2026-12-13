@@ -1,13 +1,28 @@
 [gd_scene format=3 uid="uid://bmcp5c0v5k1yg"]
 
 [ext_resource type="Script" uid="uid://blnqdrdjd6yxa" path="res://globals/sound_bus.gd" id="1_4k06p"]
+[ext_resource type="AudioStream" uid="uid://buiakwikofqqh" path="res://sounds/sfx/pistol_sfx.ogg" id="2_8bfin"]
+[ext_resource type="AudioStream" uid="uid://djsttrsvkfy0q" path="res://sounds/sfx/pistol_twirl_sfx.ogg" id="3_drlih"]
+[ext_resource type="AudioStream" uid="uid://dlb7f1pb5wto7" path="res://sounds/sfx/pistol_reload.ogg" id="3_k1f0t"]
 
 [node name="SoundBus" type="Node" unique_id=966433901]
 script = ExtResource("1_4k06p")
 
 [node name="SFX" type="Node" parent="." unique_id=645842299]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=341655539]
+[node name="Pistol" type="AudioStreamPlayer" parent="SFX" unique_id=341655539]
+stream = ExtResource("2_8bfin")
+max_polyphony = 16
+bus = &"SFX"
+playback_type = 1
+
+[node name="Pistol Reload" type="AudioStreamPlayer" parent="SFX" unique_id=1467755454]
+stream = ExtResource("3_k1f0t")
+bus = &"SFX"
+playback_type = 1
+
+[node name="Pistol Twirl" type="AudioStreamPlayer" parent="SFX" unique_id=416008239]
+stream = ExtResource("3_drlih")
 bus = &"SFX"
 playback_type = 1
 
