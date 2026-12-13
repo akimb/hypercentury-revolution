@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="3_coq8p"]
 [ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="4_coq8p"]
 [ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="5_2nij2"]
+[ext_resource type="PackedScene" uid="uid://cacljbmv34g0j" path="res://assets/enemy_assets/enemy_robot.glb" id="6_7cbxl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coq8p"]
 albedo_color = Color(0.16685283, 0.16685283, 0.16685283, 1)
@@ -78,3 +79,8 @@ script = ExtResource("4_coq8p")
 
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("5_2nij2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8405557, 1.5186689, -0.46156216)
+
+[node name="enemy_robot" parent="." unique_id=843395330 instance=ExtResource("6_7cbxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4918494, 0.76774913, -6.1702356)
+
+[editable path="enemy_robot"]
