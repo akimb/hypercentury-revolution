@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c1efcsgxhs1hf"]
 
+[ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_ec35o"]
 [ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="1_map7a"]
 [ext_resource type="Texture2D" uid="uid://c3xqopq1b5wb2" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Dark/texture_02.png" id="2_vclie"]
 [ext_resource type="Texture2D" uid="uid://ccebst4h2etim" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Orange/texture_02.png" id="3_ec35o"]
@@ -7,20 +8,33 @@
 [ext_resource type="Texture2D" uid="uid://blsiaqi46iml8" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Purple/texture_02.png" id="5_wrh5m"]
 [ext_resource type="Texture2D" uid="uid://bxww0vm2terap" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Light/texture_02.png" id="6_iue75"]
 [ext_resource type="Texture2D" uid="uid://cp4150msveumr" path="res://SkateControllerTest/kenney_prototypeTextures/PNG/Green/texture_02.png" id="7_b748a"]
+[ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="8_vclie"]
+[ext_resource type="Material" uid="uid://cexemubyblpra" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="10_wrh5m"]
+[ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="11_iue75"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
-sky_horizon_color = Color(0.66, 0.67, 0.69, 1)
-ground_horizon_color = Color(0.66, 0.67, 0.69, 1)
+[sub_resource type="Gradient" id="Gradient_2sa8c"]
+colors = PackedColorArray(0.12857676, 0.12253917, 0, 1, 1, 1, 1, 1)
 
-[sub_resource type="Sky" id="Sky"]
-sky_material = SubResource("SkyMat")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8pr8v"]
+gradient = SubResource("Gradient_2sa8c")
 
-[sub_resource type="Environment" id="Env"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wrh5m"]
+panorama = ExtResource("1_ec35o")
+
+[sub_resource type="Sky" id="Sky_6adnx"]
+sky_material = SubResource("PanoramaSkyMaterial_wrh5m")
+
+[sub_resource type="Environment" id="Environment_iue75"]
 background_mode = 2
-sky = SubResource("Sky")
-ambient_light_source = 3
-tonemap_mode = 4
+sky = SubResource("Sky_6adnx")
 ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.25
+adjustment_enabled = true
+adjustment_contrast = 1.2
+adjustment_saturation = 0.7
+adjustment_color_correction = SubResource("GradientTexture1D_8pr8v")
 
 [sub_resource type="BoxMesh" id="Mesh_Ground"]
 size = Vector3(120, 1, 120)
@@ -252,11 +266,11 @@ data = PackedVector3Array(27.535633, 2.3589861, -47.97195, 26.898474, 2.3993428,
 
 [node name="Skatepark" type="Node3D" unique_id=567771198]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=400501601]
+environment = SubResource("Environment_iue75")
+
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("1_map7a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.056011)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=278628374]
-environment = SubResource("Env")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=390137950]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 20, 0)
@@ -276,162 +290,231 @@ surface_material_override/0 = SubResource("MatGround")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=2093311762]
 shape = SubResource("Shape_Ground")
 
-[node name="Kickers" type="Node3D" parent="." unique_id=2086346653]
+[node name="Ramp Objects" type="Node3D" parent="." unique_id=744916666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7453583, 0.40933907, 2.4823866)
 
-[node name="KickerSmall" type="MeshInstance3D" parent="Kickers" unique_id=56458612]
+[node name="Kickers" type="Node3D" parent="Ramp Objects" unique_id=2086346653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7453583, -0.40933907, -2.4823866)
+
+[node name="KickerSmall" type="MeshInstance3D" parent="Ramp Objects/Kickers" unique_id=56458612]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 0, 14)
 mesh = SubResource("Mesh_KickerSmall")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Kickers/KickerSmall" unique_id=1555903704]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Kickers/KickerSmall" unique_id=1555903704]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Kickers/KickerSmall/StaticBody3D" unique_id=1783612107]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Kickers/KickerSmall/StaticBody3D" unique_id=1783612107]
 shape = SubResource("Shape_KickerSmall")
 
-[node name="KickerMedium" type="MeshInstance3D" parent="Kickers" unique_id=700095765]
+[node name="KickerMedium" type="MeshInstance3D" parent="Ramp Objects/Kickers" unique_id=700095765]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.25, 0, 14)
 mesh = SubResource("Mesh_KickerMedium")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Kickers/KickerMedium" unique_id=352491992]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Kickers/KickerMedium" unique_id=352491992]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Kickers/KickerMedium/StaticBody3D" unique_id=1636075072]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Kickers/KickerMedium/StaticBody3D" unique_id=1636075072]
 shape = SubResource("Shape_KickerMedium")
 
-[node name="KickerBigCurved" type="MeshInstance3D" parent="Kickers" unique_id=765384279]
+[node name="KickerBigCurved" type="MeshInstance3D" parent="Ramp Objects/Kickers" unique_id=765384279]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.5, 0, 14)
 mesh = SubResource("Mesh_KickerBigCurved")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Kickers/KickerBigCurved" unique_id=1430626224]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Kickers/KickerBigCurved" unique_id=1430626224]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Kickers/KickerBigCurved/StaticBody3D" unique_id=1288271575]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Kickers/KickerBigCurved/StaticBody3D" unique_id=1288271575]
 shape = SubResource("Shape_KickerBigCurved")
 
-[node name="Funbox" type="Node3D" parent="." unique_id=1062710775]
+[node name="Funbox" type="Node3D" parent="Ramp Objects" unique_id=1062710775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7453583, -0.40933907, -2.4823866)
 
-[node name="RampUp" type="MeshInstance3D" parent="Funbox" unique_id=1601149187]
+[node name="RampUp" type="MeshInstance3D" parent="Ramp Objects/Funbox" unique_id=1601149187]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, 2)
 mesh = SubResource("Mesh_RampUp")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Funbox/RampUp" unique_id=1971398685]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Funbox/RampUp" unique_id=1971398685]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Funbox/RampUp/StaticBody3D" unique_id=1863043919]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Funbox/RampUp/StaticBody3D" unique_id=1863043919]
 shape = SubResource("Shape_RampUp")
 
-[node name="RampDown" type="MeshInstance3D" parent="Funbox" unique_id=924507560]
+[node name="RampDown" type="MeshInstance3D" parent="Ramp Objects/Funbox" unique_id=924507560]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -10)
 mesh = SubResource("Mesh_RampDown")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Funbox/RampDown" unique_id=729180250]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Funbox/RampDown" unique_id=729180250]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Funbox/RampDown/StaticBody3D" unique_id=728423955]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Funbox/RampDown/StaticBody3D" unique_id=728423955]
 shape = SubResource("Shape_RampDown")
 
-[node name="ManualPad" type="MeshInstance3D" parent="." unique_id=138577249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.15, -4)
+[node name="ManualPad" type="MeshInstance3D" parent="Ramp Objects" unique_id=138577249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.254642, -0.25933906, -6.4823866)
 mesh = SubResource("Mesh_ManualPad")
 surface_material_override/0 = SubResource("MatObstacle")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="ManualPad" unique_id=1190857326]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/ManualPad" unique_id=1190857326]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ManualPad/StaticBody3D" unique_id=1598290368]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/ManualPad/StaticBody3D" unique_id=1598290368]
 shape = SubResource("Shape_ManualPad")
 
-[node name="Ledge" type="MeshInstance3D" parent="." unique_id=1028038960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.25, -4)
+[node name="Ledge" type="MeshInstance3D" parent="Ramp Objects" unique_id=1028038960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.745358, -0.15933907, -6.4823866)
 mesh = SubResource("Mesh_Ledge")
 surface_material_override/0 = SubResource("MatObstacle")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ledge" unique_id=1456956196]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Ledge" unique_id=1456956196]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ledge/StaticBody3D" unique_id=1324657113]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Ledge/StaticBody3D" unique_id=1324657113]
 shape = SubResource("Shape_Ledge")
 
-[node name="HalfPipe" type="Node3D" parent="." unique_id=221010254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -4)
+[node name="HalfPipe" type="Node3D" parent="Ramp Objects" unique_id=221010254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.254642, -0.40933907, -6.4823866)
 
-[node name="QuarterPipeEast" type="MeshInstance3D" parent="HalfPipe" unique_id=889657647]
+[node name="QuarterPipeEast" type="MeshInstance3D" parent="Ramp Objects/HalfPipe" unique_id=889657647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 7)
 mesh = SubResource("Mesh_QuarterPipeEast")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="HalfPipe/QuarterPipeEast" unique_id=1779223267]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/HalfPipe/QuarterPipeEast" unique_id=1779223267]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HalfPipe/QuarterPipeEast/StaticBody3D" unique_id=1449819010]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/HalfPipe/QuarterPipeEast/StaticBody3D" unique_id=1449819010]
 shape = SubResource("Shape_QuarterPipeEast")
 
-[node name="QuarterPipeWest" type="MeshInstance3D" parent="HalfPipe" unique_id=1836720644]
+[node name="QuarterPipeWest" type="MeshInstance3D" parent="Ramp Objects/HalfPipe" unique_id=1836720644]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -7)
 mesh = SubResource("Mesh_QuarterPipeWest")
 surface_material_override/0 = SubResource("MatRamp")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="HalfPipe/QuarterPipeWest" unique_id=208948711]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/HalfPipe/QuarterPipeWest" unique_id=208948711]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HalfPipe/QuarterPipeWest/StaticBody3D" unique_id=756762242]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/HalfPipe/QuarterPipeWest/StaticBody3D" unique_id=756762242]
 shape = SubResource("Shape_QuarterPipeWest")
 
-[node name="Bowl" type="Node3D" parent="." unique_id=1444432068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -4)
+[node name="Bowl" type="Node3D" parent="Ramp Objects" unique_id=1444432068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.745358, -0.40933907, -6.4823866)
 
-[node name="BowlWall" type="MeshInstance3D" parent="Bowl" unique_id=1580449006]
+[node name="BowlWall" type="MeshInstance3D" parent="Ramp Objects/Bowl" unique_id=1580449006]
 mesh = SubResource("Mesh_BowlWall")
 surface_material_override/0 = SubResource("MatBowl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bowl/BowlWall" unique_id=1610770783]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Bowl/BowlWall" unique_id=1610770783]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bowl/BowlWall/StaticBody3D" unique_id=2081002275]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Bowl/BowlWall/StaticBody3D" unique_id=2081002275]
 shape = SubResource("Shape_BowlWall")
 
-[node name="EntryRamp" type="MeshInstance3D" parent="Bowl" unique_id=1707849779]
+[node name="EntryRamp" type="MeshInstance3D" parent="Ramp Objects/Bowl" unique_id=1707849779]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 0, 13.8)
 mesh = SubResource("Mesh_EntryRamp")
 surface_material_override/0 = SubResource("MatBowl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Bowl/EntryRamp" unique_id=106730580]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Bowl/EntryRamp" unique_id=106730580]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bowl/EntryRamp/StaticBody3D" unique_id=1703261084]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Bowl/EntryRamp/StaticBody3D" unique_id=1703261084]
 shape = SubResource("Shape_EntryRamp")
 
-[node name="CurvedBank" type="MeshInstance3D" parent="." unique_id=661416914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 25)
+[node name="CurvedBank" type="MeshInstance3D" parent="Ramp Objects" unique_id=661416914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.254642, -0.40933907, 22.517612)
 mesh = SubResource("Mesh_CurvedBank")
 surface_material_override/0 = SubResource("MatBowl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CurvedBank" unique_id=1741910000]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/CurvedBank" unique_id=1741910000]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CurvedBank/StaticBody3D" unique_id=1508316887]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/CurvedBank/StaticBody3D" unique_id=1508316887]
 shape = SubResource("Shape_CurvedBank")
 
-[node name="Hill" type="Node3D" parent="." unique_id=1275435248]
+[node name="Hill" type="Node3D" parent="Ramp Objects" unique_id=1275435248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7453583, -0.40933907, -2.4823866)
 
-[node name="Platform" type="MeshInstance3D" parent="Hill" unique_id=458882589]
+[node name="Platform" type="MeshInstance3D" parent="Ramp Objects/Hill" unique_id=458882589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -40)
 mesh = SubResource("Mesh_Platform")
 surface_material_override/0 = SubResource("MatBlock")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Hill/Platform" unique_id=715978244]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Hill/Platform" unique_id=715978244]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hill/Platform/StaticBody3D" unique_id=1388587257]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Hill/Platform/StaticBody3D" unique_id=1388587257]
 shape = SubResource("Shape_Platform")
 
-[node name="LongRamp" type="MeshInstance3D" parent="Hill" unique_id=1819201713]
+[node name="LongRamp" type="MeshInstance3D" parent="Ramp Objects/Hill" unique_id=1819201713]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, -19)
 mesh = SubResource("Mesh_LongRamp")
 surface_material_override/0 = SubResource("MatBlock")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Hill/LongRamp" unique_id=62445912]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Hill/LongRamp" unique_id=62445912]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hill/LongRamp/StaticBody3D" unique_id=883734015]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Hill/LongRamp/StaticBody3D" unique_id=883734015]
 shape = SubResource("Shape_LongRamp")
 
-[node name="SnakeRun" type="MeshInstance3D" parent="Hill" unique_id=1787577827]
+[node name="SnakeRun" type="MeshInstance3D" parent="Ramp Objects/Hill" unique_id=1787577827]
 mesh = SubResource("Mesh_SnakeRun")
 surface_material_override/0 = SubResource("MatSnake")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Hill/SnakeRun" unique_id=939999293]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramp Objects/Hill/SnakeRun" unique_id=939999293]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hill/SnakeRun/StaticBody3D" unique_id=571692034]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp Objects/Hill/SnakeRun/StaticBody3D" unique_id=571692034]
 shape = SubResource("Shape_SnakeRun")
+
+[node name="BaseEnemy" parent="." unique_id=1342956148 instance=ExtResource("8_vclie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.785456, 1, 3.575556)
+
+[node name="Box_Group" type="CSGCombiner3D" parent="." unique_id=547816270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, 32.75)
+use_collision = true
+
+[node name="Box" type="CSGBox3D" parent="Box_Group" unique_id=1542622554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.25)
+use_collision = true
+size = Vector3(10, 8, 9)
+material = ExtResource("10_wrh5m")
+
+[node name="Cut" type="CSGBox3D" parent="Box_Group" unique_id=2045714028]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 0, -1, -0.74499893)
+operation = 2
+size = Vector3(6, 10.010001, 6)
+material = ExtResource("10_wrh5m")
+
+[node name="CurvedWall" type="CSGPolygon3D" parent="." unique_id=1087658282]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 16, 3.0000002, 37)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 9, 3.25, 9, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("10_wrh5m")
+script = ExtResource("11_iue75")
+height = 9.0
+
+[node name="CurvedWall2" type="CSGPolygon3D" parent="." unique_id=1773809811]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 16, 3.0000002, 28)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 9, 3.25, 9, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("10_wrh5m")
+script = ExtResource("11_iue75")
+height = 9.0
+
+[node name="CurvedWall3" type="CSGPolygon3D" parent="." unique_id=57637826]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 16, 3.0000005, 28)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 9, 3.25, 9, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("10_wrh5m")
+script = ExtResource("11_iue75")
+height = 9.0
+
+[node name="CurvedWall4" type="CSGPolygon3D" parent="." unique_id=1637590999]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 7.642742e-15, 1.3113416e-07, -1, -8.742278e-08, -1, -1.3113416e-07, 16, 2.9999995, 37)
+use_collision = true
+polygon = PackedVector2Array(3, 0, 3, 9, 3.25, 9, 3.25, 0)
+mode = 1
+spin_degrees = 90.0
+spin_sides = 12
+material = ExtResource("10_wrh5m")
+script = ExtResource("11_iue75")
+height = 9.0
