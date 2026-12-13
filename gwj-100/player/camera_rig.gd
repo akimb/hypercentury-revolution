@@ -7,14 +7,18 @@ extends Node3D
 @export var mouse_sensitivity := 0.005
 @export var min_pitch_deg := -30.0
 @export var max_pitch_deg := 30.0
+@export var min_yaw_deg := -75.0
+@export var max_yaw_deg := 75.0
 @export var shoulder_offset := 0.6
 @export var swap_time := 0.5
  
 @onready var spring_arm: SpringArm3D = $SpringArm3D
- 
+@onready var weapon_holder: Node3D = $"../Weapon Holder"
+
 var yaw := 0.0
 var pitch := 0.0
 var pivot := Vector3.ZERO
+var heading := 0.0
 var shoulder := 0.0
 var left_perspective := false
 var swap_tween: Tween
@@ -24,6 +28,7 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	yaw = global_rotation.y
 	pitch = global_rotation.x
+	heading = target.global_rotation.y
 	top_level = true # stop inheriting the board's rotation
 	pivot = target.global_position + Vector3.UP * height
 	shoulder = shoulder_offset
@@ -32,7 +37,9 @@ func _ready() -> void:
  
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	
 		yaw -= event.relative.x * mouse_sensitivity
+		
 		pitch = clampf(
 			pitch - event.relative.y * mouse_sensitivity,
 			deg_to_rad(min_pitch_deg),
@@ -52,22 +59,19 @@ func _input(event: InputEvent) -> void:
  
  
 func _process(delta: float) -> void:
-	var goal := target.get_global_transform_interpolated().origin + Vector3.UP * height
+	var t := target.get_global_transform_interpolated()
+	var goal := t.origin + Vector3.UP * height
 	pivot = pivot.lerp(goal, 1.0 - exp(-follow_speed * delta))
- 
+ 	
+	var forward := -t.basis.z
+	if Vector2(forward.x, forward.z).length() > 0.2:
+		heading = atan2(-forward.x, -forward.z)
+	
+	var offset := wrapf(yaw - heading, -PI, PI)
+	offset = clampf(offset, deg_to_rad(min_yaw_deg), deg_to_rad(max_yaw_deg))
+	yaw = heading + offset
+	
 	global_rotation = Vector3(pitch, yaw, 0.0)
 	global_position = pivot + Basis(Vector3.UP, yaw) * Vector3(shoulder, 0.0, 0.0)
-#func _ready():
-#	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-#
-#func _process(delta):
-#	var t := target.get_global_transform_interpolated()
-#
-#	var goal := t.origin + Vector3.UP * height
-#	global_position = global_position.lerp(goal, 1.0 - exp(-follow_speed * delta))
-#
-#	var dir: Vector3 = target.velocity
-#	dir.y = 0.0
-#	if dir.length() > 0.5 and not target.camera_hold:
-#		var goal_yaw := atan2(-dir.x, -dir.z)
-#		rotation.y = lerp_angle(rotation.y, goal_yaw, 1.0 - exp(-turn_speed * delta))
+	
+	weapon_holder.global_rotation = Vector3(pitch, yaw, 0.0)
