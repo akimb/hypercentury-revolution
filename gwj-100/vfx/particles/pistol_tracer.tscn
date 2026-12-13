@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://7gegk702y71k"]
+
+[sub_resource type="GDScript" id="GDScript_eejn3"]
+script/source = "extends Node3D
+
+var target_pos := Vector3.ZERO
+var speed := 75.0
+var tracer_length := 1.0
+var traveled := 0.0
+
+func launch(from: Vector3, to: Vector3) -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	global_position = from
+	target_pos = to
+
+	if from.distance_to(to) < 0.01:
+		queue_free()
+		return
+
+	var dir := from.direction_to(to)
+	var up := Vector3.RIGHT if absf(dir.y) > 0.99 else Vector3.UP
+	look_at(to, up)
+	scale.z = 0.01 # grows out of the barrel
+
+func _process(delta: float) -> void:
+	var remaining := global_position.distance_to(target_pos)
+	var step := speed * delta
+
+	if step >= remaining:
+		queue_free()
+		return
+
+	global_position = global_position.move_toward(target_pos, step)
+	traveled += step
+	scale.z = clampf(traveled / tracer_length, 0.01, 1.0)
+"
+
+[sub_resource type="Gradient" id="Gradient_eejn3"]
+offsets = PackedFloat32Array(0, 0.123674914, 0.8727915, 1)
+colors = PackedColorArray(0, 0.6392157, 1, 0, 0, 0.6392157, 1, 1, 0.6039216, 1, 1, 1, 0.6039216, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qvlev"]
+gradient = SubResource("Gradient_eejn3")
+height = 256
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icjny"]
+transparency = 1
+cull_mode = 2
+albedo_texture = SubResource("GradientTexture2D_qvlev")
+emission_enabled = true
+emission_texture = SubResource("GradientTexture2D_qvlev")
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_tkml6"]
+material = SubResource("StandardMaterial3D_icjny")
+size = 0.01
+sections = 2
+section_length = 0.5
+section_segments = 1
+
+[node name="Bullet Tracer" type="Node3D" unique_id=1662834146]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.5)
+script = SubResource("GDScript_eejn3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=595361594]
+mesh = SubResource("RibbonTrailMesh_tkml6")
