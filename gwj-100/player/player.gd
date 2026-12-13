@@ -1,7 +1,6 @@
 extends CharacterBody3D
 
 @export var mouse_sensitivity := 0.005
-
 @export var speed := 15.0
 @export var jump_velocity := 5.0
 
