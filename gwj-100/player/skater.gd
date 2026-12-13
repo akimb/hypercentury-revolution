@@ -1,7 +1,9 @@
 class_name Player extends CharacterBody3D
 
+signal current_velocity
 const GRAVITY := 9.8
 
+@export var skateboard_mesh: Node3D
 @export var ray_correctors: Array[RayCast3D] = []
 
 @export var jump_velocity := 5.0
@@ -23,6 +25,15 @@ const GRAVITY := 9.8
 @export var stick_angle_slow := 35.0
 @export var stick_angle_fast := 8.0
 
+@onready var rays: Array[RayCast3D] = [
+	$RayCastBack, 
+	$RayCastFront, 
+	$RayCastBack2, 
+	$RayCastFront2
+]
+@onready var forward_corrector: RayCast3D = $ForwardCorrector
+@onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Camera3D/Player UI/Crosshair"
+
 var vert_air := false
 var vert_dir := Vector3.ZERO      
 var lean := 0.0
@@ -38,14 +49,8 @@ var camera_hold := false
 var mouse_vis_toggle := false
 var left_perspective : bool = false
 var swap_tween: Tween
+var spin_tween : Tween
 
-@onready var rays: Array[RayCast3D] = [
-	$RayCastBack, 
-	$RayCastFront, 
-	$RayCastBack2, 
-	$RayCastFront2
-]
-@onready var forward_corrector: RayCast3D = $ForwardCorrector
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -60,6 +65,7 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta):
+	current_velocity.emit(velocity.length())
 	if reset_orientation():
 		return
 	
@@ -100,7 +106,6 @@ func _physics_process(delta):
 		forward = (forward - ground_normal * forward.dot(ground_normal)).normalized()
 		global_basis = Basis.looking_at(forward, ground_normal)
 		vert_air = false
-		
 
 	elif was_grounded:
 		was_grounded = false
@@ -118,22 +123,25 @@ func _physics_process(delta):
 		if Input.is_action_pressed("backward"):
 			velocity -= forward * delta * 3.0
 	
-	if grounded and Input.is_action_just_pressed("jump"):
-		velocity.y = maxf(velocity.y, 0.0) + jump_velocity
-		grounded = false
-		jump_timer = maximum_air_time
+	if Input.is_action_just_pressed("jump"):
+		if grounded:
+			velocity.y = maxf(velocity.y, 0.0) + jump_velocity
+			grounded = false
+			jump_timer = maximum_air_time
+		else:
+			spin_trick()
 	
-	if !grounded:
+	if not grounded:
 		velocity.y -= GRAVITY * delta
 	else:
 		velocity -= ground_normal * velocity.dot(ground_normal)
 
 		var g := Vector3.DOWN * GRAVITY
 		velocity += (g - ground_normal * g.dot(ground_normal)) * delta
-		
 	
-	if grounded:
-		steer(delta)
+
+	
+	steer(delta)
 	move_and_slide()
 	snap_to_ground(grounded)
 	
@@ -160,7 +168,7 @@ func steer(delta: float) -> void:
 	var side := global_basis.x
 	velocity -= side * velocity.dot(side) * (1.0 - exp(-grip * delta))
 
-	$CSGBox3D.rotation.z = lean * deg_to_rad(visual_lean_deg)
+	skateboard_mesh.rotation.z = lean * deg_to_rad(visual_lean_deg)
 
 func snap_to_ground(grounded:bool) -> void:
 	if not grounded or velocity.dot(ground_normal) > 0.5:
@@ -208,9 +216,7 @@ func reset_orientation() -> bool:
 				global_basis = Basis.looking_at(flat.normalized(), Vector3.UP)
 			else:
 				global_basis = reset_basis
-				
-			global_basis.x = reset_basis.x
-			global_basis.y = reset_basis.y
+			
 			ground_normal = Vector3.UP
 			vert_air = false
 			was_grounded = false
@@ -239,3 +245,10 @@ func handle_front_crash() -> void:
 	
 	velocity = -forward * bump_speed
 	camera_hold = true
+
+func spin_trick() -> void:
+	if spin_tween and spin_tween.is_running():
+		return
+	
+	spin_tween = create_tween()
+	spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0)

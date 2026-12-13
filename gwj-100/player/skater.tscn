@@ -2,14 +2,35 @@
 
 [ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
-[ext_resource type="Script" uid="uid://dau0lr5hqttk3" path="res://player/crosshair.gd" id="3_satx2"]
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol.tscn" id="3_ud3an"]
+[ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
+[ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
+[ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="6_t1uik"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
 size = Vector3(0.30055237, 0.034942627, 1.0020142)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_k672g"]
 radius = 0.3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
+frequency = 0.1355
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ytq3j"]
+noise = SubResource("FastNoiseLite_cf0fi")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ksod"]
+shader = ExtResource("4_57vsy")
+shader_parameter/noise = SubResource("NoiseTexture2D_ytq3j")
+shader_parameter/line_count = 2.0
+shader_parameter/distortion_power = 0.034
+shader_parameter/line_falloff = 1.0
+shader_parameter/mask_size = 0.175
+shader_parameter/mask_edge = 0.195
+shader_parameter/animation_speed = 20.0
+shader_parameter/blur_strength = 0.00999999977648
+shader_parameter/effect_power = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
 albedo_color = Color(1, 0, 1, 1)
@@ -18,7 +39,7 @@ albedo_color = Color(1, 0, 1, 1)
 radius = 0.26660156
 height = 1.1311035
 
-[node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("ray_correctors")]
+[node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("skateboard_mesh", "ray_correctors") groups=["player"]]
 motion_mode = 1
 wall_min_slide_angle = 0.0
 floor_stop_on_slope = false
@@ -26,6 +47,7 @@ floor_block_on_wall = false
 floor_max_angle = 1.4503686
 floor_snap_length = 0.3
 script = ExtResource("1_qnw3k")
+skateboard_mesh = NodePath("CSGBox3D")
 ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
 ride_height = 0.2
 
@@ -58,7 +80,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.056011)
 top_level = true
 script = ExtResource("2_ud3an")
 target = NodePath("..")
-shoulder_offset = 0.3
+shoulder_offset = 0.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=551409217]
 shape = SubResource("SphereShape3D_k672g")
@@ -75,20 +97,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="CameraRig/SpringArm3D/Camera3D/Player UI" unique_id=896700971]
+[node name="ColorRect" type="ColorRect" parent="CameraRig/SpringArm3D/Camera3D/Player UI" unique_id=915761513]
+material = SubResource("ShaderMaterial_4ksod")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_cf0fi")
+
+[node name="Crosshair" type="TextureRect" parent="CameraRig/SpringArm3D/Camera3D/Player UI" unique_id=169482644]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -16.000183
+offset_top = -16.0
+offset_right = 15.999817
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("3_satx2")
+texture = ExtResource("6_t1uik")
+expand_mode = 1
 
 [node name="LeftCorrector" type="RayCast3D" parent="." unique_id=626190353]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
@@ -99,7 +132,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 target_position = Vector3(0, -0.5, 0)
 
 [node name="ForwardCorrector" type="RayCast3D" parent="." unique_id=858392643]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.40918636, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.12284857, 0)
 target_position = Vector3(0, -0.6, 0)
 
 [node name="BackwardCorrector" type="RayCast3D" parent="." unique_id=1157381251]
