@@ -14,11 +14,13 @@ enum WEAPON_TYPE {
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 
 var shooting := false
+var player : Player
 
 func _ready() -> void:
-	pass
+	cooldown_timer.one_shot = true
+	player = get_tree().get_first_node_in_group("player")
 
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	match weapon_type:
 		
 		WEAPON_TYPE.SEMI_AUTO:
@@ -26,9 +28,6 @@ func _process(_delta: float) -> void:
 		
 		WEAPON_TYPE.FULL_AUTO:
 			shooting = Input.is_action_pressed("shoot")
-		
-		_:
-			shooting = false
 	
 	if shooting and cooldown_timer.is_stopped():
 		cooldown_timer.start(1.0 / rate_of_fire)
