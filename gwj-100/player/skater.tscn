@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
+[ext_resource type="Script" uid="uid://dau0lr5hqttk3" path="res://player/crosshair.gd" id="3_satx2"]
+[ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol.tscn" id="3_ud3an"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
 size = Vector3(0.30055237, 0.034942627, 1.0020142)
@@ -11,6 +13,10 @@ radius = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
 albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qnw3k"]
+radius = 0.26660156
+height = 1.1311035
 
 [node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("ray_correctors")]
 motion_mode = 1
@@ -61,6 +67,29 @@ spring_length = 3.0
 [node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=561666921]
 current = true
 
+[node name="Player UI" type="Control" parent="CameraRig/SpringArm3D/Camera3D" unique_id=1166496996]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CameraRig/SpringArm3D/Camera3D/Player UI" unique_id=896700971]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_satx2")
+
 [node name="LeftCorrector" type="RayCast3D" parent="." unique_id=626190353]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
 target_position = Vector3(0, -0.5, 0)
@@ -83,3 +112,13 @@ transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11261204, -0.41326147)
 radius = 0.1
 material = SubResource("StandardMaterial3D_map7a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1338422775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5766398, 0)
+mesh = SubResource("CapsuleMesh_qnw3k")
+
+[node name="Weapon Holder" type="Node3D" parent="." unique_id=2050102277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7015346, 0)
+
+[node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)

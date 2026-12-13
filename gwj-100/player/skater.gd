@@ -1,4 +1,4 @@
-extends CharacterBody3D
+class_name Player extends CharacterBody3D
 
 const GRAVITY := 9.8
 
@@ -9,7 +9,7 @@ const GRAVITY := 9.8
 @export var lean_speed := 6.0
 @export var turn_rate_slow := 2.5
 @export var turn_rate_fast := 1.0
-@export var top_speed := 25.0
+@export var top_speed := 15.0
 @export var decelerate_speed := 25.0
 @export var bump_speed := 5.0
 @export var grip := 10.0
@@ -201,6 +201,14 @@ func reset_orientation() -> bool:
 		if ray.is_colliding():
 			velocity.x = move_toward(velocity.x, 0, decelerate_speed)
 			velocity.z = move_toward(velocity.z, 0, decelerate_speed)
+			
+			var flat := -global_basis.z
+			flat.y = 0.0
+			if flat.length() > 0.1:
+				global_basis = Basis.looking_at(flat.normalized(), Vector3.UP)
+			else:
+				global_basis = reset_basis
+				
 			global_basis.x = reset_basis.x
 			global_basis.y = reset_basis.y
 			ground_normal = Vector3.UP
