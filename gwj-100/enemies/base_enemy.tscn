@@ -6,7 +6,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f4gj5"]
 
-[node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148]
+[node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 groups=["entity"]]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_j7qyq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=474288690]
@@ -14,3 +16,16 @@ mesh = SubResource("CapsuleMesh_7e6sf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2033265959]
 shape = SubResource("CapsuleShape3D_f4gj5")
+
+[node name="Enemy HSM" type="LimboHSM" parent="." unique_id=16324294]
+
+[node name="Approach" type="LimboState" parent="Enemy HSM" unique_id=1019694288]
+
+[node name="Attack" type="LimboState" parent="Enemy HSM" unique_id=471048148]
+
+[node name="Hide" type="LimboState" parent="Enemy HSM" unique_id=209310304]
+
+[node name="Death" type="LimboState" parent="Enemy HSM" unique_id=1916964550]
+
+[node name="Damage Number Spawnpoint" type="Marker3D" parent="." unique_id=2022272496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0520142, 0)
