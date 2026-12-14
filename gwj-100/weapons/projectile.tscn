@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bpkpe6xdhlvof"]
+
+[ext_resource type="Script" uid="uid://bvqb7cci1krdt" path="res://weapons/projectile.gd" id="1_wiw7v"]
+
+[node name="Projectile" type="RigidBody3D" unique_id=1536050353]
+collision_layer = 8
+collision_mask = 13
+script = ExtResource("1_wiw7v")
+
+[node name="Lifetime" type="Timer" parent="." unique_id=571969357]
+one_shot = true
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1535868401]
+collision_layer = 8
+collision_mask = 7
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
