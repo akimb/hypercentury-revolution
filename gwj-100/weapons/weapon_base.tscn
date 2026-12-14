@@ -6,3 +6,5 @@
 script = ExtResource("1_7e6sf")
 
 [node name="Cooldown Timer" type="Timer" parent="." unique_id=1237986117]
+
+[node name="Projectile Spawn Point" type="Marker3D" parent="." unique_id=1871538322]

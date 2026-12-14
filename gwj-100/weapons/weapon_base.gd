@@ -3,25 +3,39 @@ class_name WeaponBase extends Node3D
 enum WEAPON_TYPE {
 	SEMI_AUTO,
 	FULL_AUTO,
+	CHARGE_ONE_SHOT,
+	CHARGE_FULL_AUTO,
 }
 
 @export var weapon_mesh : Node3D
-@export var muzzle_flash : MuzzleFlash
+@export var muzzle_flash : Array[MuzzleFlash] = []
 @export var weapon_type : WEAPON_TYPE
+
+#@export var damage := 10.0
+@export var min_damage := 8.0
+@export var max_damage := 14.0
+@export var crit_chance := 5.0
+
 @export var weapon_range := 100.0
 @export var magazine_size := 16
 @export var ammo_capacity := 100
 @export var ammo_per_shot := 1
+@export var charge_time := 0.5
 @export var rate_of_fire := 4.0
 @export var reload_time := 1.0
 @export var recoil_knockback := 1.0
+@export var shake_intensity := 0.2
 
+@export var projectile_weapon := false
+@export var bullet : PackedScene
 @export var infinite_ammo := false
 
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
+@onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
 
 var shooting := false
 var can_shoot := true
+var charge := 0.0
 var reloading := false
 var player : Player
 var weapon_raycast : RayCast3D
@@ -36,7 +50,7 @@ func _ready() -> void:
 	weapon_raycast = get_tree().get_first_node_in_group("weapon_raycast")
 	current_ammo = magazine_size
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	match weapon_type:
 		
 		WEAPON_TYPE.SEMI_AUTO:
@@ -44,6 +58,27 @@ func _physics_process(_delta: float) -> void:
 		
 		WEAPON_TYPE.FULL_AUTO:
 			shooting = Input.is_action_pressed("shoot") and can_shoot
+		
+		WEAPON_TYPE.CHARGE_ONE_SHOT:
+			shooting = false
+			
+			if Input.is_action_pressed("shoot") and can_shoot and cooldown_timer.is_stopped():
+				charge += delta
+			else:
+				if Input.is_action_just_released("shoot"):
+					shooting = charge >= charge_time
+					charge = 0.0
+
+				charge = move_toward(charge, 0.0, delta)
+			
+		WEAPON_TYPE.CHARGE_FULL_AUTO:
+			shooting = false
+			if Input.is_action_pressed("shoot") and can_shoot and cooldown_timer.is_stopped():
+				charge += delta
+				shooting = charge >= charge_time
+			else:
+				if Input.is_action_just_released("shoot"):
+					charge = 0.0
 	
 	if shooting and cooldown_timer.is_stopped() and can_shoot and current_ammo > 0:
 		cooldown_timer.start(1.0 / rate_of_fire)
@@ -66,7 +101,11 @@ func ammo_capacity_is_depleted() -> bool:
 	return false
 
 func shoot() -> void:
-	_get_hit_collision()
+	if not projectile_weapon:
+		_get_hit_collision()
+	else:
+		_spawn_projectile()
+	
 	current_ammo -= ammo_per_shot
 	_animate_shooting()
 	
@@ -85,6 +124,9 @@ func reload() -> void:
 	reloading = true
 	can_shoot = false
 	
+	var reload_timer := get_tree().create_timer(reload_time)
+	await reload_timer.timeout
+	
 	await _animate_reload()
 	
 	var displaced_bullets := magazine_size - current_ammo
@@ -100,7 +142,9 @@ func reload() -> void:
 	can_shoot = true
 
 func _animate_shooting() -> void:
-	pass
+	player.main_camera.shake(shake_intensity)
+	for flash in muzzle_flash:
+		flash.play_muzzle_flash()
 
 func _animate_reload() -> void:
 	pass
@@ -121,11 +165,18 @@ func _get_hit_collision() -> void:
 	#	draw_debug_sphere(hit)
 	#	print("hit ", hit.collider.name, " at ", hit.position)
 	#	print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
-
+	
 	if hit:
 		if hit.collider is BaseEnemy:
-			print("HIT")
-	
+			var enemy = hit.collider as BaseEnemy
+			var damage := floorf(randf_range(min_damage, max_damage))
+			print(damage)
+			enemy.calculate_damage(damage)
+
+func _spawn_projectile() -> void:
+	var b = bullet.instantiate()
+	b.global_transform = projectile_spawn_point.global_transform
+	get_tree().current_scene.add_child(b)
 
 func draw_debug_sphere(hit: Dictionary) -> void:
 	var sphere := SphereMesh.new()
