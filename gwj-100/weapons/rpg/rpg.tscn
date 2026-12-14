@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bpkh3oweht4dx"]
+
+[ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_7d5jj"]
+[ext_resource type="Script" uid="uid://dmpwj16a32le" path="res://weapons/rpg/rpg.gd" id="2_52sik"]
+[ext_resource type="PackedScene" uid="uid://xssohwq5ylaj" path="res://weapons/shotgun/m870.glb" id="2_r7aoa"]
+[ext_resource type="PackedScene" uid="uid://cnta570onylxr" path="res://vfx/particles/rpg_muzzle_flash.tscn" id="3_r7aoa"]
+[ext_resource type="PackedScene" uid="uid://cduq68n4pq35k" path="res://weapons/rpg/rpg_bullet.tscn" id="3_xcnp3"]
+
+[node name="RPG" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_7d5jj")]
+script = ExtResource("2_52sik")
+weapon_mesh = NodePath("m870")
+weapon_type = 2
+magazine_size = 4
+ammo_capacity = 12
+reload_time = 1.5
+shake_intensity = 1.5
+projectile_weapon = true
+bullet = ExtResource("3_xcnp3")
+
+[node name="m870" parent="." index="1" unique_id=658592865 instance=ExtResource("2_r7aoa")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Muzzle Flash Base" parent="." index="2" unique_id=1441817659 instance=ExtResource("3_r7aoa")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.0011903085, 0.11987759, -1.0090128)
+
+[node name="Projectile Spawn Point" parent="." index="3" unique_id=1871538322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12242818, -1.1730701)
