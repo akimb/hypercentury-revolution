@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5faj1cj1t670"]
 
 [ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_2nij2"]
-[ext_resource type="Material" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="2_sasra"]
+[ext_resource type="Material" uid="uid://cexemubyblpra" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="2_sasra"]
 [ext_resource type="Script" uid="uid://crjgek15e7jkl" path="res://addons/csg_blockout/scripts/shapes/csg_wedge_3d.gd" id="3_coq8p"]
 [ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="4_coq8p"]
 [ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="5_2nij2"]
@@ -40,6 +40,109 @@ adjustment_enabled = true
 adjustment_contrast = 1.2
 adjustment_saturation = 0.7
 adjustment_color_correction = SubResource("GradientTexture1D_8pr8v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cbxl"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtgpj"]
+next_pass = SubResource("StandardMaterial3D_7cbxl")
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njel3"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gito"]
+next_pass = SubResource("StandardMaterial3D_njel3")
+albedo_color = Color(1, 0, 0, 1)
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hiucn"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr1i5"]
+next_pass = SubResource("StandardMaterial3D_hiucn")
+albedo_color = Color(1, 0, 0, 1)
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rpuu0"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbuy2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8pr8v"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tiwp1"]
+next_pass = SubResource("StandardMaterial3D_8pr8v")
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buypi"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ksxm"]
+next_pass = SubResource("StandardMaterial3D_buypi")
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0, 1, 0, 1)
+stencil_outline_thickness = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oo8pe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0k8yu"]
+albedo_color = Color(1, 1, 0, 1)
 
 [node name="Test Scene" type="Node3D" unique_id=253676151]
 
@@ -82,5 +185,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8405557, 1.5186689, -0.461
 
 [node name="enemy_robot" parent="." unique_id=843395330 instance=ExtResource("6_7cbxl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4918494, 0.76774913, -6.1702356)
+
+[node name="cable" parent="enemy_robot" index="0" unique_id=388748349]
+material_overlay = SubResource("StandardMaterial3D_gtgpj")
+
+[node name="Cube_001" parent="enemy_robot" index="2" unique_id=1729940948]
+surface_material_override/0 = SubResource("StandardMaterial3D_4gito")
+
+[node name="Cube_002" parent="enemy_robot" index="3" unique_id=1845456476]
+surface_material_override/0 = SubResource("StandardMaterial3D_vr1i5")
+
+[node name="Cube_013" parent="enemy_robot" index="6" unique_id=1481645273]
+surface_material_override/0 = SubResource("StandardMaterial3D_rpuu0")
+
+[node name="Cube" parent="enemy_robot/Cylinder" parent_id_path=PackedInt32Array(843395330, 36894558) index="0" unique_id=2020651587]
+surface_material_override/0 = SubResource("StandardMaterial3D_fbuy2")
+
+[node name="Cube_004" parent="enemy_robot/Cylinder_002/Quadsphere" parent_id_path=PackedInt32Array(843395330, 1836296099) index="0" unique_id=15544155]
+material_overlay = SubResource("StandardMaterial3D_tiwp1")
+
+[node name="Cylinder_003" parent="enemy_robot/Cylinder_002/Quadsphere/Cube_004" index="0" unique_id=500822712]
+surface_material_override/0 = SubResource("StandardMaterial3D_8ksxm")
+
+[node name="Cylinder_012" parent="enemy_robot" index="12" unique_id=836678177]
+surface_material_override/0 = SubResource("StandardMaterial3D_oo8pe")
+
+[node name="Plane" parent="enemy_robot" index="15" unique_id=937160349]
+surface_material_override/0 = SubResource("StandardMaterial3D_0k8yu")
+
+[node name="enemy_robot" parent="enemy_robot" unique_id=1438498179 instance=ExtResource("6_7cbxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13981974, -1.1920929e-07, -1.2111192)
 
 [editable path="enemy_robot"]
