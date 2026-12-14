@@ -6,11 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_ud3an"]
 [ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
 [ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
-[ext_resource type="Shader" uid="uid://ctd0ocqenxrks" path="res://vfx/shaders/cartoon_shader.gdshader" id="6_8ksxm"]
 [ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="6_t1uik"]
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
-[ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
 size = Vector3(0.30055237, 0.034942627, 1.0020142)
@@ -36,22 +34,6 @@ shader_parameter/mask_edge = 0.195
 shader_parameter/animation_speed = 20.0
 shader_parameter/blur_strength = 0.00999999977648
 shader_parameter/effect_power = 0.5
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_nq4qd"]
-shader = ExtResource("6_8ksxm")
-shader_parameter/keep_color = 0.750000035625
-shader_parameter/paper_color = Color(1, 1, 1, 1)
-shader_parameter/ink_color = Color(0, 0, 0, 1)
-shader_parameter/tone_steps = 3
-shader_parameter/brightness = 1.0
-shader_parameter/pattern = 1
-shader_parameter/pattern_size = 6.0
-shader_parameter/pattern_angle = 45.0
-shader_parameter/pattern_reach = 0.30000001262006
-shader_parameter/pattern_strength = 0.250000011875
-shader_parameter/outline_strength = 0.250000011875
-shader_parameter/outline_threshold = 0.60000002780148
-shader_parameter/outline_width = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
 albedo_color = Color(1, 0, 1, 1)
@@ -131,16 +113,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_cf0fi")
 
-[node name="ColorRect2" type="ColorRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=825715887]
-visible = false
-material = SubResource("ShaderMaterial_nq4qd")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="Crosshair" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=169482644]
 layout_mode = 1
 anchors_preset = 8
@@ -184,20 +156,14 @@ material = SubResource("StandardMaterial3D_map7a")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5766398, 0)
 mesh = SubResource("CapsuleMesh_qnw3k")
 
-[node name="Weapon Holder" type="Marker3D" parent="." unique_id=1772559528 node_paths=PackedStringArray("weapon_1", "weapon_2", "weapon_3")]
+[node name="Weapon Holder" type="Marker3D" parent="." unique_id=1772559528 node_paths=PackedStringArray("weapon_1", "weapon_2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7015346, 0)
 script = ExtResource("7_gtgpj")
 weapon_1 = NodePath("Pistol")
 weapon_2 = NodePath("Shotgun")
-weapon_3 = NodePath("RPG")
 
 [node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
-
-[node name="RPG" parent="Weapon Holder" unique_id=1081930072 instance=ExtResource("11_tgaqg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
-
-[editable path="Weapon Holder/RPG"]
