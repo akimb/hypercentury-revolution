@@ -4,6 +4,10 @@
 [ext_resource type="AudioStream" uid="uid://buiakwikofqqh" path="res://sounds/sfx/pistol_sfx.ogg" id="2_8bfin"]
 [ext_resource type="AudioStream" uid="uid://djsttrsvkfy0q" path="res://sounds/sfx/pistol_twirl_sfx.ogg" id="3_drlih"]
 [ext_resource type="AudioStream" uid="uid://dlb7f1pb5wto7" path="res://sounds/sfx/pistol_reload.ogg" id="3_k1f0t"]
+[ext_resource type="AudioStream" uid="uid://2rjpircxngt3" path="res://sounds/sfx/shotgun_sfx.ogg" id="5_rqxol"]
+[ext_resource type="AudioStream" uid="uid://bloykxrk4c3kg" path="res://sounds/sfx/shotgun_reload.ogg" id="6_mgaup"]
+[ext_resource type="AudioStream" uid="uid://dtnf5a1oojf5y" path="res://sounds/sfx/rpg_sfx.ogg" id="7_s2it7"]
+[ext_resource type="AudioStream" uid="uid://b08ijityo48dd" path="res://sounds/sfx/explosion.ogg" id="8_nnofq"]
 
 [node name="SoundBus" type="Node" unique_id=966433901]
 script = ExtResource("1_4k06p")
@@ -23,6 +27,36 @@ playback_type = 1
 
 [node name="Pistol Twirl" type="AudioStreamPlayer" parent="SFX" unique_id=416008239]
 stream = ExtResource("3_drlih")
+bus = &"SFX"
+playback_type = 1
+
+[node name="Shotgun" type="AudioStreamPlayer" parent="SFX" unique_id=680810562]
+stream = ExtResource("5_rqxol")
+volume_db = -5.0
+max_polyphony = 2
+bus = &"SFX"
+playback_type = 1
+
+[node name="Shotgun Reload" type="AudioStreamPlayer" parent="SFX" unique_id=2094727215]
+stream = ExtResource("6_mgaup")
+volume_db = -5.0
+bus = &"SFX"
+playback_type = 1
+
+[node name="Shotgun Twirl" type="AudioStreamPlayer" parent="SFX" unique_id=1861101331]
+stream = ExtResource("3_drlih")
+pitch_scale = 0.8
+bus = &"SFX"
+playback_type = 1
+
+[node name="RPG" type="AudioStreamPlayer" parent="SFX" unique_id=1291908740]
+stream = ExtResource("7_s2it7")
+bus = &"SFX"
+playback_type = 1
+
+[node name="Explosion" type="AudioStreamPlayer" parent="SFX" unique_id=168851905]
+stream = ExtResource("8_nnofq")
+max_polyphony = 10
 bus = &"SFX"
 playback_type = 1
 
