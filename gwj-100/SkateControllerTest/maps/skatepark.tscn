@@ -11,9 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="8_vclie"]
 [ext_resource type="Material" uid="uid://cexemubyblpra" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="10_wrh5m"]
 [ext_resource type="Script" uid="uid://kvbujn0cb1mf" path="res://addons/csg_blockout/scripts/shapes/csg_curved_wall_3d.gd" id="11_iue75"]
+[ext_resource type="PackedScene" uid="uid://brr6o52hmw6aa" path="res://environment/apartment.tscn" id="12_iue75"]
+[ext_resource type="PackedScene" uid="uid://76hkouvs4v1y" path="res://environment/corner_office.tscn" id="13_bpftt"]
+[ext_resource type="PackedScene" uid="uid://b5gukqc28fkwk" path="res://environment/lawson_store.tscn" id="14_lu6ml"]
 
 [sub_resource type="Gradient" id="Gradient_2sa8c"]
-colors = PackedColorArray(0.12857676, 0.12253917, 0, 1, 1, 1, 1, 1)
+colors = PackedColorArray(0.27058825, 0.25490198, 0, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_8pr8v"]
 gradient = SubResource("Gradient_2sa8c")
@@ -30,8 +33,7 @@ sky = SubResource("Sky_6adnx")
 tonemap_mode = 2
 ssao_enabled = true
 glow_enabled = true
-glow_intensity = 1.0
-glow_bloom = 0.25
+glow_bloom = 0.1
 adjustment_enabled = true
 adjustment_contrast = 1.2
 adjustment_saturation = 0.7
@@ -519,3 +521,12 @@ spin_sides = 12
 material = ExtResource("10_wrh5m")
 script = ExtResource("11_iue75")
 height = 9.0
+
+[node name="Apartment" parent="." unique_id=1451693768 instance=ExtResource("12_iue75")]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -22.190582, 0, 10.763485)
+
+[node name="Corner Office" parent="." unique_id=992123845 instance=ExtResource("13_bpftt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.903069, 0.1258161, -4.9591074)
+
+[node name="Lawson Store" parent="." unique_id=1909437476 instance=ExtResource("14_lu6ml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3196583, 0, -8.688068)
