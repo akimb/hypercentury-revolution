@@ -1,21 +1,322 @@
 [gd_scene format=3 uid="uid://bqkbgydmpp8kd"]
 
 [ext_resource type="Script" uid="uid://bp1nh24ofgc42" path="res://enemies/base_enemy.gd" id="1_j7qyq"]
+[ext_resource type="PackedScene" uid="uid://cacljbmv34g0j" path="res://assets/enemy_assets/enemy_robot.glb" id="2_bfj6p"]
+[ext_resource type="Shader" uid="uid://e8eku78wm8dc" path="res://vfx/shaders/cartoon_shader_spatial.gdshader" id="3_b5ht1"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7e6sf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xens1"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f4gj5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drlbo"]
+next_pass = SubResource("StandardMaterial3D_xens1")
+stencil_mode = 1
+stencil_flags = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_35jd6"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_drlbo")
+shader = ExtResource("3_b5ht1")
+shader_parameter/albedo = Color(0.3254902, 0.3254902, 0.3254902, 1)
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtyv1"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.326184, 0.326184, 0.32618386, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a33f8"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nq4qd"]
+next_pass = SubResource("StandardMaterial3D_a33f8")
+stencil_mode = 1
+stencil_flags = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_315q6"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_nq4qd")
+shader = ExtResource("3_b5ht1")
+shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2d0b"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.9999998, 0.16541186, 0.11993807, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fngk5"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.70980394, 0.12156863, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dfbn"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljne0"]
+next_pass = SubResource("StandardMaterial3D_2dfbn")
+stencil_mode = 1
+stencil_flags = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ccr3n"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_ljne0")
+shader = ExtResource("3_b5ht1")
+shader_parameter/albedo = Color(1, 0.70980394, 0.12156863, 1)
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_epbio"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.326184, 0.326184, 0.32618386, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7on22"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_ljne0")
+shader = ExtResource("3_b5ht1")
+shader_parameter/albedo = Color(1, 0.70980394, 0.12156863, 1)
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_katke"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.70980394, 0.12156863, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qcwwv"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.326184, 0.326184, 0.32618386, 1)
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uh23o"]
+albedo_color = Color(0.27450982, 1, 1, 1)
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 3.1
+rim_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0yif"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.9999998, 0.16541186, 0.11993807, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.0
+rim_enabled = true
+rim_tint = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ksxm"]
+radius = 0.35498047
+height = 1.8120117
 
 [node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 groups=["entity"]]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_j7qyq")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=474288690]
-mesh = SubResource("CapsuleMesh_7e6sf")
+[node name="enemy_robot2" parent="." unique_id=1625498306 instance=ExtResource("2_bfj6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193, -1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2033265959]
-shape = SubResource("CapsuleShape3D_f4gj5")
+[node name="cable" parent="enemy_robot2" index="0" unique_id=1027192612]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Cube_001" parent="enemy_robot2" index="1" unique_id=841737432]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cube_002" parent="enemy_robot2" index="2" unique_id=1761387763]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cube_003" parent="enemy_robot2" index="3" unique_id=765688331]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cube_012" parent="enemy_robot2" index="4" unique_id=364447591]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cube_013" parent="enemy_robot2" index="5" unique_id=615934176]
+material_override = SubResource("StandardMaterial3D_fngk5")
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+
+[node name="Cylinder" parent="enemy_robot2" index="6" unique_id=787300597]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cube" parent="enemy_robot2/Cylinder" index="0" unique_id=1275172032]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Cylinder_001" parent="enemy_robot2" index="7" unique_id=1210558438]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_epbio")
+
+[node name="Cylinder_002" parent="enemy_robot2" index="8" unique_id=698359403]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cube_004" parent="enemy_robot2/Cylinder_002/Quadsphere" parent_id_path=PackedInt32Array(1625498306, 2039071498) index="0" unique_id=928705968]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cylinder_003" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004" index="0" unique_id=1489439496]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cylinder_004" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003" index="0" unique_id=1906983226]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cube_005" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003/Cylinder_004" index="0" unique_id=1210942078]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cube_006" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003/Cylinder_004/Cube_005" index="0" unique_id=1539832694]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cylinder_005" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003/Cylinder_004/Cube_005" index="1" unique_id=1806117157]
+material_overlay = SubResource("ShaderMaterial_7on22")
+surface_material_override/0 = SubResource("StandardMaterial3D_katke")
+
+[node name="Cylinder_006" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003/Cylinder_004/Cube_005" index="2" unique_id=1358681193]
+material_overlay = SubResource("ShaderMaterial_7on22")
+surface_material_override/0 = SubResource("StandardMaterial3D_katke")
+
+[node name="Cylinder_007" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_004/Cylinder_003/Cylinder_004/Cube_005" index="3" unique_id=1424210063]
+transform = Transform3D(0.45175588, 0.79734355, 0, -0.3163229, 1.1387246, 0, 0, 0, 0.6575121, 0.13030712, -0.25479814, 0)
+material_overlay = SubResource("ShaderMaterial_7on22")
+surface_material_override/0 = SubResource("StandardMaterial3D_katke")
+
+[node name="Cube_007" parent="enemy_robot2/Cylinder_002/Quadsphere" parent_id_path=PackedInt32Array(1625498306, 2039071498) index="1" unique_id=131904164]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cylinder_008" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007" index="0" unique_id=1308558800]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Cylinder_009" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007/Cylinder_008" index="0" unique_id=549871809]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Cube_008" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007/Cylinder_008/Cylinder_009" index="0" unique_id=1271673690]
+material_overlay = SubResource("ShaderMaterial_315q6")
+surface_material_override/0 = SubResource("StandardMaterial3D_j2d0b")
+
+[node name="Cube_009" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007/Cylinder_008/Cylinder_009/Cube_008" index="0" unique_id=1719659868]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Cube_010" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007/Cylinder_008/Cylinder_009/Cube_008/Cube_009" index="0" unique_id=1541032424]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_qcwwv")
+
+[node name="Cube_011" parent="enemy_robot2/Cylinder_002/Quadsphere/Cube_007/Cylinder_008/Cylinder_009/Cube_008/Cube_009" index="1" unique_id=1530099790]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_qcwwv")
+
+[node name="Cylinder_010" parent="enemy_robot2" index="9" unique_id=1288624645]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_fngk5")
+
+[node name="Cylinder_011" parent="enemy_robot2" index="10" unique_id=1700828826]
+surface_material_override/0 = SubResource("StandardMaterial3D_uh23o")
+
+[node name="Cylinder_012" parent="enemy_robot2" index="11" unique_id=1588830712]
+surface_material_override/0 = SubResource("StandardMaterial3D_r0yif")
+
+[node name="Cylinder_013" parent="enemy_robot2" index="12" unique_id=157450213]
+material_overlay = SubResource("ShaderMaterial_ccr3n")
+surface_material_override/0 = SubResource("StandardMaterial3D_jtyv1")
+
+[node name="Plane" parent="enemy_robot2" index="14" unique_id=1829176241]
+material_overlay = SubResource("ShaderMaterial_35jd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_epbio")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1517924104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
+shape = SubResource("CapsuleShape3D_8ksxm")
 
 [node name="Enemy HSM" type="LimboHSM" parent="." unique_id=16324294]
 
@@ -28,4 +329,6 @@ shape = SubResource("CapsuleShape3D_f4gj5")
 [node name="Death" type="LimboState" parent="Enemy HSM" unique_id=1916964550]
 
 [node name="Damage Number Spawnpoint" type="Marker3D" parent="." unique_id=2022272496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0520142, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84913456, 0)
+
+[editable path="enemy_robot2"]
