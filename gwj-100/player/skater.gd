@@ -32,7 +32,8 @@ const GRAVITY := 9.8
 	$RayCastFront2
 ]
 @onready var forward_corrector: RayCast3D = $ForwardCorrector
-@onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Camera3D/Player UI/Crosshair"
+@onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
+@onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
 
 var vert_air := false
 var vert_dir := Vector3.ZERO      
@@ -45,7 +46,6 @@ var not_all_rays_colliding : bool = false
 var last_raw_normal := Vector3.UP
 var jump_timer := 0.0
 var reset_basis = Basis.IDENTITY
-var camera_hold := false
 var mouse_vis_toggle := false
 var left_perspective : bool = false
 var swap_tween: Tween
@@ -228,10 +228,7 @@ func reset_orientation() -> bool:
 	return false
 
 func handle_front_crash() -> void:
-	
 	var forward := -global_basis.z
-	if velocity.dot(forward) > 0.5:
-		camera_hold = false
 	
 	forward_corrector.force_raycast_update()
 	if not forward_corrector.is_colliding():
@@ -242,9 +239,8 @@ func handle_front_crash() -> void:
 		return
 	if velocity.dot(forward) <= 0.1:
 		return
-	
+	main_camera.shake()
 	velocity = -forward * bump_speed
-	camera_hold = true
 
 func spin_trick() -> void:
 	if spin_tween and spin_tween.is_running():
