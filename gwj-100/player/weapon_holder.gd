@@ -1,0 +1,40 @@
+extends Marker3D
+
+@export var weapon_1 : WeaponBase
+@export var weapon_2 : WeaponBase
+@export var weapon_3 : WeaponBase
+
+func _ready() -> void:
+	set_active_weapon(weapon_1)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("scroll_up"):
+		next_weapon()
+	if event.is_action_pressed("scroll_down"):
+		previous_weapon()
+
+func set_active_weapon(active_weapon: WeaponBase) -> void:
+	for child in get_children():
+		if child == active_weapon:
+			child.visible = true
+			child.process_mode = Node.PROCESS_MODE_INHERIT
+		else:
+			child.visible = false
+			child.process_mode = Node.PROCESS_MODE_DISABLED
+
+func next_weapon() -> void:
+	var index = get_current_index()
+	index = wrapi(index + 1, 0, get_child_count())
+	set_active_weapon(get_child(index))
+
+func previous_weapon() -> void:
+	var index = get_current_index()
+	index = wrapi(index - 1, 0, get_child_count())
+	set_active_weapon(get_child(index))
+
+func get_current_index() -> int:
+	for index in get_child_count():
+		if get_child(index).visible:
+			return index
+	
+	return 0
