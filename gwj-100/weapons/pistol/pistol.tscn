@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_5icxk"]
 [ext_resource type="PackedScene" uid="uid://c5i44cr2xsp44" path="res://weapons/pistol/TAU_45.glb" id="2_f30ot"]
 [ext_resource type="Script" uid="uid://bb7odjd8a0ha4" path="res://weapons/pistol/pistol.gd" id="2_fcwqf"]
+[ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="3_ie44i"]
 [ext_resource type="PackedScene" uid="uid://buc15fvay01iw" path="res://vfx/particles/pistol_muzzle_flash.tscn" id="4_fcwqf"]
 
 [node name="Pistol" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_5icxk")]
@@ -10,6 +11,7 @@ script = ExtResource("2_fcwqf")
 weapon_mesh = NodePath("TAU_45")
 muzzle_flash = [NodePath("Muzzle Flash")]
 weapon_type = 1
+crosshair_type = ExtResource("3_ie44i")
 weapon_range = 30.0
 infinite_ammo = true
 

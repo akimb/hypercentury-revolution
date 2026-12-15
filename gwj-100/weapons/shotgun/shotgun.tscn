@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://xssohwq5ylaj" path="res://weapons/shotgun/m870.glb" id="2_apfrx"]
 [ext_resource type="Script" uid="uid://cifjjuveb5lx8" path="res://weapons/shotgun/shotgun.gd" id="2_ggjqm"]
 [ext_resource type="PackedScene" uid="uid://d1a77b61bvrhk" path="res://vfx/particles/shotgun_muzzle_flash.tscn" id="3_apfrx"]
+[ext_resource type="Texture2D" uid="uid://x37n202pnxkc" path="res://ui/crosshairs/crosshair180.png" id="3_f42wg"]
 
 [node name="Shotgun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_rxqsx")]
 script = ExtResource("2_ggjqm")
 weapon_mesh = NodePath("m870")
 muzzle_flash = [NodePath("Shotgun Muzzle Flash"), NodePath("Shotgun Muzzle Flash2")]
+crosshair_type = ExtResource("3_f42wg")
 min_damage = 30.0
 max_damage = 50.0
 weapon_range = 15.0
