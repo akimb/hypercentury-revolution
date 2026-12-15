@@ -191,6 +191,13 @@ height = 1.8120117
 [sub_resource type="SphereShape3D" id="SphereShape3D_gtgpj"]
 radius = 1.0
 
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_xens1"]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_4tm8r"]
+blackboard_plan = SubResource("BlackboardPlan_xens1")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_35jd6"]
+
 [node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 groups=["entity"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 collision_layer = 4
@@ -333,5 +340,9 @@ script = ExtResource("4_xens1")
 shape = SubResource("SphereShape3D_gtgpj")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=856334626]
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=1848147092]
+behavior_tree = SubResource("BehaviorTree_4tm8r")
+blackboard_plan = SubResource("BlackboardPlan_35jd6")
 
 [editable path="enemy_robot2"]
