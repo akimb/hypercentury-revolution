@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxkt2s4saypde"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtyv1"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.92156863, 1, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_jtyv1")
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+rim_enabled = true
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0, 0.92156863, 1, 1)
