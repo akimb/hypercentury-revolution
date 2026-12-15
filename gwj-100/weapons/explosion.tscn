@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://baohiquro01fy"]
+
+[ext_resource type="Script" uid="uid://cxar525ddd2s8" path="res://weapons/explosion.gd" id="1_t4ilm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23upt"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_q7epf"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_23upt")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_23upt"]
+
+[node name="Explosion" type="Node3D" unique_id=1501374242]
+script = ExtResource("1_t4ilm")
+
+[node name="TestVisual" type="MeshInstance3D" parent="." unique_id=1883245366]
+mesh = SubResource("SphereMesh_q7epf")
+
+[node name="DamageArea" type="Area3D" parent="." unique_id=1505262070]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=644589773]
+shape = SubResource("SphereShape3D_23upt")
