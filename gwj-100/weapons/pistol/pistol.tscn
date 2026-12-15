@@ -12,7 +12,7 @@ weapon_mesh = NodePath("TAU_45")
 muzzle_flash = [NodePath("Muzzle Flash")]
 weapon_type = 1
 crosshair_type = ExtResource("3_ie44i")
-weapon_range = 30.0
+weapon_range = 20.0
 infinite_ammo = true
 
 [node name="TAU_45" parent="." index="1" unique_id=450167369 instance=ExtResource("2_f30ot")]
