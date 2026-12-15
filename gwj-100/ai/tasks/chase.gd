@@ -17,7 +17,7 @@ func _update(_delta: float) -> void:
 	
 	var next_position = agent.nav_agent.get_next_path_position()
 	var direction = agent.global_position.direction_to(next_position)
-	
+	agent.target.y = agent.global_position.y
 	if direction:
 		agent.velocity.x = direction.x * agent.enemy_speed
 		agent.velocity.z = direction.z * agent.enemy_speed
