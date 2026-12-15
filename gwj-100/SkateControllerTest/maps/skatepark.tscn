@@ -463,7 +463,7 @@ surface_material_override/0 = SubResource("MatSnake")
 shape = SubResource("Shape_SnakeRun")
 
 [node name="BaseEnemy" parent="." unique_id=1342956148 instance=ExtResource("8_vclie")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.785456, 0.9999999, 3.575556)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9.785456, 0.9999999, 3.575556)
 
 [node name="Box_Group" type="CSGCombiner3D" parent="." unique_id=547816270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, 32.75)
