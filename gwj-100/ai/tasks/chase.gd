@@ -6,11 +6,11 @@ func _enter() -> void:
 
 func _update(_delta: float) -> void:
 	if agent.player_in_range:
-		agent.switch_to(agent.attack)
+		agent.switch_to(self, agent.attack)
 		return
 	
 	if agent.wall_checker.is_colliding():
-		agent.switch_to(agent.climb)
+		agent.switch_to(self, agent.climb)
 		return
 	
 	agent.nav_agent.target_position = agent.player.global_position

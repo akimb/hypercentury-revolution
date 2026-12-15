@@ -11,7 +11,7 @@ func _enter() -> void:
 
 func _update(delta: float) -> void:
 	if not agent.player_in_range:
-		agent.switch_to(agent.chase)
+		agent.switch_to(self, agent.chase)
 		return
 	
 	shoot_time -= delta
@@ -22,7 +22,6 @@ func _update(delta: float) -> void:
 func shoot_at_player() -> void:
 	if not agent.enemy_projectile:
 		return
-	
 	agent.anim_player.play("shoot")
 	var b := agent.enemy_projectile.instantiate() as Node3D
 	b.global_transform = agent.bullet_spawner.global_transform

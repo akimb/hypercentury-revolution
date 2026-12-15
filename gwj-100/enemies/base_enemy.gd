@@ -4,6 +4,7 @@ class_name BaseEnemy extends CharacterBody3D
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
 @export var shooting_delay_time := 1.0
+@export var stun_time := 1.0
 @export var anim_player : AnimationPlayer
 
 @onready var damage_number_spawnpoint: Marker3D = $"Damage Number Spawnpoint"
@@ -22,8 +23,11 @@ class_name BaseEnemy extends CharacterBody3D
 
 static var _damage_number_pool: Array = []
 var player : Player
+var target : Vector3
 var scaling_wall := false
 var player_in_range := false
+var is_stunned := false
+var previous_state : LimboState
 const DAMAGE_NUMBER = preload("uid://c830anl422bor")
 var no_turning_states : Array[LimboState]
 var current_health : float = max_health:
@@ -33,6 +37,7 @@ var current_health : float = max_health:
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	no_turning_states = [climb, death]
+	previous_state = chase
 	state_machine.initial_state = chase
 	
 	state_machine.initialize(self)
@@ -40,7 +45,8 @@ func _ready() -> void:
 	
 	current_health = max_health
 
-func switch_to(state: LimboState) -> void:
+func switch_to(prev_state : LimboState, state: LimboState) -> void:
+	previous_state = prev_state
 	state_machine.change_active_state(state)
 
 func _physics_process(delta: float) -> void:
@@ -57,7 +63,7 @@ func look_at_player() -> void:
 	if state_machine.get_active_state() in no_turning_states:
 		return
 	
-	var target := player.global_position
+	target = player.global_position
 	#target.y = global_position.y
 	
 	if global_position.distance_to(target) > 0.01:
@@ -79,6 +85,14 @@ func calculate_damage(damage : float) -> void:
 	#	switch_to(death)
 	#elif state_machine.get_active_state() != stun:
 	#	switch_to(hurt)
+	var current := state_machine.get_active_state() as LimboState
+	if current == stun:
+		return
+	
+	if current != hurt:
+		previous_state = current
+	
+	state_machine.change_active_state(hurt)
 
 func spawn_damage_number(damage_value : float) -> void:
 	var number := _get_damage_number()

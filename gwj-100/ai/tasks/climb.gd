@@ -26,4 +26,4 @@ func _update(delta: float) -> void:
 	elif _clear_time < extra_rise_time + cross_time:
 		agent.velocity = agent.global_basis.z * agent.enemy_speed
 	else:
-		agent.switch_to(agent.chase)
+		agent.switch_to(self, agent.chase)
