@@ -164,8 +164,8 @@ shader_parameter/pattern_strength = 0.9
 shader_parameter/highlight_color = Color(1, 1, 1, 1)
 shader_parameter/highlight_size = 0.02
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vl05q"]
-points = PackedVector3Array(3.2847202, 12.062299, 4.0141826, 8.076392, 11.824855, 1.9236077, 4.1717625, 0.11460836, 5.8282375, -6.9422812, 0.012684443, -5, 8.942281, 0.013850375, -5, -6.9422812, 10.930428, -5, -7, 10.96649, 5.960317, -7.1269846, -0.12581635, 6.047619, 8.942281, 10.930428, -5, 8.809195, 0.11362626, 1.1908052, 4.1717625, 11.0906, 5.8282375, 6.331544, 12.062299, 0.20654824, 8.809195, 11.091459, 1.1908052, 4.9040737, 11.823216, 5.0959263, 7.093648, 12.062299, 0.20654824, 3.2847202, 12.062299, 3.2528744)
+[sub_resource type="BoxShape3D" id="BoxShape3D_vl05q"]
+size = Vector3(16, 12, 11)
 
 [node name="Corner Office" type="StaticBody3D" unique_id=992123845]
 
@@ -173,5 +173,6 @@ points = PackedVector3Array(3.2847202, 12.062299, 4.0141826, 8.076392, 11.824855
 mesh = SubResource("ArrayMesh_ouvkd")
 surface_material_override/0 = SubResource("ShaderMaterial_xiiax")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=837404990]
-shape = SubResource("ConvexPolygonShape3D_vl05q")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=674024695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6, 0.5)
+shape = SubResource("BoxShape3D_vl05q")
