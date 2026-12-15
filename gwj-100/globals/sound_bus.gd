@@ -14,13 +14,15 @@ extends Node
 #endregion
 
 #region Music
-
-#endregion
-
-#region Misc
+@onready var track_1: AudioStreamPlayer = $"Music/Track 1"
 
 #endregion
 
 #region UI SFX
+@onready var accept_button: AudioStreamPlayer = $"UI SFX/Accept Button"
+@onready var focus_button: AudioStreamPlayer = $"UI SFX/Focus Button"
+@onready var clicking: AudioStreamPlayer = $"UI SFX/Clicking"
+
+#region Misc
 
 #endregion

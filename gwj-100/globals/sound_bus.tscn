@@ -8,6 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://bloykxrk4c3kg" path="res://sounds/sfx/shotgun_reload.ogg" id="6_mgaup"]
 [ext_resource type="AudioStream" uid="uid://dtnf5a1oojf5y" path="res://sounds/sfx/rpg_sfx.ogg" id="7_s2it7"]
 [ext_resource type="AudioStream" uid="uid://b08ijityo48dd" path="res://sounds/sfx/explosion.ogg" id="8_nnofq"]
+[ext_resource type="AudioStream" uid="uid://mi8ii0vc331n" path="res://sounds/ui/accept_button.ogg" id="9_dncrl"]
+[ext_resource type="AudioStream" uid="uid://dtxlugikr0uu3" path="res://sounds/music/digboy.mp3" id="9_s6oln"]
+[ext_resource type="AudioStream" uid="uid://qmqeism5ip6e" path="res://sounds/ui/focus_button.ogg" id="10_s6oln"]
+[ext_resource type="AudioStream" uid="uid://bxg5dno0e5u0" path="res://sounds/ui/menu_futuristic_clicking.ogg" id="12_bmvmn"]
 
 [node name="SoundBus" type="Node" unique_id=966433901]
 script = ExtResource("1_4k06p")
@@ -62,13 +66,28 @@ playback_type = 1
 
 [node name="Music" type="Node" parent="." unique_id=1859014257]
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="Music" unique_id=353295889]
+[node name="Track 1" type="AudioStreamPlayer" parent="Music" unique_id=353295889]
+stream = ExtResource("9_s6oln")
+volume_db = -5.0
 bus = &"Music"
 playback_type = 1
 
 [node name="UI SFX" type="Node" parent="." unique_id=971032365]
 
-[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="UI SFX" unique_id=1901458296]
+[node name="Accept Button" type="AudioStreamPlayer" parent="UI SFX" unique_id=1901458296]
+stream = ExtResource("9_dncrl")
+bus = &"UI SFX"
+playback_type = 1
+
+[node name="Focus Button" type="AudioStreamPlayer" parent="UI SFX" unique_id=1147889658]
+stream = ExtResource("10_s6oln")
+max_polyphony = 10
+bus = &"UI SFX"
+playback_type = 1
+
+[node name="Clicking" type="AudioStreamPlayer" parent="UI SFX" unique_id=848406082]
+stream = ExtResource("12_bmvmn")
+pitch_scale = 3.0
 bus = &"UI SFX"
 playback_type = 1
 
