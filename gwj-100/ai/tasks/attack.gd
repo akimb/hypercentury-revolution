@@ -6,6 +6,7 @@ func _enter() -> void:
 	print("IN STATE: ATTACK")
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0
+	agent.anim_player.play("walk_to_shoot")
 	shoot_time = agent.shooting_delay_time
 
 func _update(delta: float) -> void:
@@ -22,6 +23,7 @@ func shoot_at_player() -> void:
 	if not agent.enemy_projectile:
 		return
 	
+	agent.anim_player.play("shoot")
 	var b := agent.enemy_projectile.instantiate() as Node3D
 	b.global_transform = agent.bullet_spawner.global_transform
 	agent.get_tree().current_scene.add_child(b)

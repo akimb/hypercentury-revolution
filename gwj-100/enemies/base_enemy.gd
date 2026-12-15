@@ -4,6 +4,7 @@ class_name BaseEnemy extends CharacterBody3D
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
 @export var shooting_delay_time := 1.0
+@export var anim_player : AnimationPlayer
 
 @onready var damage_number_spawnpoint: Marker3D = $"Damage Number Spawnpoint"
 @onready var attack_range: Area3D = $"Attack Range"
