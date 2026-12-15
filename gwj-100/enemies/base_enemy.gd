@@ -22,6 +22,7 @@ class_name BaseEnemy extends CharacterBody3D
 static var _damage_number_pool: Array = []
 var player : Player
 var scaling_wall := false
+var player_in_range := false
 const DAMAGE_NUMBER = preload("uid://c830anl422bor")
 var no_turning_states : Array[LimboState]
 var current_health : float = max_health:
@@ -29,8 +30,10 @@ var current_health : float = max_health:
 		current_health = value
 
 func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
 	no_turning_states = [climb, death]
 	state_machine.initial_state = chase
+	
 	state_machine.initialize(self)
 	state_machine.set_active(true)
 	
@@ -47,21 +50,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func look_at_player() -> void:
-	if player == null:
+	if not player:
 		return
 	
 	if state_machine.get_active_state() in no_turning_states:
 		return
 	
 	var target := player.global_position
-	target.y = global_position.y
+	#target.y = global_position.y
 	
-	if global_position.distance_squared_to(target) > 0.01:
+	if global_position.distance_to(target) > 0.01:
 		look_at(target, Vector3.UP, true)
-	#var adjusted_dir = direction
-	#adjusted_dir.y = 0
-	#if global_position.distance_squared_to(global_position + adjusted_dir) > 0.1:
-	#	look_at(global_position + adjusted_dir, Vector3.UP, true)
+		
+		## Commented out because we still want the robot to look at the player
+		## it is above the player. Unsure how to resolve when it 
+		#global_rotation_degrees.x = clampf(global_rotation_degrees.x, -25.0, 0.0)
 
 func calculate_damage(damage : float) -> void:
 	if state_machine.get_active_state() == death:
@@ -103,3 +106,13 @@ static func _get_damage_number() -> DamageNumber:
 	var number := DAMAGE_NUMBER.instantiate() as DamageNumber
 	number.tree_exiting.connect(func(): _damage_number_pool.append(number))
 	return number
+
+
+func _on_attack_range_body_entered(body: Node3D) -> void:
+	if body is Player:
+		player_in_range = true
+
+
+func _on_attack_range_body_exited(body: Node3D) -> void:
+	if body is Player:
+		player_in_range = false
