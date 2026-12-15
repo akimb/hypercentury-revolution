@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
 [ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
 [ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="6_t1uik"]
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="7_8ksxm"]
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
 
@@ -34,6 +35,58 @@ shader_parameter/mask_edge = 0.195
 shader_parameter/animation_speed = 20.0
 shader_parameter/blur_strength = 0.00999999977648
 shader_parameter/effect_power = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tits"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.27398866, 0.21327004, 1)
+border_width_bottom = 2
+border_color = Color(0.6277908, 1.9131974e-06, 3.3691526e-07, 1)
+corner_radius_top_right = 19
+corner_radius_bottom_left = 19
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_gtgpj"]
+font = ExtResource("7_8ksxm")
+font_size = 32
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ksxm"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgaqg"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6, 1, 0.6, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
 albedo_color = Color(1, 0, 1, 1)
@@ -120,14 +173,94 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.000183
-offset_top = -16.0
-offset_right = 15.999817
-offset_bottom = 16.0
+offset_left = -24.000183
+offset_top = -24.0
+offset_right = 23.999817
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_t1uik")
 expand_mode = 1
+
+[node name="Player Healthbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=896368011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1819531618]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 68.0
+offset_right = 517.0
+offset_bottom = 91.0
+theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
+step = 1.0
+value = 95.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1775248400]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 20.0
+offset_right = 274.0
+offset_bottom = 53.0
+text = "HEALTH"
+label_settings = SubResource("LabelSettings_gtgpj")
+vertical_alignment = 1
+
+[node name="Meter Progressbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2143443486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -107.0
+offset_top = -191.0
+offset_right = -81.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tgaqg")
+step = 1.0
+value = 54.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=198791833]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -191.0
+offset_right = -24.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "METER"
+label_settings = SubResource("LabelSettings_gtgpj")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="LeftCorrector" type="RayCast3D" parent="." unique_id=626190353]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
