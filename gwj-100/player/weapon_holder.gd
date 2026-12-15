@@ -17,6 +17,7 @@ func set_active_weapon(active_weapon: WeaponBase) -> void:
 	for child in get_children():
 		if child == active_weapon:
 			child.visible = true
+			child.replace_crosshair()
 			child.process_mode = Node.PROCESS_MODE_INHERIT
 		else:
 			child.visible = false
