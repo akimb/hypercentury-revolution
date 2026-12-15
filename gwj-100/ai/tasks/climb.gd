@@ -1,6 +1,6 @@
 extends LimboState
 
-@export var rise_speed := 0.2
+@export var rise_speed := 1.0
 @export var extra_rise_time := 0.5
 @export var cross_time := 0.7
 
