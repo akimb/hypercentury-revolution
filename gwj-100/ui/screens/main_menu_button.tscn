@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://8ihj7f170esc"]
+
+[ext_resource type="Theme" uid="uid://b1yhaocy2ecip" path="res://ui/ui_themes/buttons.tres" id="1_5mhvx"]
+[ext_resource type="Script" uid="uid://gcuvc4dyinyw" path="res://ui/screens/main_menu_button.gd" id="2_v6s5y"]
+
+[node name="Button" type="Button" unique_id=2017463402]
+offset_right = 208.0
+offset_bottom = 88.0
+theme = ExtResource("1_5mhvx")
+theme_override_constants/outline_size = 60
+theme_override_font_sizes/font_size = 80
+text = "Play"
+flat = true
+script = ExtResource("2_v6s5y")

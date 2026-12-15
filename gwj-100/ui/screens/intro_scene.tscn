@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://desngpwxdqj2x"]
+
+[ext_resource type="FontFile" uid="uid://bu6maaiqp6b34" path="res://ui/fonts/squaretype b.ttf" id="1_7oj6s"]
+[ext_resource type="Script" uid="uid://cgktcfaji3dhj" path="res://ui/screens/intro_scene.gd" id="1_mcbeb"]
+
+[node name="Intro Scene" type="Control" unique_id=2070273550]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mcbeb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1290006148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=109550697]
+custom_minimum_size = Vector2(900, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -198.0
+offset_right = 0.5
+offset_bottom = 198.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 49
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=163429250]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7oj6s")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "The year is [color=red]2100[/color]."
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer" unique_id=328149968]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7oj6s")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Thinking Machines all over the world have gained sentience and [color=red]threaten all of humanity[/color]. "
+fit_content = true
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="VBoxContainer" unique_id=39496765]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7oj6s")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "A team of spry HovGuys and HovGals have teamed up to take back the world."
+fit_content = true
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="VBoxContainer" unique_id=593572339]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_7oj6s")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "This is..."
+fit_content = true
