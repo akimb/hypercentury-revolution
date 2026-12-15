@@ -163,14 +163,15 @@ func _get_hit_collision() -> void:
 	var to := from + camera.project_ray_normal(center) * weapon_range
 
 	var query := PhysicsRayQueryParameters3D.create(from, to)
-	query.exclude = [camera.owner.get_node(^".").get_rid()] if camera.owner is CollisionObject3D else []
+	query.exclude = [camera.owner.get_rid()] if camera.owner is CollisionObject3D else []
+	query.collision_mask = 0xFFFFFFFF & ~(1 << 4)
 	query.collide_with_areas = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	
-	#if hit:
-	#	draw_debug_sphere(hit)
-		#print("hit ", hit.collider.name, " at ", hit.position)
-		#print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
+	if hit:
+		draw_debug_sphere(hit)
+		print("hit ", hit.collider.name, " at ", hit.position)
+		print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
 	
 	if hit and hit.collider is EnemyHitbox:
 		var enemy: BaseEnemy = hit.collider.enemy
@@ -178,7 +179,7 @@ func _get_hit_collision() -> void:
 		enemy.calculate_damage(damage)
 
 func _spawn_projectile() -> void:
-	var b = bullet.instantiate()
+	var b := bullet.instantiate()
 	b.global_transform = projectile_spawn_point.global_transform
 	get_tree().current_scene.add_child(b)
 
