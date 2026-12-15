@@ -5,10 +5,10 @@ extends Node3D
 @export var follow_speed := 10.0
 @export var turn_speed := 4.0 
 @export var mouse_sensitivity := 0.005
-@export var min_pitch_deg := -30.0
+@export var min_pitch_deg := -40.0
 @export var max_pitch_deg := 30.0
-@export var min_yaw_deg := -75.0
-@export var max_yaw_deg := 75.0
+@export var min_yaw_deg := -80.0
+@export var max_yaw_deg := 80.0
 @export var shoulder_offset := 0.6
 @export var swap_time := 0.5
  
