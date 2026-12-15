@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_ud3an"]
 [ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
 [ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
-[ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="6_t1uik"]
 [ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="7_8ksxm"]
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
+[ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="7_tgaqg"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
@@ -42,8 +42,8 @@ content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
 bg_color = Color(0, 0, 0, 1)
-corner_radius_top_right = 19
-corner_radius_bottom_left = 19
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
 corner_detail = 1
 shadow_size = 2
 shadow_offset = Vector2(4, 4)
@@ -56,8 +56,8 @@ content_margin_bottom = 2.0
 bg_color = Color(1, 0.27398866, 0.21327004, 1)
 border_width_bottom = 2
 border_color = Color(0.6277908, 1.9131974e-06, 3.3691526e-07, 1)
-corner_radius_top_right = 19
-corner_radius_bottom_left = 19
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="LabelSettings" id="LabelSettings_gtgpj"]
@@ -179,7 +179,6 @@ offset_right = 23.999817
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("6_t1uik")
 expand_mode = 1
 
 [node name="Player Healthbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=896368011]
@@ -196,12 +195,13 @@ layout_mode = 0
 offset_left = 41.0
 offset_top = 68.0
 offset_right = 517.0
-offset_bottom = 91.0
+offset_bottom = 96.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_tgaqg")
 theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
 step = 1.0
 value = 95.0
-show_percentage = false
 
 [node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1775248400]
 layout_mode = 0
@@ -229,7 +229,7 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -107.0
+offset_left = -101.0
 offset_top = -191.0
 offset_right = -81.0
 offset_bottom = -27.0
