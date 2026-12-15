@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y = get_gravity().y * delta
+		velocity.y += get_gravity().y * delta
 	
 	move_and_slide()
 
@@ -36,6 +36,9 @@ func spawn_damage_number(damage_value : float) -> void:
 		1.0
 	)
 
+# Default state: Chase Player
+# if within specified distance, 
+# switch to attack state
  
 static func _get_damage_number() -> DamageNumber:
 	while not _damage_number_pool.is_empty():
