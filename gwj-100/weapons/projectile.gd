@@ -9,8 +9,10 @@ class_name Projectile extends RigidBody3D
 @export var spawn_on_hit: PackedScene
 @export var spawn_on_timeout: PackedScene
 
-@export var on_hit_damage:float = 0.0
+@export var min_damage := 8.0
+@export var max_damage := 14.0
 
+var on_hit_damage := 0.0
 var entities : Node3D
 
 func _ready() -> void:
@@ -21,6 +23,7 @@ func _ready() -> void:
 
 func on_object_hit(body:Node):
 	if body.has_method("calculate_damage"):
+		on_hit_damage = floorf(randf_range(min_damage, max_damage))
 		body.calculate_damage(on_hit_damage)
 	if spawn_on_hit != null:
 		var n_on_hit = spawn_on_hit.instantiate()
