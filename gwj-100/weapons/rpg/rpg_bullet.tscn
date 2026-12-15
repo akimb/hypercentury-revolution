@@ -31,7 +31,8 @@ max_contacts_reported = 4
 initial_velocity = Vector3(0, 0, -50)
 projectile_lifetime = 0.0
 spawn_on_hit = ExtResource("2_3ciqn")
-on_hit_damage = 10.0
+min_damage = 90.0
+max_damage = 110.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=792717264]
 mesh = SubResource("SphereMesh_3ciqn")
