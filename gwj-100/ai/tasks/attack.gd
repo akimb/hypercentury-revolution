@@ -9,14 +9,13 @@ func _enter() -> void:
 	shoot_time = agent.shooting_delay_time
 
 func _update(delta: float) -> void:
-	#if agent.player == null or not agent.attack_range.overlaps_body(agent.player):
-	#	agent.switch_to(agent.chase)
-	#	return
-
+	if not agent.player_in_range:
+		agent.switch_to(agent.chase)
+		return
+	
 	shoot_time -= delta
 	if shoot_time <= 0.0:
 		shoot_time += agent.shooting_delay_time
-		print("shooting")
 		shoot_at_player()
 
 func shoot_at_player() -> void:
