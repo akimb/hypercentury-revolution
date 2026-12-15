@@ -1,31 +1,80 @@
 class_name BaseEnemy extends CharacterBody3D
 
 @export var max_health := 100.0
+@export var enemy_speed := 6.0
+@export var enemy_projectile : PackedScene
+@export var shooting_delay_time := 1.0
 
 @onready var damage_number_spawnpoint: Marker3D = $"Damage Number Spawnpoint"
+@onready var attack_range: Area3D = $"Attack Range"
+@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+@onready var wall_checker: RayCast3D = $"Wall Checker"
+@onready var bullet_spawner: Marker3D = $"Bullet Spawner"
+
+@onready var state_machine: LimboHSM = $"State Machine"
+@onready var chase: LimboState = $"State Machine/Chase"
+@onready var climb: LimboState = $"State Machine/Climb"
+@onready var attack: LimboState = $"State Machine/Attack"
+@onready var hurt: LimboState = $"State Machine/Hurt"
+@onready var stun: LimboState = $"State Machine/Stun"
+@onready var death: LimboState = $"State Machine/Death"
 
 static var _damage_number_pool: Array = []
+var player : Player
+var scaling_wall := false
 const DAMAGE_NUMBER = preload("uid://c830anl422bor")
-
+var no_turning_states : Array[LimboState]
 var current_health : float = max_health:
 	set(value):
 		current_health = value
-		
-		if current_health <= 0.0:
-			print("DEATH")
 
 func _ready() -> void:
+	no_turning_states = [climb, death]
+	state_machine.initial_state = chase
+	state_machine.initialize(self)
+	state_machine.set_active(true)
+	
 	current_health = max_health
 
+func switch_to(state: LimboState) -> void:
+	state_machine.change_active_state(state)
+
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
+	if not scaling_wall and not is_on_floor():
 		velocity.y += get_gravity().y * delta
-	
+		
+	look_at_player()
 	move_and_slide()
 
+func look_at_player() -> void:
+	if player == null:
+		return
+	
+	if state_machine.get_active_state() in no_turning_states:
+		return
+	
+	var target := player.global_position
+	target.y = global_position.y
+	
+	if global_position.distance_squared_to(target) > 0.01:
+		look_at(target, Vector3.UP, true)
+	#var adjusted_dir = direction
+	#adjusted_dir.y = 0
+	#if global_position.distance_squared_to(global_position + adjusted_dir) > 0.1:
+	#	look_at(global_position + adjusted_dir, Vector3.UP, true)
+
 func calculate_damage(damage : float) -> void:
+	if state_machine.get_active_state() == death:
+		return
+	
 	current_health -= damage
 	spawn_damage_number(damage)
+	
+	## TODO Implement states
+	#if current_health <= 0.0:
+	#	switch_to(death)
+	#elif state_machine.get_active_state() != stun:
+	#	switch_to(hurt)
 
 func spawn_damage_number(damage_value : float) -> void:
 	var number := _get_damage_number()
@@ -39,6 +88,11 @@ func spawn_damage_number(damage_value : float) -> void:
 # Default state: Chase Player
 # if within specified distance, 
 # switch to attack state
+
+# if shot at, pause its movement and be stunned 
+# if its head is landed on, stun for a while
+
+# 
  
 static func _get_damage_number() -> DamageNumber:
 	while not _damage_number_pool.is_empty():
