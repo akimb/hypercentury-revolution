@@ -1,0 +1,31 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://biaeuwledt5yt"]
+
+[ext_resource type="Script" uid="uid://bjvnca70br8av" path="res://ai/tasks/wall_ahead.gd" id="1_n80ai"]
+[ext_resource type="Script" uid="uid://bgwf11xjxfiat" path="res://ai/tasks/chase_player.gd" id="1_qea8h"]
+[ext_resource type="Script" uid="uid://b3ntpqr4flc7y" path="res://ai/tasks/scale_wall.gd" id="2_n80ai"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_a33f8"]
+
+[sub_resource type="BTAction" id="BTAction_nghdh"]
+script = ExtResource("1_n80ai")
+
+[sub_resource type="BTAction" id="BTAction_g6hsj"]
+script = ExtResource("2_n80ai")
+
+[sub_resource type="BTSequence" id="BTSequence_315q6"]
+custom_name = "Scale Wall"
+children = [SubResource("BTAction_nghdh"), SubResource("BTAction_g6hsj")]
+
+[sub_resource type="BTAction" id="BTAction_6nrfu"]
+script = ExtResource("1_qea8h")
+
+[sub_resource type="BTSequence" id="BTSequence_a33f8"]
+custom_name = "Chase Player"
+children = [SubResource("BTAction_6nrfu")]
+
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_qea8h"]
+children = [SubResource("BTSequence_315q6"), SubResource("BTSequence_a33f8")]
+
+[resource]
+blackboard_plan = SubResource("BlackboardPlan_a33f8")
+root_task = SubResource("BTDynamicSelector_qea8h")
