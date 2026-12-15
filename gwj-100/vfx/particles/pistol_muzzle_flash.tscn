@@ -116,6 +116,7 @@ script = ExtResource("1_gjf34")
 
 [node name="Muzzle Plane" type="GPUParticles3D" parent="." unique_id=47770740]
 material_override = SubResource("StandardMaterial3D_akjle")
+emitting = false
 amount = 1
 lifetime = 0.05
 explosiveness = 0.7
@@ -126,6 +127,7 @@ draw_pass_1 = ExtResource("2_gjf34")
 
 [node name="Muzzle Cone" type="GPUParticles3D" parent="." unique_id=1762183005]
 material_override = SubResource("StandardMaterial3D_eef68")
+emitting = false
 amount = 1
 lifetime = 0.05
 explosiveness = 0.7
@@ -136,6 +138,7 @@ draw_pass_1 = ExtResource("4_6ekrq")
 
 [node name="Beam Flash" type="GPUParticles3D" parent="." unique_id=951119736]
 material_override = SubResource("StandardMaterial3D_a7mmx")
+emitting = false
 amount = 1
 lifetime = 0.05
 explosiveness = 0.7
@@ -146,6 +149,7 @@ draw_pass_1 = SubResource("QuadMesh_ykfnp")
 
 [node name="Sparks" type="GPUParticles3D" parent="." unique_id=1263309333]
 material_override = SubResource("StandardMaterial3D_efb02")
+emitting = false
 amount = 20
 lifetime = 0.3
 explosiveness = 0.7
