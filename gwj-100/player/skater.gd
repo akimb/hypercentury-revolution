@@ -248,3 +248,8 @@ func spin_trick() -> void:
 	
 	spin_tween = create_tween()
 	spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0)
+
+
+func _on_head_hitter_body_entered(body: Node3D) -> void:
+	if body is BaseEnemy:
+		body.switch_to(body.stun)

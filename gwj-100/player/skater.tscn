@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://baxwx7bg8qykn"]
 
 [ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
+[ext_resource type="PackedScene" uid="uid://ehj51eh6xrsx" path="res://player/skateboard.glb" id="2_5pfag"]
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
 [ext_resource type="Script" uid="uid://b4iw2ykwc7yu0" path="res://player/camera_shake.gd" id="3_t1uik"]
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_ud3an"]
@@ -10,6 +11,14 @@
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
 [ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="7_tgaqg"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
+[ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
+[ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
+emission_enabled = true
+emission = Color(0, 0.8666667, 1, 1)
+emission_energy_multiplier = 4.0
+rim_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
 size = Vector3(0.30055237, 0.034942627, 1.0020142)
@@ -95,6 +104,9 @@ albedo_color = Color(1, 0, 1, 1)
 radius = 0.26660156
 height = 1.1311035
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_fngk5"]
+size = Vector3(0.35827637, 0.20507813, 1)
+
 [node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("skateboard_mesh", "ray_correctors") groups=["entity", "player"]]
 collision_layer = 2
 collision_mask = 5
@@ -105,11 +117,18 @@ floor_block_on_wall = false
 floor_max_angle = 1.4503686
 floor_snap_length = 0.3
 script = ExtResource("1_qnw3k")
-skateboard_mesh = NodePath("CSGBox3D")
+skateboard_mesh = NodePath("skateboard")
 ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
-ride_height = 0.2
+ride_height = 0.3
+
+[node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
+visible = false
 smoothing_angle = 0.0
 size = Vector3(0.29785156, 0.03463745, 1)
 
@@ -300,3 +319,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
+
+[node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
+crosshair_type = ExtResource("12_tdpj1")
+
+[node name="Head Hitter" type="Area3D" parent="." unique_id=557149585]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head Hitter" unique_id=1225661083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0014038086, -0.08230901, 0)
+shape = SubResource("BoxShape3D_fngk5")
+
+[connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
+
+[editable path="skateboard"]
