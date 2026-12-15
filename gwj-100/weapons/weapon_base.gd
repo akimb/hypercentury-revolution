@@ -10,7 +10,7 @@ enum WEAPON_TYPE {
 @export var weapon_mesh : Node3D
 @export var muzzle_flash : Array[MuzzleFlash] = []
 @export var weapon_type : WEAPON_TYPE
-
+@export var crosshair_type : Texture2D
 #@export var damage := 10.0
 @export var min_damage := 8.0
 @export var max_damage := 14.0
@@ -39,6 +39,7 @@ var charge := 0.0
 var reloading := false
 var player : Player
 var weapon_raycast : RayCast3D
+
 
 var current_ammo: int = magazine_size:
 	set(value):
@@ -140,6 +141,11 @@ func reload() -> void:
 	
 	reloading = false
 	can_shoot = true
+
+func replace_crosshair() -> void:
+	if not player.is_node_ready():
+		await player.ready
+	player.crosshair.texture = crosshair_type
 
 func _animate_shooting() -> void:
 	player.main_camera.shake(shake_intensity)
