@@ -11,7 +11,8 @@ enum WEAPON_TYPE {
 @export var muzzle_flash : Array[MuzzleFlash] = []
 @export var weapon_type : WEAPON_TYPE
 @export var crosshair_type : Texture2D
-#@export var damage := 10.0
+
+@export var meter_fill_value := 1.0
 @export var min_damage := 8.0
 @export var max_damage := 14.0
 @export var crit_chance := 5.0
@@ -175,7 +176,8 @@ func _get_hit_collision() -> void:
 		var enemy: BaseEnemy = hit.collider.enemy
 		var damage := floorf(randf_range(min_damage, max_damage))
 		enemy.calculate_damage(damage)
-		#player.build_meter(enemy.hit_meter_value)
+		if enemy.state_machine.get_active_state().name != "Death":
+			player.build_meter(meter_fill_value)
 
 func _spawn_projectile() -> void:
 	var b := bullet.instantiate()
