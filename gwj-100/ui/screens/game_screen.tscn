@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://bkj2d523r3wva"]
 
 [ext_resource type="Theme" uid="uid://y5nnl486vvka" path="res://ui/ui_themes/main_menu_theme.tres" id="1_3w26s"]
-[ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="2_5je74"]
 [ext_resource type="Theme" uid="uid://b1yhaocy2ecip" path="res://ui/ui_themes/buttons.tres" id="3_8y7tq"]
 [ext_resource type="FontFile" uid="uid://c3glj0k0erqug" path="res://ui/fonts/gomarice_kamone_4.ttf" id="4_4pkeh"]
 [ext_resource type="Script" uid="uid://bomy4n05085g2" path="res://ui/screens/main_menu.gd" id="5_5je74"]
+[ext_resource type="FontFile" uid="uid://c4mpx2q7ilxsc" path="res://ui/fonts/08 Underground.ttf" id="5_frk5s"]
 [ext_resource type="PackedScene" uid="uid://8ihj7f170esc" path="res://ui/screens/main_menu_button.tscn" id="6_8y7tq"]
 [ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="6_a36ut"]
 [ext_resource type="Texture2D" uid="uid://bipcpwvobdjn8" path="res://assets/environment/store_lawson.png" id="7_f3mdf"]
@@ -156,9 +156,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -540.0
-offset_top = 16.0
+offset_top = 39.0
 offset_right = 541.0
-offset_bottom = 216.0
+offset_bottom = 239.0
 grow_horizontal = 2
 theme = ExtResource("1_3w26s")
 bbcode_enabled = true
@@ -169,16 +169,18 @@ vertical_alignment = 1
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="Title Screen" unique_id=665952988]
 layout_mode = 0
-offset_left = 289.0
-offset_top = 130.0
-offset_right = 1123.0
-offset_bottom = 283.0
+offset_left = 480.0
+offset_top = 222.0
+offset_right = 1136.0
+offset_bottom = 342.0
+rotation = -0.109309375
 theme_override_colors/default_color = Color(1, 0.3882353, 0.5411765, 1)
-theme_override_fonts/normal_font = ExtResource("2_5je74")
-theme_override_font_sizes/normal_font_size = 150
+theme_override_fonts/normal_font = ExtResource("5_frk5s")
+theme_override_font_sizes/normal_font_size = 107
 bbcode_enabled = true
 text = "revolution!"
 fit_content = true
+autowrap_mode = 0
 
 [node name="Button" type="Label" parent="Title Screen" unique_id=1433158884]
 layout_mode = 1
@@ -384,5 +386,13 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "textures - http://opengameart.org"
+
+[node name="Label2" type="Label" parent="Credits Menu" unique_id=1535310736]
+layout_mode = 0
+offset_top = 23.0
+offset_right = 263.0
+offset_bottom = 72.0
+text = "special thanks -
+TranquilMarmot"
 
 [connection signal="pressed" from="Main Menu/Button Container/Play" to="Main Menu" method="_on_play_pressed"]
