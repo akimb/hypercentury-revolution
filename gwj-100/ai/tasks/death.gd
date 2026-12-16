@@ -7,6 +7,7 @@ func _enter() -> void:
 	agent.anim_player.play("DEATH")
 	agent.set_collision_mask_value(2, false)
 	agent.set_collision_layer_value(3, false)
+	agent.look_at_modifier_3d.active = false
 
 func _update(delta: float) -> void:
 	

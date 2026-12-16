@@ -1,5 +1,12 @@
 extends LimboState
 
+var min_strafe_factor := -5.0
+var max_strafe_factor := 5.0
+
+@onready var path_update_delay: Timer = $"../../Path Update Delay"
+
+var random_strafe_vector : Vector3
+
 func _enter() -> void:
 	agent.anim_player.play("running", 0.5)
 
@@ -12,7 +19,7 @@ func _update(_delta: float) -> void:
 		agent.switch_to(self, agent.climb)
 		return
 	
-	agent.nav_agent.target_position = agent.player.global_position
+	 
 	
 	var next_position = agent.nav_agent.get_next_path_position()
 	var direction = agent.global_position.direction_to(next_position)
@@ -26,3 +33,12 @@ func _update(_delta: float) -> void:
 
 func _exit() -> void:
 	agent.anim_player.stop()
+
+
+func _on_path_update_delay_timeout() -> void:
+	random_strafe_vector = Vector3(
+		randf_range(min_strafe_factor, max_strafe_factor), 
+		0.0, 
+		randf_range(min_strafe_factor, max_strafe_factor)
+	)
+	agent.nav_agent.target_position = agent.player.global_position

@@ -22,6 +22,8 @@ class_name BaseEnemy extends CharacterBody3D
 @onready var hurt: LimboState = $"State Machine/Hurt"
 @onready var stun: LimboState = $"State Machine/Stun"
 @onready var death: LimboState = $"State Machine/Death"
+@onready var target_tracker: Marker3D = $"Target Tracker"
+@onready var look_at_modifier_3d: LookAtModifier3D = $enemy_robot2/Armature/Skeleton3D/LookAtModifier3D
 
 static var _damage_number_pool: Array = []
 var player : Player
@@ -54,7 +56,8 @@ func switch_to(prev_state : LimboState, state: LimboState) -> void:
 func _physics_process(delta: float) -> void:
 	if not scaling_wall and not is_on_floor():
 		velocity.y += get_gravity().y * delta
-		
+	
+	target_tracker.global_position = player.global_position
 	look_at_player()
 	move_and_slide()
 
@@ -66,7 +69,6 @@ func look_at_player() -> void:
 		return
 	
 	target = player.global_position
-	target.y += global_position.y
 	
 	if global_position.distance_to(target) > 0.01:
 		look_at(target, Vector3.UP, true)
