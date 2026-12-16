@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://k1vx1uq7rbbe"]
+
+[ext_resource type="Script" uid="uid://brl8225dhqmkk" path="res://vfx/particles/muzzle_flash.gd" id="1_jsd4g"]
+[ext_resource type="Texture2D" uid="uid://dv4thxrl54xkl" path="res://vfx/textures/Flare13.png" id="2_u0jcd"]
+[ext_resource type="ArrayMesh" uid="uid://cdh4vwsncr2ih" path="res://vfx/particles/MuzzlePlanes01.obj" id="3_u0jcd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akjle"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_u0jcd")
+stencil_flags = 2
+
+[sub_resource type="Curve" id="Curve_b4y1p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sl2d4"]
+curve = SubResource("Curve_b4y1p")
+
+[sub_resource type="Curve" id="Curve_56dgt"]
+_data = [Vector2(0, 0), 0.0, 2.9778678, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y8vnu"]
+curve = SubResource("Curve_56dgt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l0dfg"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_y8vnu")
+color = Color(1.1551381e-06, 0.7170467, 0.53900886, 1)
+alpha_curve = SubResource("CurveTexture_sl2d4")
+
+[node name="RPG Exhaust Flash" type="Node3D" unique_id=1441817659]
+script = ExtResource("1_jsd4g")
+
+[node name="Muzzle Plane" type="GPUParticles3D" parent="." unique_id=47770740]
+material_override = SubResource("StandardMaterial3D_akjle")
+emitting = false
+amount = 1
+lifetime = 0.09999999999999999
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_l0dfg")
+draw_pass_1 = ExtResource("3_u0jcd")
