@@ -1,7 +1,6 @@
 extends LimboState
 
 func _enter() -> void:
-	print("IN STATE: CHASE")
 	agent.anim_player.play("running", 0.5)
 
 func _update(_delta: float) -> void:

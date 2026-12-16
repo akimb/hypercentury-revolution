@@ -1,10 +1,15 @@
 extends Marker3D
 
+signal weapon_changed(weapon: WeaponBase)
+
 @export var weapon_1 : WeaponBase
 @export var weapon_2 : WeaponBase
 @export var weapon_3 : WeaponBase
 
+var current_weapon : WeaponBase
+
 func _ready() -> void:
+	current_weapon = weapon_1
 	set_active_weapon(weapon_1)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -16,21 +21,24 @@ func _unhandled_input(event: InputEvent) -> void:
 func set_active_weapon(active_weapon: WeaponBase) -> void:
 	for child in get_children():
 		if child == active_weapon:
+			current_weapon = active_weapon
 			child.visible = true
 			child.replace_crosshair()
 			child.process_mode = Node.PROCESS_MODE_INHERIT
 		else:
 			child.visible = false
 			child.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	weapon_changed.emit(current_weapon)
 
 func next_weapon() -> void:
 	var index = get_current_index()
-	index = wrapi(index + 1, 0, get_child_count())
+	index = wrapi(index - 1, 0, get_child_count())
 	set_active_weapon(get_child(index))
 
 func previous_weapon() -> void:
 	var index = get_current_index()
-	index = wrapi(index - 1, 0, get_child_count())
+	index = wrapi(index + 1, 0, get_child_count())
 	set_active_weapon(get_child(index))
 
 func get_current_index() -> int:
@@ -39,3 +47,6 @@ func get_current_index() -> int:
 			return index
 	
 	return 0
+
+func get_active_weapon() -> WeaponBase:
+	return current_weapon

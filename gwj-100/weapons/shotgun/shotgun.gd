@@ -17,5 +17,6 @@ func _animate_reload() -> void:
 	await SoundBus.shotgun_reload.finished
 	var tween := create_tween()
 	tween.tween_property(weapon_mesh, "rotation_degrees:x", 720.0, 0.2).from(0.0)
-	SoundBus.shotgun_twirl.play()
+	SoundBus.twirl.pitch_scale = 0.8
+	SoundBus.twirl.play()
 	await tween.finished

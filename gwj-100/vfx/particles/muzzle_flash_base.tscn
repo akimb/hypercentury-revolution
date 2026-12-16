@@ -35,6 +35,7 @@ color = Color(1.1551381e-06, 0.7170467, 0.53900886, 1)
 alpha_curve = SubResource("CurveTexture_sl2d4")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eef68"]
+transparency = 1
 blend_mode = 1
 cull_mode = 2
 shading_mode = 0
@@ -79,6 +80,7 @@ alpha_curve = SubResource("CurveTexture_vul6u")
 size = Vector2(2, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efb02"]
+transparency = 1
 blend_mode = 1
 cull_mode = 2
 shading_mode = 0
@@ -108,12 +110,8 @@ alpha_curve = SubResource("CurveTexture_wkrii")
 [sub_resource type="QuadMesh" id="QuadMesh_6ekrq"]
 size = Vector2(0.2, 1)
 
-[node name="Muzzle Flash Base" type="Node3D" unique_id=1441817659 node_paths=PackedStringArray("muzzle_plane", "muzzle_cone", "beam_flash", "sparks")]
+[node name="Muzzle Flash Base" type="Node3D" unique_id=1441817659]
 script = ExtResource("1_7legs")
-muzzle_plane = NodePath("Muzzle Plane")
-muzzle_cone = NodePath("Muzzle Cone")
-beam_flash = NodePath("Beam Flash")
-sparks = NodePath("Sparks")
 
 [node name="Muzzle Plane" type="GPUParticles3D" parent="." unique_id=47770740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3380525)

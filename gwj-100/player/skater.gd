@@ -190,7 +190,7 @@ func _physics_process(delta):
 			grounded = false
 			jump_timer = maximum_air_time
 		else:
-			spin_trick()
+			determine_hypercombo()
 	
 	if not grounded:
 		velocity.y -= GRAVITY * delta
@@ -461,6 +461,8 @@ func reset_orientation() -> bool:
 	return false
 
 func handle_front_crash() -> void:
+	if velocity.length() < 5.0:
+		return
 	var forward := -global_basis.z
 	
 	forward_corrector.force_raycast_update()
@@ -480,7 +482,16 @@ func spin_trick() -> void:
 		return
 	
 	spin_tween = create_tween()
-	spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0)
+	spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_IN_OUT)
+
+func determine_hypercombo() -> void:
+	if meter_bar.value >= 100.0:
+		start_hypercombo()
+	else:
+		spin_trick()
+
+func start_hypercombo() -> void:
+	pass
 
 func build_meter(meter_value: float) -> void:
 	if meter_bar.value >= 100.0:

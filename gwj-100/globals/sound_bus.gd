@@ -1,16 +1,19 @@
 extends Node
 
 #region SFX
+@onready var twirl: AudioStreamPlayer = $"SFX/Twirl"
+@onready var explosion: AudioStreamPlayer = $SFX/Explosion
+@onready var charge_ready: AudioStreamPlayer = $"SFX/Charge Ready"
+
 @onready var pistol: AudioStreamPlayer = $SFX/Pistol
 @onready var pistol_reload: AudioStreamPlayer = $"SFX/Pistol Reload"
-@onready var pistol_twirl: AudioStreamPlayer = $"SFX/Pistol Twirl"
 
 @onready var shotgun: AudioStreamPlayer = $SFX/Shotgun
 @onready var shotgun_reload: AudioStreamPlayer = $"SFX/Shotgun Reload"
-@onready var shotgun_twirl: AudioStreamPlayer = $"SFX/Shotgun Twirl"
 
 @onready var rpg: AudioStreamPlayer = $SFX/RPG
-@onready var explosion: AudioStreamPlayer = $SFX/Explosion
+@onready var laser_gun: AudioStreamPlayer = $"SFX/Laser Gun"
+
 #endregion
 
 #region Music

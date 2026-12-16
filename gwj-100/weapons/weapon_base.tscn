@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://6m5w4276usji"]
 
 [ext_resource type="Script" uid="uid://b6udfva6em23e" path="res://weapons/weapon_base.gd" id="1_7e6sf"]
+[ext_resource type="PackedScene" uid="uid://5rn17itpgwdw" path="res://vfx/particles/charge_ready_indicator.tscn" id="2_nb7sg"]
 
 [node name="Weapon Base" type="Node3D" unique_id=1448404196]
 script = ExtResource("1_7e6sf")
+weapon_name = "[WEAPON NAME]"
+weapon_description = "[WEAPON DESCRIPTION]"
+weapon_subtext = "[WEAPON SUBTEXT]"
 
 [node name="Cooldown Timer" type="Timer" parent="." unique_id=1237986117]
 
 [node name="Projectile Spawn Point" type="Marker3D" parent="." unique_id=1871538322]
+
+[node name="Charge Ready Particle" parent="." unique_id=794696151 instance=ExtResource("2_nb7sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6566839)
+visible = false

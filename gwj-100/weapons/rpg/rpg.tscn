@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dmpwj16a32le" path="res://weapons/rpg/rpg.gd" id="2_52sik"]
 [ext_resource type="PackedScene" uid="uid://cnta570onylxr" path="res://vfx/particles/rpg_muzzle_flash.tscn" id="3_r7aoa"]
 [ext_resource type="PackedScene" uid="uid://cduq68n4pq35k" path="res://weapons/rpg/rpg_bullet.tscn" id="3_xcnp3"]
+[ext_resource type="PackedScene" uid="uid://c3sq43ir4da1j" path="res://weapons/rpg/rpg_non_lethal_bullet.tscn" id="4_mr3rt"]
 [ext_resource type="PackedScene" uid="uid://cwtfj5lpqpkwc" path="res://weapons/rpg/rpg.glb" id="4_xcnp3"]
 [ext_resource type="PackedScene" uid="uid://k1vx1uq7rbbe" path="res://vfx/particles/rpg_exhaust_flash.tscn" id="6_f20f6"]
 
@@ -27,23 +28,34 @@ stencil_mode = 1
 stencil_flags = 2
 stencil_outline_thickness = 0.005
 
-[node name="RPG" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_7d5jj")]
+[node name="RPG" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_7d5jj")]
 script = ExtResource("2_52sik")
+non_lethal = false
+weapon_name = "Crankshot"
+weapon_description = "HovTeam dug this one out of one B.O.T's cold, mechanical hands and jerry-rigged it to better suit yours. 
+
+We'd say something along the lines of \"with great power comes great responsibility\", but knowing you, you'll probably be too blast-happy to care."
+weapon_subtext = "[CHARGE ONE SHOT]
+
+Grants no meter. Can swap out regular ammunition for non-lethal, kinetic ammunition.
+
+Extremely powerful, limited ammo capacity. Unlimited range, but projectiles are affected by gravity. Large knockback power."
 weapon_mesh = NodePath("rpg")
-muzzle_flash = [NodePath("Muzzle Flash Base"), NodePath("RPG Exhaust Flash")]
 weapon_type = 2
+meter_fill_value = 0.0
 min_damage = 90.0
 max_damage = 110.0
 magazine_size = 4
 ammo_capacity = 12
-reload_time = 1.5
+reload_time = 2.0
+recoil_knockback = 10.0
 shake_intensity = 1.5
 projectile_weapon = true
-bullet = ExtResource("3_xcnp3")
+bullet = Array[PackedScene]([ExtResource("3_xcnp3"), ExtResource("4_mr3rt")])
 
 [node name="rpg" parent="." index="1" unique_id=1418000857 instance=ExtResource("4_xcnp3")]
 
-[node name="Cylinder" parent="rpg" index="0" unique_id=925671018]
+[node name="Cylinder" parent="rpg" index="0" unique_id=1508826505]
 material_overlay = SubResource("StandardMaterial3D_xcnp3")
 
 [node name="Muzzle Flash Base" parent="." index="2" unique_id=1441817659 instance=ExtResource("3_r7aoa")]

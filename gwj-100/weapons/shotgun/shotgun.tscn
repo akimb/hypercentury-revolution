@@ -8,6 +8,13 @@
 
 [node name="Shotgun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_rxqsx")]
 script = ExtResource("2_ggjqm")
+weapon_name = "Boomie"
+weapon_description = "Whenever you need a bit of oomph to take out the bigger B.O.Ts, you reach for Boomie. It only holds two rounds, but do you really need any more? "
+weapon_subtext = "[SEMI-AUTO]
+
+Grants a medium amount of meter. 
+
+Powerful, but smaller range and knocks back anything it touches. Including you."
 weapon_mesh = NodePath("m870")
 muzzle_flash = [NodePath("Shotgun Muzzle Flash"), NodePath("Shotgun Muzzle Flash2")]
 crosshair_type = ExtResource("3_f42wg")

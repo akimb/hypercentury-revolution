@@ -1,11 +1,17 @@
 class_name WeaponBase extends Node3D
 
+signal ammo_changed
+
 enum WEAPON_TYPE {
 	SEMI_AUTO,
 	FULL_AUTO,
 	CHARGE_ONE_SHOT,
 	CHARGE_FULL_AUTO,
 }
+
+@export var weapon_name : String
+@export_multiline("Weapon Description") var weapon_description : String
+@export_multiline("Weapon Subtext") var weapon_subtext : String
 
 @export var weapon_mesh : Node3D
 @export var muzzle_flash : Array[MuzzleFlash] = []
@@ -19,40 +25,54 @@ enum WEAPON_TYPE {
 
 @export var weapon_range := 100.0
 @export var magazine_size := 16
-@export var ammo_capacity := 100
+@export var ammo_capacity := 100:
+	set(value):
+		ammo_capacity = value
+		ammo_changed.emit()
+
 @export var ammo_per_shot := 1
 @export var charge_time := 0.5
 @export var rate_of_fire := 4.0
 @export var reload_time := 1.0
-@export var recoil_knockback := 1.0
+@export var recoil_knockback := 0.0
 @export var shake_intensity := 0.2
 
 @export var projectile_weapon := false
-@export var bullet : PackedScene
+@export var bullet : Array[PackedScene]
 @export var infinite_ammo := false
 
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 @onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
+@onready var charge_ready_particle: MeshInstance3D = $"Charge Ready Particle"
 
 var shooting := false
 var can_shoot := true
 var charge := 0.0
 var reloading := false
+var trigger_locked := false
 var player : Player
-var weapon_raycast : RayCast3D
 
 
 var current_ammo: int = magazine_size:
 	set(value):
 		current_ammo = value
+		ammo_changed.emit()
 
 func _ready() -> void:
 	cooldown_timer.one_shot = true
 	player = get_tree().get_first_node_in_group("player")
-	weapon_raycast = get_tree().get_first_node_in_group("weapon_raycast")
 	current_ammo = magazine_size
+	charge_ready_particle.hide()
 
 func _physics_process(delta: float) -> void:
+	if trigger_locked:
+		shooting = false
+		trigger_locked = Input.is_action_pressed("shoot")
+	else:
+		update_trigger(delta)
+		
+
+func update_trigger(delta: float) -> void:
 	match weapon_type:
 		
 		WEAPON_TYPE.SEMI_AUTO:
@@ -65,25 +85,44 @@ func _physics_process(delta: float) -> void:
 			shooting = false
 			
 			if Input.is_action_pressed("shoot") and can_shoot and cooldown_timer.is_stopped():
+				var was_charged := charge >= charge_time
 				charge += delta
+				
+				if not was_charged and charge >= charge_time:
+					SoundBus.charge_ready.play()
+					charge_ready_particle.show()
 			else:
 				if Input.is_action_just_released("shoot"):
 					shooting = charge >= charge_time
 					charge = 0.0
+					charge_ready_particle.hide()
 
 				charge = move_toward(charge, 0.0, delta)
 			
 		WEAPON_TYPE.CHARGE_FULL_AUTO:
 			shooting = false
 			if Input.is_action_pressed("shoot") and can_shoot and cooldown_timer.is_stopped():
+				var was_charged := charge >= charge_time
 				charge += delta
-				shooting = charge >= charge_time
+				var is_charged := charge >= charge_time
+				
+				# play once, on the frame the charge completes
+				if is_charged and not was_charged:
+					SoundBus.charge_ready.play()
+				
+				# only fire after the sound has finished
+				shooting = is_charged and not SoundBus.charge_ready.playing
+				
+				if shooting:
+					_play_charge_full_auto_sfx()
 			else:
 				if Input.is_action_just_released("shoot"):
 					charge = 0.0
+					SoundBus.charge_ready.stop()
+					_stop_charge_full_auto_sfx()
 	
 	if shooting and cooldown_timer.is_stopped() and can_shoot and current_ammo > 0:
-		cooldown_timer.start(1.0 / rate_of_fire)
+		cooldown_timer.start(get_cooldown())
 		if not ammo_capacity_is_depleted():
 			if not mag_is_depleted():
 				shoot()
@@ -95,6 +134,16 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("reload") and current_ammo < magazine_size:
 		reload()
+
+func _release_trigger() -> void:
+	trigger_locked = true
+	charge = 0.0
+	charge_ready_particle.hide()
+	SoundBus.charge_ready.stop()
+	_stop_charge_full_auto_sfx()
+
+func get_cooldown() -> float:
+	return 1.0 / rate_of_fire
 
 func mag_is_depleted() -> bool:
 	return false
@@ -108,11 +157,23 @@ func shoot() -> void:
 	else:
 		_spawn_projectile()
 	
+	apply_recoil()
+	
 	current_ammo -= ammo_per_shot
 	_animate_shooting()
 	
 	if current_ammo <= 0:
+		_release_trigger()
 		reload()
+
+func apply_recoil() -> void:
+	if recoil_knockback <= 0.0:
+		return
+	
+	var backward := get_viewport().get_camera_3d().global_basis.z.normalized()
+	if backward.y > 0.0 and player.velocity.y < 0.0:
+		player.velocity.y = 0.0
+	player.velocity += backward * recoil_knockback
 
 func reload() -> void:
 	if reloading or current_ammo >= magazine_size:
@@ -154,6 +215,12 @@ func _animate_shooting() -> void:
 func _animate_reload() -> void:
 	pass
 
+func _play_charge_full_auto_sfx() -> void:
+	pass
+	
+func _stop_charge_full_auto_sfx() -> void:
+	pass
+
 func _get_hit_collision() -> void:
 	var camera := get_viewport().get_camera_3d()
 	var center := get_viewport().get_visible_rect().size / 2.0
@@ -179,8 +246,11 @@ func _get_hit_collision() -> void:
 		if enemy.state_machine.get_active_state().name != "Death":
 			player.build_meter(meter_fill_value)
 
+func get_bullet_scene() -> PackedScene:
+	return bullet[0]
+
 func _spawn_projectile() -> void:
-	var b := bullet.instantiate()
+	var b := get_bullet_scene().instantiate()
 	b.shooter = self
 	b.global_transform = projectile_spawn_point.global_transform
 	get_tree().current_scene.add_child(b)

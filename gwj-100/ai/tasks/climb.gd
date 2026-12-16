@@ -7,7 +7,6 @@ extends LimboState
 var _clear_time := 0.0
 
 func _enter() -> void:
-	print("IN STATE: CLIMB")
 	_clear_time = 0.0
 	agent.scaling_wall = true
 

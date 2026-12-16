@@ -3,7 +3,6 @@ extends LimboState
 var shoot_time := 0.0
 
 func _enter() -> void:
-	print("IN STATE: ATTACK")
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0
 	agent.anim_player.play("walk_to_shoot", 0.5)

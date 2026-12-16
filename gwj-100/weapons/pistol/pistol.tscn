@@ -8,6 +8,15 @@
 
 [node name="Pistol" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_5icxk")]
 script = ExtResource("2_fcwqf")
+weapon_name = "Poppy"
+weapon_description = "Good ol' standard issue popgun given to every revolutionary. It ain't gonna win you many battles against the big B.O.Ts, but it will never fail to get you out in a pinch."
+weapon_subtext = "[FULL-AUTO]
+
+Grants a small amount of meter. 
+
+Medium range.
+
+Infinite ammo. Blast away!"
 weapon_mesh = NodePath("TAU_45")
 muzzle_flash = [NodePath("Muzzle Flash")]
 weapon_type = 1

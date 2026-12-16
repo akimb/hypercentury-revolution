@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://nvpf2l41m17c"]
+
+[ext_resource type="Script" uid="uid://brl8225dhqmkk" path="res://vfx/particles/muzzle_flash.gd" id="1_kowkl"]
+[ext_resource type="ArrayMesh" uid="uid://cdh4vwsncr2ih" path="res://vfx/particles/MuzzlePlanes01.obj" id="2_gfr3h"]
+[ext_resource type="Texture2D" uid="uid://chwhdhr8yegsf" path="res://vfx/textures/spark_03.png" id="2_idv8e"]
+[ext_resource type="ArrayMesh" uid="uid://bicfumqhjts0m" path="res://vfx/particles/MuzzleCone01.obj" id="3_idv8e"]
+[ext_resource type="Texture2D" uid="uid://bjqfkag1bumdc" path="res://vfx/textures/Ring07.png" id="4_idv8e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akjle"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_idv8e")
+stencil_flags = 2
+
+[sub_resource type="Curve" id="Curve_b4y1p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sl2d4"]
+curve = SubResource("Curve_b4y1p")
+
+[sub_resource type="Curve" id="Curve_56dgt"]
+_data = [Vector2(0, 0), 0.0, 2.9778678, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y8vnu"]
+curve = SubResource("Curve_56dgt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l0dfg"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_y8vnu")
+color = Color(0.94465923, 0.44815654, 0, 1)
+alpha_curve = SubResource("CurveTexture_sl2d4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eef68"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("4_idv8e")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tca8r"]
+load_path = "res://.godot/imported/Beam01.png-441e32ac54bcd32dda88027e6ae843c3.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a7mmx"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = SubResource("CompressedTexture2D_tca8r")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_32agh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vul6u"]
+curve = SubResource("Curve_32agh")
+
+[sub_resource type="Curve" id="Curve_3ou2j"]
+_data = [Vector2(0, 0), 0.0, 2.9778678, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5idxp"]
+curve = SubResource("Curve_3ou2j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_18iub"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_5idxp")
+color = Color(0.94509804, 0.44705883, 0, 1)
+alpha_curve = SubResource("CurveTexture_vul6u")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ykfnp"]
+size = Vector2(2, 2)
+
+[node name="Laser Muzzle Flash" type="Node3D" unique_id=1441817659]
+script = ExtResource("1_kowkl")
+
+[node name="Muzzle Plane" type="GPUParticles3D" parent="." unique_id=47770740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3380525)
+material_override = SubResource("StandardMaterial3D_akjle")
+emitting = false
+amount = 1
+lifetime = 0.05
+explosiveness = 0.7
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_l0dfg")
+draw_pass_1 = ExtResource("2_gfr3h")
+
+[node name="Muzzle Cone" type="GPUParticles3D" parent="." unique_id=1762183005]
+material_override = SubResource("StandardMaterial3D_eef68")
+emitting = false
+amount = 1
+lifetime = 0.05
+explosiveness = 0.7
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_l0dfg")
+draw_pass_1 = ExtResource("3_idv8e")
+
+[node name="Beam Flash" type="GPUParticles3D" parent="." unique_id=951119736]
+material_override = SubResource("StandardMaterial3D_a7mmx")
+emitting = false
+amount = 1
+lifetime = 0.05
+explosiveness = 0.7
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_18iub")
+draw_pass_1 = SubResource("QuadMesh_ykfnp")

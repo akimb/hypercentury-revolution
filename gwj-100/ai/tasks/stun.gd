@@ -3,7 +3,6 @@ extends LimboState
 var stun_timing := 0.0
 
 func _enter() -> void:
-	print("IN STATE: STUN")
 	stun_timing = agent.stun_time
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0

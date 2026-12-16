@@ -15,7 +15,9 @@
 [ext_resource type="Script" uid="uid://c7wk1pevgy5m1" path="res://player/meter_progressbar.gd" id="9_kbj0g"]
 [ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="11_8523m"]
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
+[ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="12_ae65a"]
 [ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
+[ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="17_ylms7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
 emission_enabled = true
@@ -112,6 +114,12 @@ font_color = Color(1, 0.8156863, 0.2509804, 1)
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_ylms7"]
+font = ExtResource("7_8ksxm")
+font_size = 48
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qnw3k"]
 radius = 0.26660156
 height = 1.1311035
@@ -139,7 +147,7 @@ ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePat
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
@@ -308,52 +316,117 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
-[node name="Control" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2004512000]
+[node name="Coins" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2004512000]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Control" unique_id=130675953]
+[node name="TextureRect" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=130675953]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -48.0
-offset_top = 20.0
-offset_right = -8.0
-offset_bottom = 60.0
+offset_left = -62.0
+offset_top = 63.0
+offset_right = -22.0
+offset_bottom = 103.0
 grow_horizontal = 0
 
-[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Control" unique_id=2008556627]
+[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=2008556627]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -100.0
-offset_top = 20.0
-offset_right = -57.0
-offset_bottom = 52.0
+offset_left = -114.0
+offset_top = 63.0
+offset_right = -71.0
+offset_bottom = 95.0
 grow_horizontal = 0
 text = "zc"
 label_settings = SubResource("LabelSettings_8523m")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Control" unique_id=480754840]
+[node name="Label2" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=480754840]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -379.0
-offset_top = 23.0
-offset_right = -114.0
-offset_bottom = 55.0
+offset_left = -393.0
+offset_top = 66.0
+offset_right = -128.0
+offset_bottom = 98.0
 grow_horizontal = 0
 text = "999999999"
 label_settings = SubResource("LabelSettings_8523m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ammo" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=730419917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_ae65a")
+
+[node name="Current Magazine" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=723519585]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -191.0
+offset_right = -196.0
+offset_bottom = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_ylms7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=297612294]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = -135.0
+offset_right = -188.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "/"
+label_settings = SubResource("LabelSettings_ylms7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Max Ammo" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=21553841]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -76.0
+offset_right = -144.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_ylms7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -387,13 +460,25 @@ weapon_2 = NodePath("Shotgun")
 
 [node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
+weapon_name = ""
+weapon_description = ""
+weapon_subtext = ""
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
+weapon_name = ""
+weapon_description = ""
+weapon_subtext = ""
 
 [node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
+weapon_name = ""
+weapon_description = ""
+weapon_subtext = ""
 crosshair_type = ExtResource("12_tdpj1")
+
+[node name="Laser Gun" parent="Weapon Holder" unique_id=1019435613 instance=ExtResource("17_ylms7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34262806, 0, -0.37828964)
 
 [node name="Head Hitter" type="Area3D" parent="." unique_id=557149585]
 collision_layer = 0

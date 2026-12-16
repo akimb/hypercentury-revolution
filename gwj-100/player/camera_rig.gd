@@ -24,8 +24,8 @@ var pivot := Vector3.ZERO
 var heading := 0.0
 var shoulder := 0.0
 var left_perspective := false
-var swap_tween: Tween
 var aiming := true
+var tween : Tween
  
  
 func _ready() -> void:
@@ -51,29 +51,22 @@ func _input(event: InputEvent) -> void:
 			deg_to_rad(max_pitch_deg)
 		)
  
-	if event.is_action_pressed("shift_camera"):
-		left_perspective = !left_perspective
-		if swap_tween:
-			swap_tween.kill()
-		swap_tween = create_tween()
-		swap_tween.tween_property(
-			self, "shoulder",
-			-shoulder_offset if left_perspective else shoulder_offset,
-			swap_time
-		).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT)
- 
 	if event.is_action_pressed("aim"):
-		main_camera.fov = Settings.fov - 15.0
+		aim_tweener(-15.0)
 		aiming = true
 		
 	elif event.is_action_released("aim"):
-		main_camera.fov = Settings.fov
+		aim_tweener()
 		aiming = false
 
-func _process(delta: float) -> void:
-
-		
+func aim_tweener(adjustment: float = 0.0) -> void:
+	if tween:
+		tween.kill()
 	
+	tween = create_tween()
+	tween.tween_property(main_camera, "fov", Settings.fov + adjustment, 0.2)
+
+func _process(delta: float) -> void:
 	var t := target.get_global_transform_interpolated()
 	var goal := t.origin + Vector3.UP * height
 	pivot = pivot.lerp(goal, 1.0 - exp(-follow_speed * delta))

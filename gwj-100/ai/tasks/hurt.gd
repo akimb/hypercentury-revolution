@@ -1,8 +1,6 @@
 extends LimboState
 
 func _enter() -> void:
-	#print("PREVIOUS STATE: ", agent.previous_state)
-	#print("IN STATE: HURT")
 	## TODO Play hurt animation
 	pass
 
