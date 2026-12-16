@@ -2,7 +2,7 @@ extends LimboState
 
 func _enter() -> void:
 	print("IN STATE: CHASE")
-	#agent.anim_player.play("chase")
+	agent.anim_player.play("running", 0.5)
 
 func _update(_delta: float) -> void:
 	if agent.player_in_range:
@@ -24,3 +24,6 @@ func _update(_delta: float) -> void:
 	else:
 		agent.velocity.x = move_toward(agent.velocity.x, 0, agent.enemy_speed)
 		agent.velocity.z = move_toward(agent.velocity.z, 0, agent.enemy_speed)
+
+func _exit() -> void:
+	agent.anim_player.stop()
