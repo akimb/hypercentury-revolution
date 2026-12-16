@@ -64,7 +64,13 @@ func look_at_player() -> void:
 		return
 	
 	target = player.global_position
-	#target.y = global_position.y
+	target.y += global_position.y
+	#if target.y > global_position.y:
+	#	target.y -= global_position.y
+	#else:
+	#	target.y += global_position.y
+	#else:
+	#	target.y = global_position.y
 	
 	if global_position.distance_to(target) > 0.01:
 		look_at(target, Vector3.UP, true)
