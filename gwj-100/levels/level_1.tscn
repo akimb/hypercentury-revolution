@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bphoe6pcd33mq"]
+
+[ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_vn7o3"]
+[ext_resource type="Texture2D" uid="uid://ble5ng3j4awd7" path="res://assets/environment/road.jpg" id="2_jirdo"]
+[ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="3_bt44k"]
+
+[sub_resource type="Gradient" id="Gradient_jirdo"]
+colors = PackedColorArray(0.22091568, 0.20762259, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8pr8v"]
+gradient = SubResource("Gradient_jirdo")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_bt44k"]
+panorama = ExtResource("1_vn7o3")
+energy_multiplier = 0.9
+
+[sub_resource type="Sky" id="Sky_6adnx"]
+sky_material = SubResource("PanoramaSkyMaterial_bt44k")
+
+[sub_resource type="Environment" id="Environment_kx6l7"]
+background_mode = 2
+sky = SubResource("Sky_6adnx")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_bloom = 0.1
+adjustment_contrast = 1.2
+adjustment_saturation = 0.7
+adjustment_color_correction = SubResource("GradientTexture1D_8pr8v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jirdo"]
+albedo_color = Color(0.13755062, 0.13755065, 0.13755062, 1)
+albedo_texture = ExtResource("2_jirdo")
+uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vn7o3"]
+material = SubResource("StandardMaterial3D_jirdo")
+size = Vector2(150, 150)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bt44k"]
+size = Vector3(150, 0.001, 150)
+
+[node name="Level 1" type="Node3D" unique_id=1463423755]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=629932477]
+environment = SubResource("Environment_kx6l7")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=28472117]
+mesh = SubResource("PlaneMesh_vn7o3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1312922227]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=571610408]
+shape = SubResource("BoxShape3D_bt44k")
+
+[node name="Skater" parent="." unique_id=260090058 instance=ExtResource("3_bt44k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2594144, 1.9511423, 6.870457)
