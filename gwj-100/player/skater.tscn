@@ -390,9 +390,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
-meter_fill_value = 10.0
 
-[node name="RPG" parent="Weapon Holder" unique_id=260367370 groups=["Player"] instance=ExtResource("11_tgaqg")]
+[node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
 crosshair_type = ExtResource("12_tdpj1")
 
