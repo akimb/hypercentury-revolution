@@ -14,6 +14,10 @@
 [ext_resource type="Script" uid="uid://bhaloya3502l0" path="res://ai/tasks/attack.gd" id="10_fngk5"]
 [ext_resource type="Script" uid="uid://b8by0e3bs3w77" path="res://ai/tasks/hurt.gd" id="12_7on22"]
 [ext_resource type="Script" uid="uid://6u0c5xr0oup" path="res://ai/tasks/stun.gd" id="13_katke"]
+[ext_resource type="Script" uid="uid://dbfa7irrflow6" path="res://ai/tasks/death.gd" id="14_qcwwv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_katke"]
+albedo_color = Color(1, 0, 1, 1)
 
 [sub_resource type="Animation" id="Animation_xens1"]
 resource_name = "shoot"
@@ -799,7 +803,8 @@ bones/59/rotation = Quaternion(0.20531787, -0.31463888, 0.9037098, -0.20531808)
 bones/60/rotation = Quaternion(0.89148986, 0.28133303, -0.011952284, -0.35490105)
 
 [node name="Cube_012" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1304612978) index="0" unique_id=2094780449]
-material_override = ExtResource("3_xens1")
+material_overlay = ExtResource("3_xens1")
+surface_material_override/0 = SubResource("StandardMaterial3D_katke")
 
 [node name="Cylinder_011" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1304612978) index="1" unique_id=1991478250]
 material_overlay = ExtResource("4_a33f8")
@@ -940,6 +945,7 @@ script = ExtResource("12_7on22")
 script = ExtResource("13_katke")
 
 [node name="Death" type="LimboState" parent="State Machine" unique_id=76973259]
+script = ExtResource("14_qcwwv")
 
 [node name="Attack Range" type="Area3D" parent="." unique_id=253393677]
 collision_layer = 16
