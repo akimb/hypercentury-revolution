@@ -280,7 +280,7 @@ script = ExtResource("1_lu6ml")
 environment = SubResource("Environment_iue75")
 
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("1_map7a")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.650848, 5.1, 20.702614)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.10833359, 4.879776, 6.885414)
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=390137950]
 transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 20, 0)
@@ -467,7 +467,13 @@ surface_material_override/0 = SubResource("MatSnake")
 shape = SubResource("Shape_SnakeRun")
 
 [node name="BaseEnemy" parent="." unique_id=1342956148 instance=ExtResource("8_vclie")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.599821, 5.734273, 20.988224)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.879604, 2.8070445, 6.5836697)
+
+[node name="BaseEnemy2" parent="." unique_id=385027260 instance=ExtResource("8_vclie")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.298763, 2.8070445, 10.833359)
+
+[node name="BaseEnemy3" parent="." unique_id=791863850 instance=ExtResource("8_vclie")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.325851, 2.8070447, 7.6325607)
 
 [node name="Box_Group" type="CSGCombiner3D" parent="." unique_id=547816270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4, 32.75)
