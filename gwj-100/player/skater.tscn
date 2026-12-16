@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="12_ae65a"]
 [ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
 [ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="17_ylms7"]
+[ext_resource type="AudioStream" uid="uid://dhuaell5qxvsb" path="res://sounds/sfx/combo.ogg" id="19_gsljx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
 emission_enabled = true
@@ -147,24 +148,24 @@ ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePat
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, 0.48)
-target_position = Vector3(0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.3, 0.48)
+target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastFront" type="RayCast3D" parent="." unique_id=1387842521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, -0.48)
-target_position = Vector3(0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.3, -0.48)
+target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastBack2" type="RayCast3D" parent="." unique_id=1350636170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, 0.48)
-target_position = Vector3(0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.3, 0.48)
+target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastFront2" type="RayCast3D" parent="." unique_id=86377661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, -0.48)
-target_position = Vector3(0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.3, -0.48)
+target_position = Vector3(0, -0.8, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1476795201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004348755, 0.0017852783, 0.00015258789)
@@ -439,7 +440,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0
 target_position = Vector3(0, -0.5, 0)
 
 [node name="ForwardCorrector" type="RayCast3D" parent="." unique_id=858392643]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4731278, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.10727662, -0.122087255)
 target_position = Vector3(0, -0.6, 0)
 
 [node name="BackwardCorrector" type="RayCast3D" parent="." unique_id=1157381251]
@@ -460,15 +461,9 @@ weapon_2 = NodePath("Shotgun")
 
 [node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
-weapon_name = ""
-weapon_description = ""
-weapon_subtext = ""
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
-weapon_name = ""
-weapon_description = ""
-weapon_subtext = ""
 
 [node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
@@ -476,6 +471,10 @@ weapon_name = ""
 weapon_description = ""
 weapon_subtext = ""
 crosshair_type = ExtResource("12_tdpj1")
+meter_fill_value = 1.0
+reload_time = 1.5
+recoil_knockback = 0.0
+bullet = Array[PackedScene]([])
 
 [node name="Laser Gun" parent="Weapon Holder" unique_id=1019435613 instance=ExtResource("17_ylms7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34262806, 0, -0.37828964)
@@ -496,7 +495,16 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6002197, 0)
 shape = SubResource("CapsuleShape3D_dchvb")
 
+[node name="SpinComboTimer" type="Timer" parent="." unique_id=844026888]
+wait_time = 0.5
+
+[node name="SpinComboSound" type="AudioStreamPlayer3D" parent="." unique_id=6143084]
+stream = ExtResource("19_gsljx")
+volume_db = -5.522
+pitch_scale = 0.79
+
 [connection signal="value_changed" from="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar" to="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" method="_on_meter_bar_value_changed"]
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
+[connection signal="timeout" from="SpinComboTimer" to="." method="_on_spin_combo_timer_timeout"]
 
 [editable path="skateboard"]
