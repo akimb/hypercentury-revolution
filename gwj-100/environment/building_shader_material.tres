@@ -2,39 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bipcpwvobdjn8" path="res://assets/environment/store_lawson.png" id="1_cobjq"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_csj1d"]
-render_priority = 1
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
-grow = true
-grow_amount = 0.05
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
-metadata/_stencil_owned = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_74oyr"]
-next_pass = SubResource("StandardMaterial3D_csj1d")
-stencil_mode = 1
-stencil_flags = 2
-stencil_outline_thickness = 0.05
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobjq"]
-render_priority = 1
-next_pass = SubResource("StandardMaterial3D_74oyr")
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
-grow = true
-grow_amount = 0.01
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
-metadata/_stencil_owned = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xiiax"]
-next_pass = SubResource("StandardMaterial3D_cobjq")
 stencil_mode = 1
 stencil_flags = 2
 
