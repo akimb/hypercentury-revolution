@@ -370,4 +370,19 @@ theme = ExtResource("3_8y7tq")
 text = "Quit"
 flat = true
 
+[node name="Credits Menu" type="Control" parent="." unique_id=381790881]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Credits Menu" unique_id=974239706]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "textures - http://opengameart.org"
+
 [connection signal="pressed" from="Main Menu/Button Container/Play" to="Main Menu" method="_on_play_pressed"]
