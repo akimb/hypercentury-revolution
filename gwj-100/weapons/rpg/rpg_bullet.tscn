@@ -29,7 +29,6 @@ gravity_scale = 0.5
 contact_monitor = true
 max_contacts_reported = 4
 initial_velocity = Vector3(0, 0, -50)
-projectile_lifetime = 0.0
 spawn_on_hit = ExtResource("2_3ciqn")
 min_damage = 90.0
 max_damage = 110.0
