@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_vn7o3"]
 [ext_resource type="Texture2D" uid="uid://ble5ng3j4awd7" path="res://assets/environment/road.jpg" id="2_jirdo"]
 [ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="3_bt44k"]
+[ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="4_kx6l7"]
 
 [sub_resource type="Gradient" id="Gradient_jirdo"]
 colors = PackedColorArray(0.22091568, 0.20762259, 0, 1, 1, 1, 1, 1)
@@ -40,6 +41,10 @@ size = Vector2(150, 150)
 [sub_resource type="BoxShape3D" id="BoxShape3D_bt44k"]
 size = Vector3(150, 0.001, 150)
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_n46q3"]
+vertices = PackedVector3Array(-74.5, 0.5, -74.5, -74.5, 0.5, 74.5, 74.5, 0.5, 74.5, 74.5, 0.5, -74.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
 [node name="Level 1" type="Node3D" unique_id=1463423755]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=629932477]
@@ -55,3 +60,18 @@ shape = SubResource("BoxShape3D_bt44k")
 
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("3_bt44k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2594144, 1.9511423, 6.870457)
+
+[node name="BaseEnemy" parent="." unique_id=1342956148 instance=ExtResource("4_kx6l7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023736477, 1.2766271, -4.5218716)
+
+[node name="BaseEnemy2" parent="." unique_id=731464866 instance=ExtResource("4_kx6l7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.19886, 1.2766266, -4.8587694)
+
+[node name="BaseEnemy3" parent="." unique_id=1029010333 instance=ExtResource("4_kx6l7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.460438, 1.2766266, -17.390224)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1603169076]
+navigation_mesh = SubResource("NavigationMesh_n46q3")
+
+[node name="Ground" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=485959780]
+mesh = SubResource("PlaneMesh_vn7o3")
