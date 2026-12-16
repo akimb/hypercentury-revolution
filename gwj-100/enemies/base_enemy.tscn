@@ -968,6 +968,9 @@ shape = SubResource("SphereShape3D_a33f8")
 target_desired_distance = 2.0
 path_max_distance = 10.01
 avoidance_enabled = true
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(0, 1, 0, 1)
 
 [node name="Bullet Spawner" type="Marker3D" parent="." unique_id=851206985]
 transform = Transform3D(-1.0000002, 0, -8.7422784e-08, 0, 0.99999994, 0, 8.74228e-08, 0, -1.0000001, 0, 0, 0.7067566)
@@ -981,7 +984,6 @@ material = SubResource("StandardMaterial3D_qcwwv")
 
 [node name="Path Update Delay" type="Timer" parent="." unique_id=324552341]
 process_callback = 0
-wait_time = 0.5
 autostart = true
 
 [connection signal="body_entered" from="Attack Range" to="." method="_on_attack_range_body_entered"]

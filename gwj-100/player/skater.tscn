@@ -144,27 +144,28 @@ floor_snap_length = 0.3
 script = ExtResource("1_qnw3k")
 skateboard_mesh = NodePath("skateboard")
 ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
+ride_height = 0.3
 
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.3, 0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.0019251406, 0.48)
 target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastFront" type="RayCast3D" parent="." unique_id=1387842521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.3, -0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.0019251406, -0.48)
 target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastBack2" type="RayCast3D" parent="." unique_id=1350636170]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.3, 0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.0019251406, 0.48)
 target_position = Vector3(0, -0.8, 0)
 
 [node name="RayCastFront2" type="RayCast3D" parent="." unique_id=86377661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.3, -0.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0.0019251406, -0.48)
 target_position = Vector3(0, -0.8, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1476795201]
@@ -176,6 +177,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.056011)
 top_level = true
 script = ExtResource("2_ud3an")
 target = NodePath("..")
+min_pitch_deg = -60.0
 shoulder_offset = 0.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=551409217]
@@ -472,9 +474,6 @@ weapon_description = ""
 weapon_subtext = ""
 crosshair_type = ExtResource("12_tdpj1")
 meter_fill_value = 1.0
-reload_time = 1.5
-recoil_knockback = 0.0
-bullet = Array[PackedScene]([])
 
 [node name="Laser Gun" parent="Weapon Holder" unique_id=1019435613 instance=ExtResource("17_ylms7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34262806, 0, -0.37828964)

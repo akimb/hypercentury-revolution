@@ -17,7 +17,8 @@ extends Node
 #endregion
 
 #region Music
-@onready var track_1: AudioStreamPlayer = $"Music/Track 1"
+@onready var lawsons: AudioStreamPlayer = $Music/Lawsons
+@onready var digboy_: AudioStreamPlayer = $"Music/Digboy!"
 
 #endregion
 

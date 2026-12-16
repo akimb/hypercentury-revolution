@@ -250,8 +250,22 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_32x6s")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wc1wi"]
+size = Vector3(8, 12, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hy7p2"]
+size = Vector3(16, 28, 16)
+
 [node name="Big Office" type="StaticBody3D" unique_id=260770654]
 
 [node name="big_office" type="MeshInstance3D" parent="." unique_id=982295648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("ArrayMesh_13tkw")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1086378873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 6, -6)
+shape = SubResource("BoxShape3D_wc1wi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110438319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 14, -4)
+shape = SubResource("BoxShape3D_hy7p2")

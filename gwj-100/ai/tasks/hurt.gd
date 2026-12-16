@@ -5,5 +5,7 @@ func _enter() -> void:
 	pass
 
 func _update(_delta: float) -> void:
-	if not agent.anim_player.is_playing():
-		agent.switch_to(self, agent.previous_state)
+	## TODO
+	#if not agent.anim_player.is_playing():
+	#	agent.switch_to(self, agent.previous_state)
+	agent.switch_to(self, agent.previous_state)

@@ -25,7 +25,6 @@ var shooter:Node3D
 func _ready() -> void:
 	if shooter is WeaponBase:
 		shooter = shooter.player
-		print("shooter: ", shooter)
 	if shooter:
 		shape_cast.add_exception(shooter)
 		add_collision_exception_with(shooter)

@@ -1,7 +1,7 @@
 extends LimboState
 
-var min_strafe_factor := -5.0
-var max_strafe_factor := 5.0
+var min_strafe_factor := -10.0
+var max_strafe_factor := 10.0
 
 @onready var path_update_delay: Timer = $"../../Path Update Delay"
 
@@ -18,8 +18,6 @@ func _update(_delta: float) -> void:
 	if agent.wall_checker.is_colliding():
 		agent.switch_to(self, agent.climb)
 		return
-	
-	 
 	
 	var next_position = agent.nav_agent.get_next_path_position()
 	var direction = agent.global_position.direction_to(next_position)
@@ -41,4 +39,4 @@ func _on_path_update_delay_timeout() -> void:
 		0.0, 
 		randf_range(min_strafe_factor, max_strafe_factor)
 	)
-	agent.nav_agent.target_position = agent.player.global_position
+	agent.nav_agent.target_position = agent.player.global_position + random_strafe_vector
