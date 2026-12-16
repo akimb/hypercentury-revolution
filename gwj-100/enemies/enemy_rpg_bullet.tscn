@@ -8,8 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("3_rlvh0")
 hit_mask = 3
-duration = 0.1
-radius = 2.0
+radius = 1.0
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb7sg"]
@@ -33,9 +32,13 @@ radius = 0.21075924
 _data = [Vector2(0, 0.9438202), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_kgwjr"]
+radius = 0.2
+
 [node name="RPG Bullet" unique_id=1536050353 instance=ExtResource("1_82a8p")]
-collision_mask = 11
+collision_mask = 3
 gravity_scale = 0.5
+continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 4
 initial_velocity = Vector3(0, 0, -50)
@@ -51,15 +54,23 @@ mesh = SubResource("SphereMesh_3ciqn")
 shape = SubResource("SphereShape3D_xntnb")
 
 [node name="Hitbox" parent="." index="3" unique_id=1535868401]
-collision_mask = 3
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0" unique_id=1837174593]
 shape = SubResource("SphereShape3D_wiw7v")
+disabled = true
 
 [node name="Trail3D" type="Trail3D" parent="." index="4" unique_id=1469749915]
 custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
 width_curve = SubResource("Curve_3ciqn")
 color = Color(0.8117647, 0.42352942, 0, 0.6431373)
+
+[node name="ShapeCast3D" parent="." index="5" unique_id=955495085]
+shape = SubResource("SphereShape3D_kgwjr")
+target_position = Vector3(0, 0, 0)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]

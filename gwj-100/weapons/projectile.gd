@@ -15,6 +15,7 @@ class_name Projectile extends RigidBody3D
 @export var max_damage := 14.0
 
 @onready var collision_shape_3d: CollisionShape3D = $Hitbox/CollisionShape3D
+@onready var shape_cast: ShapeCast3D = $ShapeCast3D
 
 var on_hit_damage := 0.0
 var entities : Node3D
@@ -24,13 +25,15 @@ func _ready() -> void:
 	if shooter is WeaponBase:
 		shooter = shooter.player
 		print("shooter: ", shooter)
-		
+	if shooter:
+		shape_cast.add_exception(shooter)
+		add_collision_exception_with(shooter)
 	linear_velocity = global_basis * initial_velocity
 	
 	if projectile_lifetime > 0.0:
 		lifetimer.start(projectile_lifetime)
 
-func on_object_hit(body:Node):
+func on_object_hit(body:Node, collision_point:Vector3 = global_position):
 
 	if body.has_method("calculate_damage"):
 		on_hit_damage = floorf(randf_range(min_damage, max_damage))
@@ -38,21 +41,31 @@ func on_object_hit(body:Node):
 	if spawn_on_hit != null:
 		var n_on_hit = spawn_on_hit.instantiate()
 		get_parent().add_child(n_on_hit)
-		n_on_hit.global_position = self.global_position
+		n_on_hit.global_position = collision_point
 	if explosion_on_hit != null:
-		explosion_on_hit.spawn(get_parent(), self.global_position)
+		explosion_on_hit.spawn(get_parent(), collision_point)
 		
 	queue_free()
 	collision_shape_3d.disabled = true
 	pass
 
+func _physics_process(delta):
+	var to = global_position + linear_velocity * delta
+
+	shape_cast.target_position = shape_cast.to_local(to)
+	shape_cast.force_shapecast_update()
+
+	if shape_cast.is_colliding():
+		on_object_hit(shape_cast.get_collider(0), shape_cast.get_collision_point(0))
+
 func _on_body_entered(body: Node) -> void:
 
 	on_object_hit(body)
+	pass
 
 func _on_hitbox_area_entered(area: Area3D) -> void:
 
-	on_object_hit(area.owner)
+	#on_object_hit(area.owner)
 	pass # Replace with function body.
 
 func _on_lifetime_timeout() -> void:
