@@ -112,8 +112,6 @@ func shoot() -> void:
 	
 	if current_ammo <= 0:
 		reload()
-	
-	print(str(current_ammo) + " / " + str(ammo_capacity))
 
 func reload() -> void:
 	if reloading or current_ammo >= magazine_size:
@@ -168,15 +166,16 @@ func _get_hit_collision() -> void:
 	query.collide_with_areas = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	
-	if hit:
-		draw_debug_sphere(hit)
-		print("hit ", hit.collider.name, " at ", hit.position)
-		print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
+	#if hit:
+	#	draw_debug_sphere(hit)
+	#	print("hit ", hit.collider.name, " at ", hit.position)
+	#	print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
 	
 	if hit and hit.collider is EnemyHitbox:
 		var enemy: BaseEnemy = hit.collider.enemy
 		var damage := floorf(randf_range(min_damage, max_damage))
 		enemy.calculate_damage(damage)
+		#player.build_meter(enemy.hit_meter_value)
 
 func _spawn_projectile() -> void:
 	var b := bullet.instantiate()
