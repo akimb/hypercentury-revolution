@@ -209,7 +209,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1819531618]
+[node name="Health Bar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1819531618]
 layout_mode = 0
 offset_left = 41.0
 offset_top = 68.0
@@ -241,7 +241,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
+[node name="Meter Bar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -256,7 +256,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
 theme_override_styles/fill = SubResource("StyleBoxFlat_tgaqg")
-step = 1.0
+step = 0.1
 value = 54.0
 fill_mode = 3
 show_percentage = false
