@@ -3,6 +3,8 @@ class_name BaseEnemy extends CharacterBody3D
 @export var max_health := 100.0
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
+@export var hit_meter_value := 1.0
+@export var death_meter_value := 2.0
 @export var shooting_delay_time := 1.0
 @export var stun_time := 1.0
 @export var anim_player : AnimationPlayer
@@ -26,7 +28,7 @@ var player : Player
 var target : Vector3
 var scaling_wall := false
 var player_in_range := false
-var is_stunned := false
+
 var previous_state : LimboState
 const DAMAGE_NUMBER = preload("uid://c830anl422bor")
 var no_turning_states : Array[LimboState]
@@ -65,19 +67,9 @@ func look_at_player() -> void:
 	
 	target = player.global_position
 	target.y += global_position.y
-	#if target.y > global_position.y:
-	#	target.y -= global_position.y
-	#else:
-	#	target.y += global_position.y
-	#else:
-	#	target.y = global_position.y
 	
 	if global_position.distance_to(target) > 0.01:
 		look_at(target, Vector3.UP, true)
-		
-		## Commented out because we still want the robot to look at the player
-		## it is above the player. Unsure how to resolve when it 
-		#global_rotation_degrees.x = clampf(global_rotation_degrees.x, -25.0, 0.0)
 
 func calculate_damage(damage : float) -> void:
 	if state_machine.get_active_state() == death:
@@ -87,10 +79,10 @@ func calculate_damage(damage : float) -> void:
 	spawn_damage_number(damage)
 	
 	## TODO Implement states
-	#if current_health <= 0.0:
-	#	switch_to(death)
-	#elif state_machine.get_active_state() != stun:
-	#	switch_to(hurt)
+	if current_health <= 0.0:
+		switch_to(previous_state, death)
+		return
+
 	var current := state_machine.get_active_state() as LimboState
 	if current == stun:
 		return
