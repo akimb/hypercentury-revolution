@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://pudpxjjw238o" path="res://enemies/metal_cartoon_shader.tres" id="5_a33f8"]
 [ext_resource type="Animation" uid="uid://djeo4n45ne0ao" path="res://assets/enemy_assets/enemy_robot_animations/running.res" id="8_7on22"]
 [ext_resource type="Script" uid="uid://dmqq6rvd38u2u" path="res://ai/tasks/chase.gd" id="8_315q6"]
+[ext_resource type="Animation" uid="uid://cjc1cqi7fs3wl" path="res://assets/enemy_assets/enemy_robot_animations/DEATH.res" id="8_qcwwv"]
 [ext_resource type="Script" uid="uid://pmse3kq4khxw" path="res://ai/tasks/climb.gd" id="9_j2d0b"]
 [ext_resource type="Script" uid="uid://bhaloya3502l0" path="res://ai/tasks/attack.gd" id="10_fngk5"]
 [ext_resource type="Script" uid="uid://b8by0e3bs3w77" path="res://ai/tasks/hurt.gd" id="12_7on22"]
@@ -713,6 +714,7 @@ tracks/48/keys = PackedFloat32Array(0, 1, -0.8914898, -0.28133306, 0.011952272, 
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jtyv1"]
 _data = {
+&"DEATH": ExtResource("8_qcwwv"),
 &"running": ExtResource("8_7on22"),
 &"shoot": SubResource("Animation_xens1"),
 &"walk_to_shoot": SubResource("Animation_35jd6")
@@ -741,170 +743,178 @@ anim_player = NodePath("enemy_robot2/AnimationPlayer")
 [node name="enemy_robot2" parent="." unique_id=1625498306 instance=ExtResource("2_bfj6p")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, 0)
 
-[node name="Skeleton3D" parent="enemy_robot2/Armature" parent_id_path=PackedInt32Array(1625498306, 923091871) index="0" unique_id=932040286]
+[node name="Skeleton3D" parent="enemy_robot2/Armature" parent_id_path=PackedInt32Array(1625498306, 1283458634) index="0" unique_id=1080870655]
 bones/0/rotation = Quaternion(0.99959505, 0.01655281, 0.016552847, -0.016179834)
-bones/2/position = Vector3(9.0093145e-08, -0.2869972, -2.601556e-08)
-bones/3/position = Vector3(0.64174825, 0.58257437, 3.269074e-07)
-bones/3/rotation = Quaternion(0.7014465, -0.089290135, 0.7014467, 0.08928995)
-bones/4/position = Vector3(-0.08751858, 0.2844453, -0.052277945)
-bones/4/rotation = Quaternion(0.47473967, 0.59833354, 0.39918202, 0.50722086)
-bones/5/rotation = Quaternion(0.47493705, 0.59640753, 0.401613, 0.50738543)
-bones/6/position = Vector3(0.08751852, 0.2844453, -0.052277956)
-bones/6/rotation = Quaternion(0.51686, -0.58681464, -0.40053943, 0.47756946)
-bones/7/rotation = Quaternion(0.5186068, -0.58439887, -0.40299338, 0.47657257)
-bones/8/position = Vector3(-0.08751855, 0.46254373, -0.052277952)
-bones/8/rotation = Quaternion(0.6309699, 0.47089082, 0.47183895, 0.39687157)
-bones/9/rotation = Quaternion(0.6296027, 0.47147754, 0.47168338, 0.3985275)
-bones/10/position = Vector3(0.08751854, 0.4625437, -0.052278012)
-bones/10/rotation = Quaternion(0.6419724, -0.42923325, -0.49910322, 0.39309835)
-bones/11/rotation = Quaternion(0.6410291, -0.4282801, -0.49995354, 0.39459404)
-bones/12/position = Vector3(0.64921576, 0.2090798, 2.9149595e-07)
-bones/12/rotation = Quaternion(-0.12864313, -0.09959052, -0.7802022, 0.60400116)
-bones/13/rotation = Quaternion(2.395753e-09, 1.3969766e-09, -4.3325027e-08, 1)
+bones/2/rotation = Quaternion(0.633135, 0.31486496, 0.63313526, 0.31486493)
+bones/3/position = Vector3(-1.1733955, -1.8402297, -0.46290466)
+bones/3/rotation = Quaternion(0.69419146, -0.45487088, 0.4276992, -0.35813993)
+bones/4/position = Vector3(-0.08751858, 0.2844452, -0.05227795)
+bones/4/rotation = Quaternion(0.47908533, 0.12588596, 0.7680654, 0.40583932)
+bones/5/rotation = Quaternion(0.47884414, 0.124577135, 0.7686684, 0.40538603)
+bones/6/position = Vector3(0.087518506, 0.28444526, -0.052277952)
+bones/6/rotation = Quaternion(0.82237524, -0.39586857, -0.3777884, 0.15576589)
+bones/7/rotation = Quaternion(0.82295156, -0.39507365, -0.37775153, 0.15482658)
+bones/8/position = Vector3(-0.08751855, 0.46254355, -0.052277945)
+bones/8/rotation = Quaternion(0.61193734, 0.058646165, 0.6789678, 0.4013679)
+bones/9/rotation = Quaternion(0.6116213, 0.057560295, 0.67933154, 0.40139115)
+bones/10/position = Vector3(0.08751853, 0.46254355, -0.052278038)
+bones/10/rotation = Quaternion(0.7960818, -0.38687825, -0.44836217, 0.12470143)
+bones/11/rotation = Quaternion(0.7963638, -0.3866484, -0.44824025, 0.124049895)
+bones/12/position = Vector3(0.634295, 0.45636636, 3.0922794e-07)
+bones/12/rotation = Quaternion(1.1916817e-07, -1.0152907e-07, -0.43865585, 0.8986552)
+bones/13/rotation = Quaternion(1.5528313e-14, -7.1054274e-15, -4.4407134e-08, 1)
+bones/14/position = Vector3(0.26918188, 0.06573924, -0.040482845)
 bones/14/rotation = Quaternion(0.7867888, 0.40957555, 0.40957564, -0.21321116)
-bones/15/rotation = Quaternion(-0.014848467, 0.16971864, 0.08588158, 0.9816311)
-bones/16/position = Vector3(0.10482295, 0.1094042, -4.7563957e-09)
-bones/17/position = Vector3(0.08083457, 0.15862888, -1.2821006e-09)
-bones/18/position = Vector3(-0.12826739, 0.20808686, 1.9576422e-08)
-bones/18/rotation = Quaternion(-3.2007556e-08, 6.2669216e-08, -0.7071068, 0.7071068)
-bones/19/rotation = Quaternion(-0.657909, -0.11642696, 0.40870368, 0.621741)
-bones/20/rotation = Quaternion(-0.40870377, 0.6217409, 0.65790904, -0.116426915)
-bones/21/rotation = Quaternion(0.70532495, 0.70532495, -0.050166797, -0.050167095)
-bones/22/rotation = Quaternion(-0.09553763, -1.4484633e-09, -3.062742e-08, 0.9954258)
-bones/23/rotation = Quaternion(0.05016704, -0.05016698, -0.70532495, 0.70532495)
-bones/24/rotation = Quaternion(-0.095537655, 8.620878e-09, -4.371374e-09, 0.9954258)
-bones/28/rotation = Quaternion(-0.16770324, 0.9738223, -0.14688838, -0.044381984)
-bones/29/position = Vector3(-0.07632059, 0.30461085, -0.1524722)
-bones/29/rotation = Quaternion(-0.76638, -0.28926077, 0.20254254, 0.536625)
-bones/30/rotation = Quaternion(-0.43924016, -0.13947934, -0.11070204, 0.88054454)
-bones/31/rotation = Quaternion(-0.16267642, 7.614918e-08, -1.8369316e-07, 0.9866795)
-bones/32/rotation = Quaternion(-0.015246572, 0.027331749, -0.8048618, 0.5926365)
-bones/34/position = Vector3(0.089174576, 0.29426485, -1.3160957e-07)
-bones/39/position = Vector3(-0.07632062, 0.30461097, 0.15247203)
-bones/39/rotation = Quaternion(-9.826367e-08, 0.5735764, 0.8191521, -4.2846395e-08)
-bones/40/rotation = Quaternion(-0.48650414, -0.30375016, -0.2518648, 0.7794958)
-bones/41/rotation = Quaternion(-0.08354335, -3.6811397e-08, 0.013261682, 0.9964159)
-bones/42/rotation = Quaternion(0.31909734, -0.58939725, 0.27243948, 0.69033647)
-bones/43/rotation = Quaternion(0.011957547, 0.7965194, -0.01206148, 0.6043744)
-bones/44/rotation = Quaternion(-0.17833935, -0.5404891, 0.34660444, 0.7456085)
-bones/45/rotation = Quaternion(-0.28780314, -6.6172895e-08, 5.4839738e-08, 0.9576896)
-bones/46/rotation = Quaternion(-0.28780326, 2.0681676e-07, -1.3015054e-07, 0.9576896)
-bones/47/rotation = Quaternion(-0.61914915, -0.025178337, 0.003451766, 0.78486204)
-bones/48/rotation = Quaternion(-0.5933662, 3.435779e-07, -1.8723412e-07, 0.80493265)
-bones/49/rotation = Quaternion(-0.5933665, -4.1631003e-07, -8.069899e-08, 0.8049324)
-bones/51/rotation = Quaternion(-9.826367e-08, 0.5735764, 0.8191521, -4.284639e-08)
-bones/54/rotation = Quaternion(-0.038497075, -0.66062355, 0.07282247, 0.7461845)
-bones/55/rotation = Quaternion(0.63742936, 0.011249661, -0.19932537, 0.7441953)
-bones/58/rotation = Quaternion(0.89148986, -0.281333, 0.011952197, -0.35490105)
-bones/59/rotation = Quaternion(0.20531787, -0.31463888, 0.9037098, -0.20531808)
-bones/60/rotation = Quaternion(0.89148986, 0.28133303, -0.011952284, -0.35490105)
+bones/15/position = Vector3(0.05097788, 0.44896585, -0.022189511)
+bones/15/rotation = Quaternion(-1.6075123e-08, -1.4326654e-15, 0.3677559, 0.9299224)
+bones/16/position = Vector3(0.104822956, 0.109404325, -3.3594092e-09)
+bones/16/rotation = Quaternion(-1.729718e-08, 7.185539e-08, -0.8070455, 0.5904892)
+bones/17/position = Vector3(0.080834575, 0.15862906, 6.634143e-09)
+bones/17/rotation = Quaternion(-5.418576e-08, 4.550666e-08, -0.51110953, 0.8595156)
+bones/18/position = Vector3(-0.1494915, 0.21107973, 2.7118778e-08)
+bones/18/rotation = Quaternion(-4.2139494e-08, 5.5680925e-08, -0.62538165, 0.78031904)
+bones/19/rotation = Quaternion(-0.7687866, -0.19567473, 0.37723383, 0.4778842)
+bones/20/rotation = Quaternion(-0.3772339, 0.47788417, 0.7687865, -0.1956747)
+bones/21/rotation = Quaternion(0.6449439, 0.76092964, -0.054121733, -0.045872442)
+bones/22/rotation = Quaternion(-0.07938063, 0.025770675, 0.55585134, 0.82708156)
+bones/23/rotation = Quaternion(0.044476338, -0.05527486, -0.7771395, 0.6253165)
+bones/24/rotation = Quaternion(-0.0892087, -0.016576067, -0.35753164, 0.9294827)
+bones/28/rotation = Quaternion(-0.16770321, 0.97382224, -0.14688835, -0.04438198)
+bones/29/position = Vector3(-0.17109738, 0.29912347, -1.0225718)
+bones/29/rotation = Quaternion(-0.8191522, -3.6751956e-08, 1.8662002e-08, 0.57357645)
+bones/30/rotation = Quaternion(-0.43267918, -1.0892202e-08, 3.4167874e-07, 0.90154797)
+bones/31/rotation = Quaternion(-0.13771822, -0.5251767, 0.086587116, 0.83529985)
+bones/32/rotation = Quaternion(-0.0447294, -0.456012, -0.24139413, 0.8554421)
+bones/33/position = Vector3(0.22078763, 0.59849477, -0.16460301)
+bones/34/position = Vector3(1.2498688, 0.98073465, -0.69162726)
+bones/39/position = Vector3(-0.19735248, 0.21883014, 1.0835291)
+bones/39/rotation = Quaternion(-9.5669506e-08, 0.5735764, 0.8191521, -4.3303807e-08)
+bones/40/rotation = Quaternion(0.032689717, 0.6376118, 0.18824163, 0.7462893)
+bones/41/rotation = Quaternion(-0.06952772, 0.6889095, -0.048179537, 0.71989477)
+bones/42/rotation = Quaternion(0.21907201, -0.6074266, 0.2714284, 0.7136996)
+bones/43/rotation = Quaternion(-0.13547885, 0.01835068, -0.014534388, 0.99050367)
+bones/44/rotation = Quaternion(-0.018687153, 0.00093780144, 0.1745683, 0.98446727)
+bones/45/rotation = Quaternion(0.028452491, 9.401052e-09, 3.4293468e-08, 0.99959517)
+bones/46/rotation = Quaternion(0.028452387, 1.5441488e-07, -2.6533144e-07, 0.9995952)
+bones/47/rotation = Quaternion(-0.0042212214, -0.017707018, 0.018229663, 0.9996682)
+bones/48/rotation = Quaternion(0.028452652, 2.798671e-07, -2.622786e-07, 0.99959517)
+bones/49/rotation = Quaternion(0.028452268, -2.793776e-07, 2.924692e-07, 0.99959517)
+bones/51/rotation = Quaternion(-9.566951e-08, 0.5735764, 0.8191521, -4.330381e-08)
+bones/54/rotation = Quaternion(0.11809985, -0.6420163, 0.10088082, 0.75079334)
+bones/55/rotation = Quaternion(0.0019456982, 0.015710827, -0.00041995844, 0.99987465)
+bones/57/position = Vector3(0.33033186, 0.4621968, -0.25529343)
+bones/57/rotation = Quaternion(0.8729804, 0.31104973, 0.24118546, 0.2880673)
+bones/58/rotation = Quaternion(0.4435027, -0.74907565, -0.07885348, -0.48577082)
+bones/59/position = Vector3(0.3339986, 0.48157296, 0.28075463)
+bones/59/rotation = Quaternion(0.14805348, -0.34530172, 0.9255683, -0.046587776)
+bones/60/rotation = Quaternion(0.45454976, 0.6169432, 0.4255179, -0.48135233)
 
-[node name="Cube_012" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1304612978) index="0" unique_id=2094780449]
+[node name="Cube_012" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1099668239) index="0" unique_id=532706529]
 material_override = ExtResource("3_xens1")
 
-[node name="Cylinder_011" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1304612978) index="1" unique_id=1991478250]
+[node name="Cylinder_011" parent="enemy_robot2/Armature/Skeleton3D/board" parent_id_path=PackedInt32Array(1625498306, 1099668239) index="1" unique_id=1799108283]
 material_overlay = ExtResource("4_a33f8")
 
-[node name="Plane" parent="enemy_robot2/Armature/Skeleton3D/Bone_011" parent_id_path=PackedInt32Array(1625498306, 1516505626) index="0" unique_id=790052770]
+[node name="Plane" parent="enemy_robot2/Armature/Skeleton3D/Bone_011" parent_id_path=PackedInt32Array(1625498306, 1256374364) index="0" unique_id=245773137]
 material_override = ExtResource("4_a33f8")
 
-[node name="Cylinder_006" parent="enemy_robot2/Armature/Skeleton3D/barrel_bottom" parent_id_path=PackedInt32Array(1625498306, 2084292273) index="0" unique_id=1192220162]
+[node name="Cylinder_006" parent="enemy_robot2/Armature/Skeleton3D/barrel_bottom" parent_id_path=PackedInt32Array(1625498306, 1408483702) index="0" unique_id=1514390925]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="Cylinder_005" parent="enemy_robot2/Armature/Skeleton3D/barrel_top" parent_id_path=PackedInt32Array(1625498306, 1499258343) index="0" unique_id=1195308392]
+[node name="Cylinder_005" parent="enemy_robot2/Armature/Skeleton3D/barrel_top" parent_id_path=PackedInt32Array(1625498306, 393891913) index="0" unique_id=1070171908]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cube_005" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1132984171) index="0" unique_id=1835406470]
+[node name="Cube_005" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1656175644) index="0" unique_id=1462430798]
 material_override = ExtResource("3_xens1")
 
-[node name="Cube_006" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1132984171) index="1" unique_id=1150088766]
+[node name="Cube_006" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1656175644) index="1" unique_id=161922099]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cylinder_004" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1132984171) index="2" unique_id=129168736]
+[node name="Cylinder_004" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1656175644) index="2" unique_id=1172755520]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cylinder_007" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1132984171) index="3" unique_id=688409528]
+[node name="Cylinder_007" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1656175644) index="3" unique_id=820164443]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cylinder_003" parent="enemy_robot2/Armature/Skeleton3D/arm_l" parent_id_path=PackedInt32Array(1625498306, 703729332) index="0" unique_id=1528606852]
+[node name="Cylinder_003" parent="enemy_robot2/Armature/Skeleton3D/arm_l" parent_id_path=PackedInt32Array(1625498306, 1967162647) index="0" unique_id=1326049425]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cube_004" parent="enemy_robot2/Armature/Skeleton3D/shoulder_l" parent_id_path=PackedInt32Array(1625498306, 93281457) index="0" unique_id=242531063]
+[node name="Cube_004" parent="enemy_robot2/Armature/Skeleton3D/shoulder_l" parent_id_path=PackedInt32Array(1625498306, 1977551047) index="0" unique_id=1310291188]
 material_override = ExtResource("3_xens1")
 
-[node name="Quadsphere" parent="enemy_robot2/Armature/Skeleton3D/shoulder_l" parent_id_path=PackedInt32Array(1625498306, 93281457) index="1" unique_id=1689918739]
+[node name="Quadsphere" parent="enemy_robot2/Armature/Skeleton3D/shoulder_l" parent_id_path=PackedInt32Array(1625498306, 1977551047) index="1" unique_id=25982481]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cube_009" parent="enemy_robot2/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(1625498306, 1131824205) index="0" unique_id=3160835]
+[node name="Cube_009" parent="enemy_robot2/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(1625498306, 1546530525) index="0" unique_id=33917779]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cube_008" parent="enemy_robot2/Armature/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1625498306, 1122343227) index="0" unique_id=314647041]
+[node name="Cube_008" parent="enemy_robot2/Armature/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1625498306, 1214010776) index="0" unique_id=334185121]
 material_override = ExtResource("3_xens1")
 
-[node name="Cylinder_009" parent="enemy_robot2/Armature/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1625498306, 1122343227) index="1" unique_id=2122953713]
+[node name="Cylinder_009" parent="enemy_robot2/Armature/Skeleton3D/Bone" parent_id_path=PackedInt32Array(1625498306, 1214010776) index="1" unique_id=874732289]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cylinder_008" parent="enemy_robot2/Armature/Skeleton3D/shoulder_r_001" parent_id_path=PackedInt32Array(1625498306, 721080946) index="0" unique_id=1020341665]
+[node name="Cylinder_008" parent="enemy_robot2/Armature/Skeleton3D/shoulder_r_001" parent_id_path=PackedInt32Array(1625498306, 1798497621) index="0" unique_id=748855917]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cube_007" parent="enemy_robot2/Armature/Skeleton3D/shoulder_r" parent_id_path=PackedInt32Array(1625498306, 41580217) index="0" unique_id=829255248]
+[node name="Cube_007" parent="enemy_robot2/Armature/Skeleton3D/shoulder_r" parent_id_path=PackedInt32Array(1625498306, 1347544408) index="0" unique_id=1675954540]
 material_override = ExtResource("3_xens1")
 
-[node name="Cylinder_014" parent="enemy_robot2/Armature/Skeleton3D/socket_r" parent_id_path=PackedInt32Array(1625498306, 450216207) index="0" unique_id=1892795603]
+[node name="Cylinder_014" parent="enemy_robot2/Armature/Skeleton3D/socket_r" parent_id_path=PackedInt32Array(1625498306, 298791256) index="0" unique_id=955350635]
 material_override = ExtResource("5_a33f8")
 
-[node name="Cube" parent="enemy_robot2/Armature/Skeleton3D/engine_l" parent_id_path=PackedInt32Array(1625498306, 1463972330) index="0" unique_id=60523658]
+[node name="Cube" parent="enemy_robot2/Armature/Skeleton3D/engine_l" parent_id_path=PackedInt32Array(1625498306, 1356014600) index="0" unique_id=697273856]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cube_014" parent="enemy_robot2/Armature/Skeleton3D/engine_r" parent_id_path=PackedInt32Array(1625498306, 1502620101) index="0" unique_id=959409041]
+[node name="Cube_014" parent="enemy_robot2/Armature/Skeleton3D/engine_r" parent_id_path=PackedInt32Array(1625498306, 617436207) index="0" unique_id=282497047]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cube_001" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1980971049) index="0" unique_id=1723815403]
+[node name="Cube_001" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1449396628) index="0" unique_id=1599638667]
 material_override = ExtResource("3_xens1")
 
-[node name="Cube_003" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1980971049) index="1" unique_id=1532300474]
+[node name="Cube_003" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1449396628) index="1" unique_id=56911068]
 surface_material_override/0 = ExtResource("4_jtyv1")
 
-[node name="Cylinder" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1980971049) index="2" unique_id=348748624]
+[node name="Cylinder" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1449396628) index="2" unique_id=8377039]
 material_override = ExtResource("4_jtyv1")
 
-[node name="Cylinder_001" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1980971049) index="3" unique_id=448695175]
+[node name="Cylinder_001" parent="enemy_robot2/Armature/Skeleton3D/torso" parent_id_path=PackedInt32Array(1625498306, 1449396628) index="3" unique_id=1282551178]
 material_override = ExtResource("3_xens1")
 
-[node name="cable" parent="enemy_robot2/Armature/Skeleton3D" index="18" unique_id=299461681]
+[node name="cable" parent="enemy_robot2/Armature/Skeleton3D" index="18" unique_id=1063402767]
 material_overlay = ExtResource("5_a33f8")
 
-[node name="cable_001" parent="enemy_robot2/Armature/Skeleton3D" index="19" unique_id=759787684]
+[node name="cable_001" parent="enemy_robot2/Armature/Skeleton3D" index="19" unique_id=1787016542]
 material_overlay = ExtResource("5_a33f8")
 
-[node name="Cube_002" parent="enemy_robot2/Armature/Skeleton3D" index="20" unique_id=78554638]
+[node name="Cube_002" parent="enemy_robot2/Armature/Skeleton3D" index="20" unique_id=1651409143]
 material_override = ExtResource("3_xens1")
 
-[node name="Cube_010" parent="enemy_robot2/Armature/Skeleton3D" index="21" unique_id=117880964]
+[node name="Cube_010" parent="enemy_robot2/Armature/Skeleton3D" index="21" unique_id=2086135807]
 material_overlay = ExtResource("5_a33f8")
 
-[node name="Cube_011" parent="enemy_robot2/Armature/Skeleton3D" index="22" unique_id=1597197685]
+[node name="Cube_011" parent="enemy_robot2/Armature/Skeleton3D" index="22" unique_id=1877487887]
 material_overlay = ExtResource("5_a33f8")
 
-[node name="Cube_013" parent="enemy_robot2/Armature/Skeleton3D" index="23" unique_id=772039028]
+[node name="Cube_013" parent="enemy_robot2/Armature/Skeleton3D" index="23" unique_id=130473071]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="Cylinder_010" parent="enemy_robot2/Armature/Skeleton3D" index="24" unique_id=477223486]
+[node name="Cylinder_010" parent="enemy_robot2/Armature/Skeleton3D" index="24" unique_id=466233469]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="Cylinder_015" parent="enemy_robot2/Armature/Skeleton3D" index="25" unique_id=578251793]
+[node name="Cylinder_015" parent="enemy_robot2/Armature/Skeleton3D" index="25" unique_id=862690493]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="Cylinder_016" parent="enemy_robot2/Armature/Skeleton3D" index="26" unique_id=511299891]
+[node name="Cylinder_016" parent="enemy_robot2/Armature/Skeleton3D" index="26" unique_id=937159915]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="Cylinder_017" parent="enemy_robot2/Armature/Skeleton3D" index="27" unique_id=1585165228]
+[node name="Cylinder_017" parent="enemy_robot2/Armature/Skeleton3D" index="27" unique_id=1336578501]
 material_overlay = ExtResource("4_jtyv1")
 
-[node name="AnimationPlayer" parent="enemy_robot2" index="2" unique_id=897568413]
+[node name="AnimationPlayer" parent="enemy_robot2" index="2" unique_id=1087034385]
 libraries/ = SubResource("AnimationLibrary_jtyv1")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1517924104]
+[node name="Enemy Collision" type="CollisionShape3D" parent="." unique_id=1517924104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
 shape = SubResource("CapsuleShape3D_8ksxm")
 
