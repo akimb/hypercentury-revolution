@@ -14,12 +14,7 @@ const SPEED = 3.0
 @export var duration := 0.3
 @export var radius = 3.0
 
-
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("radius", radius)
 	mesh = test_visual.mesh
 	mesh.radius = 1.0
 	mesh.height = 2.0
@@ -34,8 +29,6 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	check_bodies_in_explosion()
-	pass # Replace with function body.
-
 
 func check_bodies_in_explosion():
 	var bodies_hit = []
@@ -52,4 +45,3 @@ func check_bodies_in_explosion():
 		if target and target.has_method("calculate_damage")  && !bodies_hit.has(area.owner):
 			bodies_hit.append(area.owner)
 			target.calculate_damage(on_hit_damage)
-	print (bodies_hit)
