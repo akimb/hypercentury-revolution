@@ -3,6 +3,8 @@ class_name Player extends CharacterBody3D
 signal current_velocity
 const GRAVITY := 9.8
 
+@export var player_max_health := 100.0
+
 @export var skateboard_mesh: Node3D
 @export var ray_correctors: Array[RayCast3D] = []
 
@@ -35,6 +37,9 @@ const GRAVITY := 9.8
 @onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
 @onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
 
+@onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
+@onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
+
 var vert_air := false
 var vert_dir := Vector3.ZERO      
 var lean := 0.0
@@ -54,6 +59,8 @@ var spin_tween : Tween
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	health_bar.value = player_max_health
+	meter_bar.value = 0.0
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -249,7 +256,11 @@ func spin_trick() -> void:
 	spin_tween = create_tween()
 	spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0)
 
-
+func build_meter(meter_value: float) -> void:
+	if meter_bar.value >= 100.0:
+		return
+	meter_bar.value += meter_value
+	
 func _on_head_hitter_body_entered(body: Node3D) -> void:
 	if body is BaseEnemy:
 		body.switch_to(body.previous_state, body.stun)
