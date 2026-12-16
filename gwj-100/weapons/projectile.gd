@@ -16,6 +16,7 @@ class_name Projectile extends RigidBody3D
 
 @onready var collision_shape_3d: CollisionShape3D = $Hitbox/CollisionShape3D
 @onready var shape_cast: ShapeCast3D = $ShapeCast3D
+@onready var explosion_sfx: AudioStreamPlayer3D = $"Explosion SFX"
 
 var on_hit_damage := 0.0
 var entities : Node3D
@@ -36,7 +37,8 @@ func _ready() -> void:
 func on_object_hit(body:Node, collision_point:Vector3 = global_position):
 
 	if body.has_method("calculate_damage"):
-		on_hit_damage = floorf(randf_range(min_damage, max_damage))
+		if not explosion_on_hit:
+			on_hit_damage = floorf(randf_range(min_damage, max_damage))
 		body.calculate_damage(on_hit_damage)
 	if spawn_on_hit != null:
 		var n_on_hit = spawn_on_hit.instantiate()
@@ -44,7 +46,8 @@ func on_object_hit(body:Node, collision_point:Vector3 = global_position):
 		n_on_hit.global_position = collision_point
 	if explosion_on_hit != null:
 		explosion_on_hit.spawn(get_parent(), collision_point)
-		
+	
+	
 	queue_free()
 	collision_shape_3d.disabled = true
 	pass
@@ -59,7 +62,7 @@ func _physics_process(delta):
 		on_object_hit(shape_cast.get_collider(0), shape_cast.get_collision_point(0))
 
 func _on_body_entered(body: Node) -> void:
-
+	explosion_sfx.play()
 	on_object_hit(body)
 	pass
 
