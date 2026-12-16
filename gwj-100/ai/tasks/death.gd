@@ -6,7 +6,7 @@ func _enter() -> void:
 	print("IN STATE: DEATH")
 	agent.player.build_meter(agent.death_meter_value)
 	agent.anim_player.play("DEATH")
-	agent.collision_mask.set_collision_mask_value(2, false)
+	agent.set_collision_mask_value(2, false)
 
 func _update(delta: float) -> void:
 	

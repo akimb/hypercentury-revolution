@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SoundBus="*uid://bmcp5c0v5k1yg"
 GameManager="*uid://ccwnevjasaxqf"
+Settings="*uid://c7451jwsmba06"
 
 [display]
 

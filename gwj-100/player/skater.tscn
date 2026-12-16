@@ -133,7 +133,7 @@ ride_height = 0.3
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
