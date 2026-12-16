@@ -3,12 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://bpkpe6xdhlvof" path="res://weapons/projectile.tscn" id="1_3ciqn"]
 [ext_resource type="PackedScene" uid="uid://baohiquro01fy" path="res://weapons/explosion.tscn" id="2_3ciqn"]
 [ext_resource type="Script" uid="uid://s3iw5auyhe07" path="res://weapons/ExplosionData.gd" id="3_xntnb"]
+[ext_resource type="AudioStream" uid="uid://b08ijityo48dd" path="res://sounds/sfx/explosion.ogg" id="4_cs5m1"]
 
 [sub_resource type="Resource" id="Resource_rlvh0"]
 resource_local_to_scene = true
 script = ExtResource("3_xntnb")
 hit_self = true
 hit_mask = 7
+min_damage = 90.0
+max_damage = 110.0
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb7sg"]
@@ -36,7 +39,7 @@ point_count = 2
 radius = 0.2
 
 [node name="RPG Bullet" unique_id=1536050353 instance=ExtResource("1_3ciqn")]
-collision_mask = 1
+collision_mask = 7
 gravity_scale = 0.5
 continuous_cd = true
 contact_monitor = true
@@ -68,6 +71,11 @@ color = Color(0.8117647, 0.42352942, 0, 0.6431373)
 [node name="ShapeCast3D" parent="." index="5" unique_id=955495085]
 shape = SubResource("SphereShape3D_cs5m1")
 target_position = Vector3(0, 0, 0)
+
+[node name="Explosion SFX" parent="." index="6" unique_id=1491131251]
+stream = ExtResource("4_cs5m1")
+max_polyphony = 10
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
