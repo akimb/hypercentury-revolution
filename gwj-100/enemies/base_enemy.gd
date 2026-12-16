@@ -3,7 +3,6 @@ class_name BaseEnemy extends CharacterBody3D
 @export var max_health := 100.0
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
-@export var hit_meter_value := 1.0
 @export var death_meter_value := 2.0
 @export var shooting_delay_time := 1.0
 @export var stun_time := 1.0
