@@ -3,6 +3,7 @@ class_name BaseEnemy extends CharacterBody3D
 @export var max_health := 100.0
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
+@export var coins_given := 5
 @export var death_meter_value := 2.0
 @export var shooting_delay_time := 1.0
 @export var stun_time := 1.0
@@ -13,7 +14,6 @@ class_name BaseEnemy extends CharacterBody3D
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var wall_checker: RayCast3D = $"Wall Checker"
 @onready var bullet_spawner: Marker3D = $"Bullet Spawner"
-@onready var enemy_collision: CollisionShape3D = $"Enemy Collision"
 
 @onready var state_machine: LimboHSM = $"State Machine"
 @onready var chase: LimboState = $"State Machine/Chase"
@@ -46,7 +46,6 @@ func _ready() -> void:
 	state_machine.set_active(true)
 	
 	current_health = max_health
-	
 
 func switch_to(prev_state : LimboState, state: LimboState) -> void:
 	previous_state = prev_state
