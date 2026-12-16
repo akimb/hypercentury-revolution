@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
 [ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="7_tgaqg"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
+[ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="9_dchvb"]
+[ext_resource type="Script" uid="uid://c7wk1pevgy5m1" path="res://player/meter_progressbar.gd" id="9_kbj0g"]
+[ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="11_8523m"]
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
 [ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
 
@@ -75,6 +78,18 @@ font_size = 32
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hj3t2"]
+shader = ExtResource("9_dchvb")
+shader_parameter/fire_color = Color(1.7663986e-05, 0.75070614, 0.16050684, 1)
+shader_parameter/fire_power_factor = 0.0
+shader_parameter/fire_intensity = 2.495
+shader_parameter/fire_start = 1.5
+shader_parameter/ball_size = 1.0
+shader_parameter/roughness = 0.675
+shader_parameter/detail = 6
+shader_parameter/scale = 4.0
+shader_parameter/lacunarity = 2.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ksxm"]
 content_margin_left = 2.0
 content_margin_top = 2.0
@@ -86,16 +101,6 @@ corner_radius_bottom_right = 10
 corner_detail = 1
 shadow_size = 2
 shadow_offset = Vector2(4, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgaqg"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.6, 1, 0.6, 1)
-corner_radius_top_left = 10
-corner_radius_bottom_right = 10
-corner_detail = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
 albedo_color = Color(1, 0, 1, 1)
@@ -128,7 +133,7 @@ ride_height = 0.3
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
@@ -244,6 +249,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("9_kbj0g")
+
+[node name="Fire" type="Panel" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=808637591]
+material = SubResource("ShaderMaterial_hj3t2")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -383.0
+offset_right = 371.8562
+offset_bottom = -199.3186
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 1.5707964
 
 [node name="Meter Bar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
 layout_mode = 1
@@ -253,15 +275,15 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -101.0
-offset_top = -191.0
+offset_top = -146.0
 offset_right = -81.0
 offset_bottom = -27.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
-theme_override_styles/fill = SubResource("StyleBoxFlat_tgaqg")
+theme_override_styles/fill = ExtResource("11_8523m")
 step = 0.1
-value = 54.0
+value = 100.0
 fill_mode = 3
 show_percentage = false
 
@@ -323,6 +345,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
 
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
+meter_fill_value = 1.0
 
 [node name="RPG" parent="Weapon Holder" unique_id=260367370 groups=["Player"] instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
@@ -344,6 +367,7 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6002197, 0)
 shape = SubResource("CapsuleShape3D_dchvb")
 
+[connection signal="value_changed" from="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar" to="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" method="_on_meter_bar_value_changed"]
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
 
 [editable path="skateboard"]
