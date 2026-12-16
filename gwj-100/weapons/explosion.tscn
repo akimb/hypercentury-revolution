@@ -20,6 +20,10 @@ script = ExtResource("1_t4ilm")
 mesh = SubResource("SphereMesh_q7epf")
 
 [node name="DamageArea" type="Area3D" parent="." unique_id=1505262070]
+collision_layer = 8
+collision_mask = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=644589773]
 shape = SubResource("SphereShape3D_23upt")
+
+[connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]

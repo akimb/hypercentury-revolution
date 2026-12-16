@@ -1,4 +1,5 @@
-class_name RPG extends WeaponBase
+class_name RPG
+extends WeaponBase
 
 func _ready() -> void:
 	super()

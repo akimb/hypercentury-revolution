@@ -179,6 +179,7 @@ func _get_hit_collision() -> void:
 
 func _spawn_projectile() -> void:
 	var b := bullet.instantiate()
+	b.shooter = self
 	b.global_transform = projectile_spawn_point.global_transform
 	get_tree().current_scene.add_child(b)
 

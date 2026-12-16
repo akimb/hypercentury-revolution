@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://bpkpe6xdhlvof" path="res://weapons/projectile.tscn" id="1_3ciqn"]
 [ext_resource type="PackedScene" uid="uid://baohiquro01fy" path="res://weapons/explosion.tscn" id="2_3ciqn"]
+[ext_resource type="Script" uid="uid://s3iw5auyhe07" path="res://weapons/ExplosionData.gd" id="3_xntnb"]
+
+[sub_resource type="Resource" id="Resource_rlvh0"]
+resource_local_to_scene = true
+script = ExtResource("3_xntnb")
+hit_self = true
+hit_mask = 7
+metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb7sg"]
 albedo_color = Color(3.080368e-06, 0.77871704, 1.92523e-06, 1)
@@ -18,18 +26,21 @@ height = 0.4
 radius = 0.2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wiw7v"]
-radius = 3.0
+radius = 0.20491393
 
 [sub_resource type="Curve" id="Curve_3ciqn"]
 _data = [Vector2(0, 0.9438202), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="RPG Bullet" unique_id=1536050353 instance=ExtResource("1_3ciqn")]
+collision_mask = 5
 gravity_scale = 0.5
 contact_monitor = true
 max_contacts_reported = 4
 initial_velocity = Vector3(0, 0, -50)
 spawn_on_hit = ExtResource("2_3ciqn")
+projectile_lifetime = 0.0
+explosion_on_hit = SubResource("Resource_rlvh0")
 min_damage = 90.0
 max_damage = 110.0
 
@@ -39,7 +50,10 @@ mesh = SubResource("SphereMesh_3ciqn")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=2010873009]
 shape = SubResource("SphereShape3D_xntnb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" parent_id_path=PackedInt32Array(1535868401) index="0" unique_id=1837174593]
+[node name="Hitbox" parent="." index="3" unique_id=1535868401]
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0" unique_id=1837174593]
 shape = SubResource("SphereShape3D_wiw7v")
 
 [node name="Trail3D" type="Trail3D" parent="." index="4" unique_id=1469749915]
@@ -49,3 +63,4 @@ color = Color(0.8117647, 0.42352942, 0, 0.6431373)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

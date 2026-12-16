@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://3tsuq4bokfms"]
 
 [ext_resource type="Script" uid="uid://cal3pf4c3tt1o" path="res://player/player.gd" id="1_qjkh3"]
-[ext_resource type="Script" uid="uid://dau0lr5hqttk3" path="res://player/crosshair.gd" id="2_rkbax"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rkbax"]
 render_priority = 1
@@ -74,7 +73,8 @@ stencil_outline_thickness = 0.02
 material = SubResource("StandardMaterial3D_qjkh3")
 size = Vector3(1, 0.3310547, 0.35461426)
 
-[node name="Player" type="CharacterBody3D" unique_id=730601314]
+[node name="Player" type="CharacterBody3D" unique_id=730601314 groups=["Player"]]
+collision_layer = 2
 script = ExtResource("1_qjkh3")
 
 [node name="Skateboard Mesh" type="MeshInstance3D" parent="." unique_id=1403438316]
@@ -135,7 +135,6 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_rkbax")
 
 [node name="Weapon Positioner" type="Node3D" parent="." unique_id=1600179346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5754384, 0.9412186, -0.38280705)

@@ -107,6 +107,10 @@ height = 1.1311035
 [sub_resource type="BoxShape3D" id="BoxShape3D_fngk5"]
 size = Vector3(0.35827637, 0.20507813, 1)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dchvb"]
+radius = 0.27490234
+height = 1.0661621
+
 [node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("skateboard_mesh", "ray_correctors") groups=["entity", "player"]]
 collision_layer = 2
 collision_mask = 5
@@ -124,7 +128,7 @@ ride_height = 0.3
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
@@ -320,15 +324,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
 [node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
 
-[node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
+[node name="RPG" parent="Weapon Holder" unique_id=260367370 groups=["Player"] instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
 crosshair_type = ExtResource("12_tdpj1")
 
 [node name="Head Hitter" type="Area3D" parent="." unique_id=557149585]
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Head Hitter" unique_id=1225661083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0014038086, -0.08230901, 0)
 shape = SubResource("BoxShape3D_fngk5")
+
+[node name="PlayerHitbox" type="Area3D" parent="." unique_id=708102609]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerHitbox" unique_id=54968948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6002197, 0)
+shape = SubResource("CapsuleShape3D_dchvb")
 
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
 

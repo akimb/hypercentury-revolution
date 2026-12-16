@@ -206,6 +206,9 @@ func snap_to_ground(grounded:bool) -> void:
 
 	move_and_collide(-global_basis.y * gap)
 
+func calculate_damage(dmg):
+	return
+
 func reset_orientation() -> bool:
 	
 	if not not_all_rays_colliding or global_basis.y.dot(Vector3.UP) > 0.99:

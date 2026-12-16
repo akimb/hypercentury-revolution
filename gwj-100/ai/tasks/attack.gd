@@ -25,5 +25,6 @@ func shoot_at_player() -> void:
 	agent.anim_player.play("shoot", 0.5)
 	var b := agent.enemy_projectile.instantiate() as Node3D
 	b.global_transform = agent.bullet_spawner.global_transform
+	b.shooter = agent
 	agent.get_tree().current_scene.add_child(b)
 	

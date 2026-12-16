@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExplosionData" format=3 uid="uid://bodni288of6y"]
+
+[ext_resource type="Script" uid="uid://s3iw5auyhe07" path="res://weapons/ExplosionData.gd" id="1_op8wv"]
+[ext_resource type="PackedScene" uid="uid://baohiquro01fy" path="res://weapons/explosion.tscn" id="1_p8ctw"]
+
+[resource]
+script = ExtResource("1_op8wv")
+hit_self = true
+hit_mask = 7
+explosion_scene = ExtResource("1_p8ctw")
+metadata/_custom_type_script = "uid://s3iw5auyhe07"
