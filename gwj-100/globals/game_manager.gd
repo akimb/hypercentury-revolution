@@ -1,5 +1,11 @@
 extends Node
 
+var keep_instantiated_scenes : Array[PackedScene] = []
+
+var total_money := 0
+var max_health := 100
+var meter := 0.0
+
 
 func _ready() -> void:
 	pass

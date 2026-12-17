@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4dphi1eeoh8e"
-path.s3tc="res://.godot/imported/m870_m870_old_shotgun_BaseColor.png-2bc9412ada04f402254489bc3b2a1d0d.s3tc.ctex"
+uid="uid://c4bbf8uw8mcok"
+path.s3tc="res://.godot/imported/shotgun_shotgun.png-b67d1054d86a785f462206f7853a1059.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "a453ef29aa72cf553014bf7d0012b4b0"
+}
 
 [deps]
 
-source_file="res://weapons/shotgun/m870_m870_old_shotgun_BaseColor.png"
-dest_files=["res://.godot/imported/m870_m870_old_shotgun_BaseColor.png-2bc9412ada04f402254489bc3b2a1d0d.s3tc.ctex"]
+source_file="res://weapons/shotgun/shotgun_shotgun.png"
+dest_files=["res://.godot/imported/shotgun_shotgun.png-b67d1054d86a785f462206f7853a1059.s3tc.ctex"]
 
 [params]
 

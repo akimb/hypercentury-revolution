@@ -15,6 +15,26 @@
 font = ExtResource("3_gbbqh")
 font_color = Color(0.33511627, 0.33511627, 0.33511627, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fwwys"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_peomd"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9083127, 0.000682109, 0.91102177, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
 [node name="FSIBScene" type="Control" unique_id=546937270 node_paths=PackedStringArray("fsib_main", "label", "label_bar", "progress_bar", "spawn_root")]
 layout_mode = 3
 anchors_preset = 15
@@ -63,6 +83,8 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 27)
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_fwwys")
+theme_override_styles/fill = SubResource("StyleBoxFlat_peomd")
 show_percentage = false
 
 [node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/ProgressBar" unique_id=203391108]

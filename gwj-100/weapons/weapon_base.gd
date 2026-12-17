@@ -5,7 +5,7 @@ signal ammo_changed
 enum WEAPON_TYPE {
 	SEMI_AUTO,
 	FULL_AUTO,
-	CHARGE_ONE_SHOT,
+	CHARGE_SEMI_AUTO,
 	CHARGE_FULL_AUTO,
 }
 
@@ -81,7 +81,7 @@ func update_trigger(delta: float) -> void:
 		WEAPON_TYPE.FULL_AUTO:
 			shooting = Input.is_action_pressed("shoot") and can_shoot
 		
-		WEAPON_TYPE.CHARGE_ONE_SHOT:
+		WEAPON_TYPE.CHARGE_SEMI_AUTO:
 			shooting = false
 			
 			if Input.is_action_pressed("shoot") and can_shoot and cooldown_timer.is_stopped():
@@ -152,6 +152,8 @@ func ammo_capacity_is_depleted() -> bool:
 	return false
 
 func shoot() -> void:
+	player.shop_ui.hide()
+	
 	if not projectile_weapon:
 		_get_hit_collision()
 	else:
@@ -254,6 +256,9 @@ func _spawn_projectile() -> void:
 	b.shooter = self
 	b.global_transform = projectile_spawn_point.global_transform
 	get_tree().current_scene.add_child(b)
+
+func get_weapon_type_name() -> String:
+	return WEAPON_TYPE.find_key(weapon_type).replace("_", " ")
 
 func draw_debug_sphere(hit: Dictionary) -> void:
 	var sphere := SphereMesh.new()

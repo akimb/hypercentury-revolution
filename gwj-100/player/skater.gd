@@ -4,6 +4,8 @@ signal current_velocity
 signal ground_pounded(combo: int)
 const GRAVITY := 9.8
 @onready var spin_combo_sound: AudioStreamPlayer3D = $SpinComboSound
+@onready var player_ui: Control = $"CameraRig/SpringArm3D/Main Camera/Player UI"
+@onready var shop_ui: Control = $"CameraRig/SpringArm3D/Main Camera/Shop UI"
 
 @export var player_max_health := 100.0
 
@@ -99,6 +101,10 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	health_bar.value = player_max_health
 	meter_bar.value = 0.0
+	
+	player_ui.show()
+	shop_ui.hide()
+	
 	_landing_query = PhysicsRayQueryParameters3D.new()
 	_landing_query.exclude = [get_rid()]
 	$SpinComboTimer.one_shot = true

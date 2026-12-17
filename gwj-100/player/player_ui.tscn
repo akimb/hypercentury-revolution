@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://dra7wpirogspx"]
+
+[ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="1_0moda"]
+[ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="2_2gxjn"]
+[ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="3_xfcw3"]
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="4_l1xbc"]
+[ext_resource type="Script" uid="uid://c7wk1pevgy5m1" path="res://player/meter_progressbar.gd" id="5_ggnpw"]
+[ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="6_g0o1p"]
+[ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="7_l5euh"]
+[ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="8_a1bc3"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
+frequency = 0.1355
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ytq3j"]
+noise = SubResource("FastNoiseLite_cf0fi")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ksod"]
+shader = ExtResource("1_0moda")
+shader_parameter/noise = SubResource("NoiseTexture2D_ytq3j")
+shader_parameter/line_count = 2.0
+shader_parameter/distortion_power = 0.034
+shader_parameter/line_falloff = 1.0
+shader_parameter/mask_size = 0.175
+shader_parameter/mask_edge = 0.195
+shader_parameter/animation_speed = 20.0
+shader_parameter/blur_strength = 0.00999999977648
+shader_parameter/effect_power = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tits"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.27398866, 0.21327004, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_gtgpj"]
+font = ExtResource("4_l1xbc")
+font_size = 32
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hj3t2"]
+shader = ExtResource("6_g0o1p")
+shader_parameter/fire_color = Color(1.7663986e-05, 0.75070614, 0.16050684, 1)
+shader_parameter/fire_power_factor = 0.0
+shader_parameter/fire_intensity = 2.495
+shader_parameter/fire_start = 1.5
+shader_parameter/ball_size = 1.0
+shader_parameter/roughness = 0.675
+shader_parameter/detail = 6
+shader_parameter/scale = 4.0
+shader_parameter/lacunarity = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ksxm"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8523m"]
+font = ExtResource("4_l1xbc")
+font_size = 32
+font_color = Color(1, 0.8156863, 0.2509804, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ylms7"]
+font = ExtResource("4_l1xbc")
+font_size = 48
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Player UI" type="Control" unique_id=230833992]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=436345631]
+material = SubResource("ShaderMaterial_4ksod")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2gxjn")
+
+[node name="Crosshair" type="TextureRect" parent="." unique_id=1224176816]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.000183
+offset_top = -24.0
+offset_right = 23.999817
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Player Healthbar" type="Control" parent="." unique_id=1241751758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Health Bar" type="ProgressBar" parent="Player Healthbar" unique_id=203945072]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 68.0
+offset_right = 517.0
+offset_bottom = 96.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_xfcw3")
+theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
+step = 1.0
+value = 95.0
+
+[node name="Label" type="Label" parent="Player Healthbar" unique_id=1582642706]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 20.0
+offset_right = 274.0
+offset_bottom = 53.0
+text = "HEALTH"
+label_settings = SubResource("LabelSettings_gtgpj")
+vertical_alignment = 1
+
+[node name="Meter Progressbar" type="Control" parent="." unique_id=1238889439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_ggnpw")
+
+[node name="Fire" type="Panel" parent="Meter Progressbar" unique_id=924263525]
+material = SubResource("ShaderMaterial_hj3t2")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -393.0
+offset_right = 383.8562
+offset_bottom = -176.59137
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 1.5707964
+
+[node name="Meter Bar" type="ProgressBar" parent="Meter Progressbar" unique_id=2540143]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -191.0
+offset_right = -81.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
+theme_override_styles/fill = ExtResource("7_l5euh")
+step = 0.1
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="Meter Progressbar" unique_id=1053956664]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -191.0
+offset_right = -24.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "METER"
+label_settings = SubResource("LabelSettings_gtgpj")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Coins" type="Control" parent="." unique_id=1771046080]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Coins" unique_id=419858235]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 63.0
+offset_right = -22.0
+offset_bottom = 103.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="Coins" unique_id=2092681993]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_top = 63.0
+offset_right = -71.0
+offset_bottom = 95.0
+grow_horizontal = 0
+text = "zc"
+label_settings = SubResource("LabelSettings_8523m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Coins" unique_id=1242001895]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -393.0
+offset_top = 66.0
+offset_right = -128.0
+offset_bottom = 98.0
+grow_horizontal = 0
+text = "999999999"
+label_settings = SubResource("LabelSettings_8523m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ammo" type="Control" parent="." unique_id=1456907213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_a1bc3")
+
+[node name="Current Magazine" type="Label" parent="Ammo" unique_id=1577938562]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -304.0
+offset_top = -191.0
+offset_right = -196.0
+offset_bottom = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_ylms7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="Label" parent="Ammo" unique_id=289501420]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = -135.0
+offset_right = -188.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "/"
+label_settings = SubResource("LabelSettings_ylms7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Max Ammo" type="Label" parent="Ammo" unique_id=700722986]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -76.0
+offset_right = -144.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100"
+label_settings = SubResource("LabelSettings_ylms7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="value_changed" from="Meter Progressbar/Meter Bar" to="Meter Progressbar" method="_on_meter_bar_value_changed"]

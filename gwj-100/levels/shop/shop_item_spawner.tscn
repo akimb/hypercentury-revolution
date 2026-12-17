@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://1ho61f3imwix"]
+
+[ext_resource type="Script" uid="uid://mevfhurtd58h" path="res://levels/shop/shop_item_spawner.gd" id="1_0xvj7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_84m72"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ljrys"]
+size = Vector3(1, 2, 1)
+
+[node name="Shop Item Spawner" type="Marker3D" unique_id=1933569036]
+script = ExtResource("1_0xvj7")
+
+[node name="Debug Sphere" type="CSGSphere3D" parent="." unique_id=363079737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+radius = 0.2
+material = SubResource("StandardMaterial3D_84m72")
+
+[node name="Descriptor Area" type="Area3D" parent="." unique_id=1400515603]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Descriptor Area" unique_id=734451351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("BoxShape3D_ljrys")
+debug_color = Color(0.99607843, 0, 0.23137255, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Descriptor Area" unique_id=1105869265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+shape = SubResource("BoxShape3D_ljrys")
+debug_color = Color(0.99607843, 0, 0.23137255, 1)
+
+[connection signal="body_entered" from="Descriptor Area" to="." method="_on_descriptor_area_body_entered"]
+[connection signal="body_exited" from="Descriptor Area" to="." method="_on_descriptor_area_body_exited"]

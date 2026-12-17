@@ -22,4 +22,7 @@ func set_weapon(weapon: WeaponBase) -> void:
 
 func _update_ammo() -> void:
 	current_magazine.text = str(active_weapon.current_ammo)
-	max_ammo.text = str(active_weapon.ammo_capacity)
+	if active_weapon.infinite_ammo:
+		max_ammo.text = "inf"
+	else:
+		max_ammo.text = str(active_weapon.ammo_capacity)

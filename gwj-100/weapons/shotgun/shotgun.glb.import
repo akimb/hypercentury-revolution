@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://xssohwq5ylaj"
-path="res://.godot/imported/m870.glb-d11e14f59fea82dee4f17d65d0869ce7.scn"
+uid="uid://dpe8xap4fun"
+path="res://.godot/imported/shotgun.glb-6b2a80e5c9af4a0c83b2519ec4b4027c.scn"
 
 [deps]
 
-source_file="res://weapons/shotgun/m870.glb"
-dest_files=["res://.godot/imported/m870.glb-d11e14f59fea82dee4f17d65d0869ce7.scn"]
+source_file="res://weapons/shotgun/shotgun.glb"
+dest_files=["res://.godot/imported/shotgun.glb-6b2a80e5c9af4a0c83b2519ec4b4027c.scn"]
 
 [params]
 

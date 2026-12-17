@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3 uid="uid://bjb44h3i2lxhl"]
+
+[ext_resource type="FontFile" uid="uid://bq4f5txb71gl0" path="res://ui/fonts/Xolonium-Regular.ttf" id="1_ee60p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kbj0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5pfag"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+
+[resource]
+RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+RichTextLabel/constants/outline_size = 20
+RichTextLabel/font_sizes/normal_font_size = 24
+RichTextLabel/fonts/normal_font = ExtResource("1_ee60p")
+RichTextLabel/styles/focus = SubResource("StyleBoxEmpty_kbj0g")
+RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_5pfag")

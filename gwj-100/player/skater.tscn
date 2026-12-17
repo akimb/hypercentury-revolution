@@ -5,17 +5,12 @@
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
 [ext_resource type="Script" uid="uid://b4iw2ykwc7yu0" path="res://player/camera_shake.gd" id="3_t1uik"]
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_ud3an"]
-[ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
-[ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
-[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="7_8ksxm"]
+[ext_resource type="PackedScene" uid="uid://dra7wpirogspx" path="res://player/player_ui.tscn" id="5_tdpj1"]
+[ext_resource type="Theme" uid="uid://bjb44h3i2lxhl" path="res://ui/ui_themes/shop_theme.tres" id="6_5pfag"]
+[ext_resource type="Script" uid="uid://bpie4htbb7map" path="res://player/shop_ui.gd" id="6_dchvb"]
 [ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
-[ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="7_tgaqg"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
-[ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="9_dchvb"]
-[ext_resource type="Script" uid="uid://c7wk1pevgy5m1" path="res://player/meter_progressbar.gd" id="9_kbj0g"]
-[ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="11_8523m"]
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
-[ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="12_ae65a"]
 [ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
 [ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="17_ylms7"]
 [ext_resource type="AudioStream" uid="uid://dhuaell5qxvsb" path="res://sounds/sfx/combo.ogg" id="19_gsljx"]
@@ -32,94 +27,37 @@ size = Vector3(0.30055237, 0.034942627, 1.0020142)
 [sub_resource type="SphereShape3D" id="SphereShape3D_k672g"]
 radius = 0.3
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
-frequency = 0.1355
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ytq3j"]
-noise = SubResource("FastNoiseLite_cf0fi")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ksod"]
-shader = ExtResource("4_57vsy")
-shader_parameter/noise = SubResource("NoiseTexture2D_ytq3j")
-shader_parameter/line_count = 2.0
-shader_parameter/distortion_power = 0.034
-shader_parameter/line_falloff = 1.0
-shader_parameter/mask_size = 0.175
-shader_parameter/mask_edge = 0.195
-shader_parameter/animation_speed = 20.0
-shader_parameter/blur_strength = 0.00999999977648
-shader_parameter/effect_power = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_detail = 1
-shadow_size = 2
-shadow_offset = Vector2(4, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tits"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(1, 0.27398866, 0.21327004, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dchvb"]
+bg_color = Color(0, 0.19215687, 0.3372549, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
-border_width_bottom = 2
+border_width_bottom = 5
 border_color = Color(0, 0, 0, 1)
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 corner_detail = 1
 
-[sub_resource type="LabelSettings" id="LabelSettings_gtgpj"]
-font = ExtResource("7_8ksxm")
-font_size = 32
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dchvb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hj3t2"]
-shader = ExtResource("9_dchvb")
-shader_parameter/fire_color = Color(1.7663986e-05, 0.75070614, 0.16050684, 1)
-shader_parameter/fire_power_factor = 0.0
-shader_parameter/fire_intensity = 2.495
-shader_parameter/fire_start = 1.5
-shader_parameter/ball_size = 1.0
-shader_parameter/roughness = 0.675
-shader_parameter/detail = 6
-shader_parameter/scale = 4.0
-shader_parameter/lacunarity = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ksxm"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_bottom_right = 10
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdpj1"]
+bg_color = Color(0, 0.19031936, 0.337447, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 corner_detail = 1
-shadow_size = 2
-shadow_offset = Vector2(4, 4)
-
-[sub_resource type="LabelSettings" id="LabelSettings_8523m"]
-font = ExtResource("7_8ksxm")
-font_size = 32
-font_color = Color(1, 0.8156863, 0.2509804, 1)
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_ylms7"]
-font = ExtResource("7_8ksxm")
-font_size = 48
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_qnw3k"]
 radius = 0.26660156
@@ -188,248 +126,108 @@ spring_length = 3.0
 current = true
 script = ExtResource("3_t1uik")
 
-[node name="Player UI" type="Control" parent="CameraRig/SpringArm3D/Main Camera" unique_id=1166496996]
+[node name="Player UI" parent="CameraRig/SpringArm3D/Main Camera" unique_id=230833992 instance=ExtResource("5_tdpj1")]
+
+[node name="Shop UI" type="Control" parent="CameraRig/SpringArm3D/Main Camera" unique_id=1675389483]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=915761513]
-material = SubResource("ShaderMaterial_4ksod")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("5_cf0fi")
-
-[node name="Crosshair" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=169482644]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -24.000183
-offset_top = -24.0
-offset_right = 23.999817
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
-[node name="Player Healthbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=896368011]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("6_dchvb")
 
-[node name="Health Bar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1819531618]
+[node name="Item Description Card" type="Panel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI" unique_id=784828148]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -259.0
+offset_right = -16.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dchvb")
+
+[node name="Item Description" type="RichTextLabel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI/Item Description Card" unique_id=23178050]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 68.0
-offset_right = 517.0
-offset_bottom = 96.0
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("7_tgaqg")
-theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
-theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
-step = 1.0
-value = 95.0
+offset_left = 9.0
+offset_top = 12.0
+offset_right = 278.0
+offset_bottom = 247.0
+theme = ExtResource("6_5pfag")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON DESCRIPTION]"
 
-[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1775248400]
+[node name="Item Stat Card" type="Panel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI" unique_id=897277268]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -628.0
+offset_right = -16.0
+offset_bottom = -242.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tdpj1")
+
+[node name="Item Name" type="RichTextLabel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI/Item Stat Card" unique_id=1362021135]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 20.0
-offset_right = 274.0
-offset_bottom = 53.0
-text = "HEALTH"
-label_settings = SubResource("LabelSettings_gtgpj")
-vertical_alignment = 1
-
-[node name="Meter Progressbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2143443486]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("9_kbj0g")
-
-[node name="Fire" type="Panel" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=808637591]
-material = SubResource("ShaderMaterial_hj3t2")
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = -393.0
-offset_right = 383.8562
-offset_bottom = -176.59137
-grow_horizontal = 0
-grow_vertical = 0
-rotation = 1.5707964
-
-[node name="Meter Bar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -108.0
-offset_top = -191.0
-offset_right = -81.0
-offset_bottom = -27.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
-theme_override_styles/fill = ExtResource("11_8523m")
-step = 0.1
-value = 100.0
-fill_mode = 3
-show_percentage = false
-
-[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=198791833]
-custom_minimum_size = Vector2(10, 10)
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -63.0
-offset_top = -191.0
-offset_right = -24.0
-offset_bottom = -19.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "METER"
-label_settings = SubResource("LabelSettings_gtgpj")
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 1
-
-[node name="Coins" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2004512000]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TextureRect" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=130675953]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -62.0
-offset_top = 63.0
-offset_right = -22.0
-offset_bottom = 103.0
-grow_horizontal = 0
-
-[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=2008556627]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -114.0
-offset_top = 63.0
-offset_right = -71.0
-offset_bottom = 95.0
-grow_horizontal = 0
-text = "zc"
-label_settings = SubResource("LabelSettings_8523m")
+offset_top = 11.0
+offset_right = 303.0
+offset_bottom = 55.0
+theme = ExtResource("6_5pfag")
+bbcode_enabled = true
+text = "[WEAPON NAME]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Coins" unique_id=480754840]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -393.0
-offset_top = 66.0
-offset_right = -128.0
-offset_bottom = 98.0
-grow_horizontal = 0
-text = "999999999"
-label_settings = SubResource("LabelSettings_8523m")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Item Firing Type" type="RichTextLabel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI/Item Stat Card" unique_id=405096559]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 61.0
+offset_right = 295.0
+offset_bottom = 104.0
+theme = ExtResource("6_5pfag")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON FIRE TYPE]"
 
-[node name="Ammo" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=730419917]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("12_ae65a")
+[node name="Item Subtext" type="RichTextLabel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI/Item Stat Card" unique_id=1410581528]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 104.0
+offset_right = 303.0
+offset_bottom = 315.0
+theme = ExtResource("6_5pfag")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON SUBTEXT]"
 
-[node name="Current Magazine" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=723519585]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -304.0
-offset_top = -191.0
-offset_right = -196.0
-offset_bottom = -124.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "100"
-label_settings = SubResource("LabelSettings_ylms7")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Divider" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=297612294]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -296.0
-offset_top = -135.0
-offset_right = -188.0
-offset_bottom = -68.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "/"
-label_settings = SubResource("LabelSettings_ylms7")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Max Ammo" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Ammo" unique_id=21553841]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -252.0
-offset_top = -76.0
-offset_right = -144.0
-offset_bottom = -9.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "100"
-label_settings = SubResource("LabelSettings_ylms7")
+[node name="Shoot to Buy" type="RichTextLabel" parent="CameraRig/SpringArm3D/Main Camera/Shop UI/Item Stat Card" unique_id=652544312]
+layout_mode = 0
+offset_top = 320.0
+offset_right = 303.0
+offset_bottom = 360.0
+theme = ExtResource("6_5pfag")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "PRESS [color=gold][E][/color] TO BUY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -502,7 +300,6 @@ stream = ExtResource("19_gsljx")
 volume_db = -5.522
 pitch_scale = 0.79
 
-[connection signal="value_changed" from="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar" to="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" method="_on_meter_bar_value_changed"]
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
 [connection signal="timeout" from="SpinComboTimer" to="." method="_on_spin_combo_timer_timeout"]
 

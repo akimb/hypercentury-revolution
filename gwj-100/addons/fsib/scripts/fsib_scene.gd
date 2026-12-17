@@ -23,6 +23,7 @@ func _ready() -> void:
 	for b in instantiated_scenes:
 		GameManager.keep_instantiated_scenes.append(b)
 		b.instantiate()
+		print(str(b) + "has instantiated")
 
 func _status_updated(status : String) -> void:
 	if label: label.text = status
