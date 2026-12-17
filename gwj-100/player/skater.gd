@@ -258,6 +258,7 @@ func _physics_process(delta):
 @export var pound_bounce := 6.0
 @export var pound_bounce_per_combo := 1.5
 @export_range(0.0, 1.0) var pound_keep_speed := 0.25
+@export var pound_explosion_data:ExplosionData
 @export_group("")
 
 var air_spin_vel := 0.0
@@ -604,6 +605,9 @@ func _pound_impact(snap: bool) -> void:
 
 	var combo := spin_combo
 	spin_state = SpinState.NONE
+	calculate_pound_explosion(pound_explosion_data,combo)
+	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0))
+
 	$SpinComboTimer.stop()
 	spin_combo = 0
 	spin_combo_progress = 0.0
@@ -640,3 +644,14 @@ func _on_head_hitter_body_entered(body: Node3D) -> void:
 
 func _on_spin_combo_timer_timeout() -> void:
 	_start_pound()
+
+
+func calculate_pound_explosion(explosion_data:ExplosionData, combo:float) -> ExplosionData:
+	var radius = 2 + combo * 0.75
+	var damage = 5 * combo
+	var duration = 0.2 + 0.1*combo
+	explosion_data.radius = radius
+	explosion_data.min_damage = damage
+	explosion_data.max_damage = damage
+	explosion_data.duration = duration
+	return explosion_data

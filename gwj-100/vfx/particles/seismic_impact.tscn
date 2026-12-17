@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://baohiquro01fy" path="res://weapons/explosion.tscn" id="1_base"]
+[ext_resource type="Script" path="res://vfx/particles/seismic_impact.gd" id="2_script"]
+[ext_resource type="Shader" path="res://vfx/shaders/seismic_wave.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" uid="uid://p2y73xjorgw7" path="res://vfx/textures/Ring05.png" id="4_ring"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_wave"]
+inner_radius = 0.9
+outer_radius = 1.0
+rings = 96
+ring_segments = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("3_shader")
+shader_parameter/radius = 0.2
+shader_parameter/height = 1.0
+shader_parameter/thickness = 0.12
+shader_parameter/lean = 0.35
+shader_parameter/fade = 1.0
+shader_parameter/color = Color(0.25, 0.6, 1, 1)
+shader_parameter/edge_color = Color(0.85, 0.95, 1, 1)
+shader_parameter/spikes = 30.0
+shader_parameter/jaggedness = 0.6
+shader_parameter/refraction = 0.03
+shader_parameter/mesh_ring_radius = 0.95
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_inner"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("3_shader")
+shader_parameter/radius = 0.1
+shader_parameter/height = 0.5
+shader_parameter/thickness = 0.06
+shader_parameter/lean = 0.5
+shader_parameter/fade = 1.0
+shader_parameter/color = Color(0.4, 0.75, 1, 1)
+shader_parameter/edge_color = Color(1, 1, 1, 1)
+shader_parameter/spikes = 24.0
+shader_parameter/jaggedness = 0.65
+shader_parameter/refraction = 0.02
+shader_parameter/mesh_ring_radius = 0.95
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.65, 1, 1)
+albedo_texture = ExtResource("4_ring")
+
+[node name="SeismicImpact" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="GroundRing" type="MeshInstance3D" parent="Visuals"]
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ground")
+material_override = SubResource("StandardMaterial3D_ground")
+
+[node name="Wave" type="MeshInstance3D" parent="Visuals"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("TorusMesh_wave")
+material_override = SubResource("ShaderMaterial_wave")
+
+[node name="WaveInner" type="MeshInstance3D" parent="Visuals"]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("TorusMesh_wave")
+material_override = SubResource("ShaderMaterial_inner")
