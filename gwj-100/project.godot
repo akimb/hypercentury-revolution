@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://yu26jrgftmrb"
 SoundBus="*uid://bmcp5c0v5k1yg"
 GameManager="*uid://ccwnevjasaxqf"
 Settings="*uid://c7451jwsmba06"
+DebugPanels="*res://addons/debug_panels/debug_panels.tscn"
 
 [display]
 
@@ -32,7 +33,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg", "res://addons/monitor_overlay/plugin.cfg")
+enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg", "res://addons/debug_panels/plugin.cfg", "res://addons/monitor_overlay/plugin.cfg")
 
 [global_group]
 

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_stats/debug_stats.tscn" id="1_stats"]
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_input_history/debug_input_history.tscn" id="2_history"]
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_advanced_monitor/debug_advanced_monitor.tscn" id="3_monitor"]
+
+; Agrupa los paneles de debug (F2 historial, F3 stats, F4 monitor) para montarlos en un HUD
+; con un solo nodo. Cada panel se libera solo en builds de release.
+[node name="DebugOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DebugColumn" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -276.0
+offset_top = 72.0
+offset_right = -16.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DebugStats" parent="DebugColumn" instance=ExtResource("1_stats")]
+layout_mode = 2
+
+[node name="DebugInputHistory" parent="DebugColumn" instance=ExtResource("2_history")]
+layout_mode = 2
+
+[node name="DebugAdvancedMonitor" parent="." instance=ExtResource("3_monitor")]
+layout_mode = 0
+offset_top = 16.0
+offset_bottom = 16.0

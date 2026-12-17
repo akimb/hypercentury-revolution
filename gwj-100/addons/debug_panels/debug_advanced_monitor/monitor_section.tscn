@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/debug_panels/debug_advanced_monitor/monitor_section.gd" id="1"]
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_advanced_monitor/monitor_row.tscn" id="2"]
+
+[node name="MonitorSection" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1")
+row_scene = ExtResource("2")
+
+[node name="Separator" type="HSeparator" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35, 1, 0.65, 1)
+theme_override_colors/font_pressed_color = Color(0.35, 1, 0.65, 1)
+theme_override_colors/font_hover_color = Color(0.35, 1, 0.65, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.35, 1, 0.65, 1)
+theme_override_font_sizes/font_size = 13
+toggle_mode = true
+flat = true
+alignment = 0
+
+[node name="Body" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3

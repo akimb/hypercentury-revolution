@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/debug_panels/debug_advanced_monitor/debug_advanced_monitor.gd" id="1_monitor"]
+[ext_resource type="Theme" path="res://addons/debug_panels/debug_advanced_monitor/advanced_monitor_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_advanced_monitor/monitor_section.tscn" id="3_section"]
+
+[node name="DebugAdvancedMonitor" type="PanelContainer"]
+custom_minimum_size = Vector2(300, 0)
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 316.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_monitor")
+
+; El contenido puede ser más alto que la pantalla: va en un scroll cuyo alto limita `_fit_height`.
+[node name="Scroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+; Margen derecho para que la barra de scroll no tape los valores.
+[node name="Content" type="MarginContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 14
+
+[node name="Root" type="VBoxContainer" parent="Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Content/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.55)
+
+[node name="Graph" type="Control" parent="Scroll/Content/Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Scroll/Content/Root"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.55)
+text = "blue: frame   orange: physics"
+
+[node name="RenderSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Render"
+open = true
+
+[node name="TimingSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Timing"
+open = true
+
+[node name="MemorySection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Memory & scene"
+
+[node name="PhysicsSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Physics 3D"
+
+[node name="AudioSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Audio"
+
+[node name="SystemSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "System"
+
+[node name="ToolsSection" parent="Scroll/Content/Root" instance=ExtResource("3_section")]
+unique_name_in_owner = true
+layout_mode = 2
+title = "Tools"
+
+; Estos cuatro cuelgan de la sección y ella los muda a su cuerpo (ver MonitorSection._ready).
+[node name="WireframeButton" type="CheckButton" parent="Scroll/Content/Root/ToolsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Wireframe"
+
+[node name="OverdrawButton" type="CheckButton" parent="Scroll/Content/Root/ToolsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Overdraw"
+
+[node name="TimeScaleRow" type="HBoxContainer" parent="Scroll/Content/Root/ToolsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scroll/Content/Root/ToolsSection/TimeScaleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.55)
+text = "Time scale"
+
+[node name="Scale1" type="Button" parent="Scroll/Content/Root/ToolsSection/TimeScaleRow"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Scale2" type="Button" parent="Scroll/Content/Root/ToolsSection/TimeScaleRow"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Scale3" type="Button" parent="Scroll/Content/Root/ToolsSection/TimeScaleRow"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Scale4" type="Button" parent="Scroll/Content/Root/ToolsSection/TimeScaleRow"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="SnapshotButton" type="Button" parent="Scroll/Content/Root/ToolsSection"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Snapshot -> log"

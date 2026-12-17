@@ -1,0 +1,24 @@
+[gd_resource type="Theme" format=3 uid="uid://pkl6yoboxc4m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.02, 0.04, 0.1, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="SystemFont" id="SystemFont_mono"]
+font_names = PackedStringArray("Consolas", "Cascadia Mono", "Courier New", "monospace")
+
+[resource]
+default_font = SubResource("SystemFont_mono")
+default_font_size = 13
+Button/font_sizes/font_size = 12
+CheckButton/font_sizes/font_size = 13
+Label/colors/font_color = Color(0.92, 0.95, 1, 1)
+Label/font_sizes/font_size = 13
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://addons/debug_panels/debug_overlay.tscn" id="1"]
+
+; Capa alta para quedar por encima de cualquier HUD del juego.
+[node name="DebugPanels" type="CanvasLayer"]
+layer = 128
+
+[node name="DebugOverlay" parent="." instance=ExtResource("1")]

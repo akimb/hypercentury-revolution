@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/debug_panels/debug_stats/debug_stats.gd" id="1_stats"]
+[ext_resource type="Theme" path="res://addons/debug_panels/debug_theme.tres" id="2_theme"]
+
+[node name="DebugStats" type="PanelContainer"]
+custom_minimum_size = Vector2(260, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -276.0
+offset_top = 64.0
+offset_right = -16.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_stats")
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.55)
+
+[node name="Separator1" type="HSeparator" parent="Root"]
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResolutionLabel" type="Label" parent="Root/ResolutionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RendererLabel" type="Label" parent="Root/ResolutionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.65, 1)
+horizontal_alignment = 2
+
+[node name="DriverRow" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DriverLabel" type="Label" parent="Root/DriverRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MemoryLabel" type="Label" parent="Root/DriverRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+
+[node name="Separator2" type="HSeparator" parent="Root"]
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FpsRow" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/FpsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "FPS"
+
+[node name="FpsValue" type="Label" parent="Root/FpsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+
+[node name="GpuRow" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/GpuRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "GPU"
+
+[node name="GpuValue" type="Label" parent="Root/GpuRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+
+[node name="FrameRow" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Root/FrameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "Frame Interval"
+
+[node name="FrameValue" type="Label" parent="Root/FrameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+
+[node name="Separator3" type="HSeparator" parent="Root"]
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Graph" type="Control" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
