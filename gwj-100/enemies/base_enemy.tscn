@@ -735,12 +735,14 @@ radius = 12.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qcwwv"]
 albedo_color = Color(1, 0, 1, 1)
 
-[node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 node_paths=PackedStringArray("anim_player") groups=["entity"]]
+[node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 node_paths=PackedStringArray("anim_player", "top_checker") groups=["entity"]]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_j7qyq")
+enemy_speed = 10.0
 enemy_projectile = ExtResource("2_7on22")
 anim_player = NodePath("enemy_robot2/AnimationPlayer")
+top_checker = NodePath("Top Checker")
 
 [node name="enemy_robot2" parent="." unique_id=1625498306 instance=ExtResource("2_bfj6p")]
 transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, -1, 0)
@@ -933,7 +935,14 @@ script = ExtResource("4_xens1")
 shape = SubResource("SphereShape3D_gtgpj")
 
 [node name="Wall Checker" type="RayCast3D" parent="." unique_id=856334626]
-transform = Transform3D(-1, 1.3113416e-07, -4.3711395e-08, 4.371139e-08, -4.371139e-08, -1, -1.3113416e-07, -1, 4.371137e-08, 0, -0.75251484, 0)
+transform = Transform3D(-1, 1.3113416e-07, -4.3711395e-08, 4.371139e-08, -4.371139e-08, -1, -1.3113416e-07, -1, 4.371137e-08, -0.2, -0.72266674, 0)
+
+[node name="Wall Checker2" type="RayCast3D" parent="." unique_id=724593607]
+transform = Transform3D(-1, 1.3113416e-07, -4.3711395e-08, 4.371139e-08, -4.371139e-08, -1, -1.3113416e-07, -1, 4.371137e-08, 0.2, -0.72266674, 0)
+
+[node name="Top Checker" type="RayCast3D" parent="." unique_id=1099967742]
+transform = Transform3D(-1, 1.3113416e-07, -4.3711395e-08, 4.371139e-08, -4.371139e-08, -1, -1.3113416e-07, -1, 4.371137e-08, 0, 0.6642459, 0)
+target_position = Vector3(0, 0, -1)
 
 [node name="State Machine" type="LimboHSM" parent="." unique_id=636745546]
 blackboard_plan = SubResource("BlackboardPlan_35jd6")

@@ -648,8 +648,8 @@ func _on_spin_combo_timer_timeout() -> void:
 
 func calculate_pound_explosion(explosion_data:ExplosionData, combo:float) -> ExplosionData:
 	var radius = 2 + combo * 0.75
-	var damage = 5 * combo
-	var duration = 0.2 + 0.1*combo
+	var damage = explosion_data.min_damage * combo
+	var duration = 0.2 + 0.1 * combo
 	explosion_data.radius = radius
 	explosion_data.min_damage = damage
 	explosion_data.max_damage = damage

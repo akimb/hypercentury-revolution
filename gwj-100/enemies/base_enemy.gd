@@ -12,7 +12,9 @@ class_name BaseEnemy extends CharacterBody3D
 @onready var damage_number_spawnpoint: Marker3D = $"Damage Number Spawnpoint"
 @onready var attack_range: Area3D = $"Attack Range"
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
+@export var top_checker : RayCast3D
 @onready var wall_checker: RayCast3D = $"Wall Checker"
+@onready var wall_checker_2: RayCast3D = $"Wall Checker2"
 @onready var bullet_spawner: Marker3D = $"Bullet Spawner"
 
 @onready var state_machine: LimboHSM = $"State Machine"

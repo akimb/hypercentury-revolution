@@ -15,7 +15,7 @@ func _update(_delta: float) -> void:
 		agent.switch_to(self, agent.attack)
 		return
 	
-	if agent.wall_checker.is_colliding():
+	if agent.wall_checker.is_colliding() or agent.wall_checker_2.is_colliding():
 		agent.switch_to(self, agent.climb)
 		return
 	
