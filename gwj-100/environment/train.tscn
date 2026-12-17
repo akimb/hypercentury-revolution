@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b6yod3lebukp"]
+
+[ext_resource type="PackedScene" uid="uid://b0twtll0kujuv" path="res://environment/train.glb" id="1_c2kh3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c2kh3"]
+size = Vector3(2.300002, 2.5340767, 26.1184)
+
+[node name="Train" type="StaticBody3D" unique_id=1517914800]
+collision_mask = 15
+
+[node name="train2" parent="." unique_id=1586958045 instance=ExtResource("1_c2kh3")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2038933833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2670383, 9.8592)
+shape = SubResource("BoxShape3D_c2kh3")
+
+[editable path="train2"]
