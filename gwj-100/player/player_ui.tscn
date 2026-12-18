@@ -34,6 +34,7 @@ shader_parameter/effect_power = 0.5
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wheelbg"]
 bg_color = Color(0, 0, 0, 0.5)
 corner_radius_top_left = 10
+corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
 content_margin_left = 2.0
