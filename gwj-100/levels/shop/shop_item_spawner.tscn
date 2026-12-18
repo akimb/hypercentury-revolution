@@ -23,6 +23,7 @@ animations = [{
 
 [node name="Shop Item Spawner" type="Marker3D" unique_id=1933569036]
 script = ExtResource("1_0xvj7")
+type = 1
 
 [node name="Debug Sphere" type="CSGSphere3D" parent="." unique_id=363079737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

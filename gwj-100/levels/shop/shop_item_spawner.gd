@@ -7,6 +7,7 @@ class_name ShopItemSpawner extends Marker3D
 @onready var item_name: Label3D = $ItemName
 @onready var item_anchor: Node3D = $ItemAnchor
 @onready var badge_anchor: Node3D = $ItemAnchor/BadgeAnchor
+@onready var item_type: Label3D = $ItemType
 
 var player : Player
 var bob_height := 0.1
@@ -19,6 +20,10 @@ var amount_shot := 0
 var descriptor : Control
 var d : Node3D
 var display_mesh : Node3D
+
+@export var type:Type
+
+enum Type{PERK,NEW,MOD}
 
 func _ready() -> void:
 	badge_anchor.position.y -= debug_sphere.position.y
@@ -47,6 +52,7 @@ func set_display() -> void:
 	if not display_item:
 		return
 	
+	
 	d = display_item.instantiate()
 	
 	if d is WeaponBase and d.weapon_mesh:
@@ -57,9 +63,15 @@ func set_display() -> void:
 	display_mesh.show()
 	if d is WeaponBase:
 		item_name.text = d.weapon_data.weapon_name
-		print(d.weapon_data.weapon_name)
+
 	item_anchor.add_child(display_mesh)
 
+	if type == Type.NEW:
+		pass
+	elif type == Type.MOD:
+		item_name.text = "Meter Gain Upgrade"
+		item_type.text = d.weapon_data.weapon_name + " Mod"
+		item_type.modulate = Color.LAWN_GREEN
 
 func show_item_description() -> void:
 	descriptor.show()
