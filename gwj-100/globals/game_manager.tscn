@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://ccwnevjasaxqf"]
 
 [ext_resource type="Script" uid="uid://bnhshadv3ubl6" path="res://globals/game_manager.gd" id="1_dmcod"]
+[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="2_75cf7"]
+[ext_resource type="Resource" uid="uid://b1mlxf0k8c6pl" path="res://weapons/pistol/Pistol.tres" id="3_t7ep5"]
 
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
+all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])

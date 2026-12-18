@@ -57,6 +57,8 @@ func warmup(paths : Array[String], spawn_root : Node3D, batch_size := 4, force :
 	# If Godot doesn't persist its pipeline cache to disk, nothing can be skipped.
 	var use_cache : bool = not force and bool(ProjectSettings.get_setting(
 			"rendering/rendering_device/pipeline_cache/enable", true))
+	# Web builds can't keep compiled shaders between runs, so always warm up there.
+	use_cache = use_cache and not OS.has_feature("web")
 
 	# 1. Figure out what actually needs warming up (without loading the resources themselves)
 	status_updated.emit("Checking cache...")
@@ -168,6 +170,11 @@ func _prepare_instance(root : Node) -> void:
 		n.set_block_signals(true)
 		n.set_script(null)
 		n.process_mode = Node.PROCESS_MODE_DISABLED
+
+		# Particles only draw (and compile) while they can process.
+		if n is GPUParticles3D or n is GPUParticles2D:
+			n.process_mode = Node.PROCESS_MODE_ALWAYS
+			n.set("emitting", true)
 
 		if n is Node3D:
 			(n as Node3D).visible = true

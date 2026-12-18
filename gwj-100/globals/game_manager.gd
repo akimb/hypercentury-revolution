@@ -7,6 +7,8 @@ var max_health := 100
 var meter := 0.0
 
 
+@export var all_weapons: Array[WeaponData] = [] 
+
 func _ready() -> void:
 	pass
 

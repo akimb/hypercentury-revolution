@@ -44,6 +44,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_e1e1d")
 next_scene = ExtResource("2_gbbqh")
+lighting_scene = "res://levels/level_1.tscn"
 fsib_main = NodePath("fsib_main")
 label = NodePath("CanvasLayer/VBoxContainer/LabelInfo")
 label_bar = NodePath("CanvasLayer/VBoxContainer/ProgressBar/Label")

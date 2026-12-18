@@ -35,7 +35,7 @@ bullet = Array[PackedScene]([ExtResource("3_xcnp3"), ExtResource("4_mr3rt")])
 
 [node name="rpg" parent="." index="1" unique_id=1418000857 instance=ExtResource("4_xcnp3")]
 
-[node name="Cylinder" parent="rpg" index="0" unique_id=1508826505]
+[node name="Cylinder" parent="rpg" index="0" unique_id=923125045]
 material_overlay = ExtResource("6_y0uvv")
 
 [node name="Muzzle Flash Base" parent="." index="2" unique_id=1441817659 instance=ExtResource("3_r7aoa")]

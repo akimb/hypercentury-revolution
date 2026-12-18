@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ue8y672qcx42"]
+
+[ext_resource type="Texture2D" uid="uid://bgx06d4u82syp" path="res://ui/weapon_icons/rpg_silhouette.png" id="1_a1xpg"]
+[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="1_yces8"]
+[ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="2_4rtmf"]
+
+[resource]
+script = ExtResource("1_yces8")
+id = &"RPG"
+display_name = "Crankshot"
+weapon_description = "HovTeam dug this one out of one B.O.T's cold, mechanical hands and jerry-rigged it to better suit yours. 
+
+We'd say something along the lines of \"with great power comes great responsibility\", but knowing you, you'll probably be too blast-happy to care."
+weapon_subtext = "[color=red]Grants no meter.[/color]
+[color=orange]Can swap out regular ammunition for non-lethal, kinetic ammunition.[/color]
+
+Extremely powerful, limited ammo capacity. Unlimited range, but projectiles are affected by gravity. Large knockback power."
+icon = ExtResource("1_a1xpg")
+scene = ExtResource("2_4rtmf")
+metadata/_custom_type_script = "uid://cr1jig24m4jw0"
