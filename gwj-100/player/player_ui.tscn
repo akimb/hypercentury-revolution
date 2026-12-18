@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://dra7wpirogspx"]
 
 [ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="1_0moda"]
+[ext_resource type="Script" uid="uid://eny6ubbdcbwk" path="res://player/player_ui.gd" id="1_xfcw3"]
 [ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="2_2gxjn"]
 [ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="3_xfcw3"]
 [ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="4_l1xbc"]
 [ext_resource type="Script" uid="uid://c7wk1pevgy5m1" path="res://player/meter_progressbar.gd" id="5_ggnpw"]
+[ext_resource type="Script" uid="uid://6pt0nr444ngu" path="res://player/player_healthbar.gd" id="5_l1xbc"]
 [ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="6_g0o1p"]
 [ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="7_l5euh"]
 [ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="8_a1bc3"]
@@ -103,6 +105,18 @@ font_size = 26
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_iu150"]
+font = ExtResource("4_l1xbc")
+font_size = 26
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_56goy"]
+font = ExtResource("4_l1xbc")
+font_size = 26
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Player UI" type="Control" unique_id=230833992]
 layout_mode = 3
 anchors_preset = 15
@@ -110,6 +124,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_xfcw3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=436345631]
 material = SubResource("ShaderMaterial_4ksod")
@@ -184,6 +199,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("5_l1xbc")
 
 [node name="Health Bar" type="ProgressBar" parent="Player Healthbar" unique_id=203945072]
 layout_mode = 0
@@ -196,7 +212,6 @@ theme_override_fonts/font = ExtResource("3_xfcw3")
 theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
 step = 1.0
-value = 95.0
 
 [node name="Label" type="Label" parent="Player Healthbar" unique_id=1582642706]
 layout_mode = 0
@@ -366,7 +381,7 @@ offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "/"
-label_settings = SubResource("LabelSettings_ylms7")
+label_settings = SubResource("LabelSettings_iu150")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -384,7 +399,7 @@ offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "100"
-label_settings = SubResource("LabelSettings_ylms7")
+label_settings = SubResource("LabelSettings_56goy")
 horizontal_alignment = 1
 vertical_alignment = 1
 

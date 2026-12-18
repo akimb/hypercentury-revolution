@@ -91,32 +91,26 @@ script = ExtResource("1_kowkl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3380525)
 material_override = SubResource("StandardMaterial3D_akjle")
 emitting = false
-amount = 1
-lifetime = 0.05
-explosiveness = 0.7
-randomness = 1.0
-fixed_fps = 60
+amount = 3
+lifetime = 0.09999999999999999
+randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_l0dfg")
 draw_pass_1 = ExtResource("2_gfr3h")
 
 [node name="Muzzle Cone" type="GPUParticles3D" parent="." unique_id=1762183005]
 material_override = SubResource("StandardMaterial3D_eef68")
 emitting = false
-amount = 1
-lifetime = 0.05
-explosiveness = 0.7
-randomness = 1.0
-fixed_fps = 60
+amount = 3
+lifetime = 0.09999999999999999
+randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_l0dfg")
 draw_pass_1 = ExtResource("3_idv8e")
 
 [node name="Beam Flash" type="GPUParticles3D" parent="." unique_id=951119736]
 material_override = SubResource("StandardMaterial3D_a7mmx")
 emitting = false
-amount = 1
-lifetime = 0.05
-explosiveness = 0.7
-randomness = 1.0
-fixed_fps = 60
+amount = 3
+lifetime = 0.09999999999999999
+randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_18iub")
 draw_pass_1 = SubResource("QuadMesh_ykfnp")

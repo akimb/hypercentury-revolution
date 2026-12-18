@@ -5,9 +5,6 @@
 
 [node name="Weapon Base" type="Node3D" unique_id=1448404196]
 script = ExtResource("1_7e6sf")
-weapon_name = "[WEAPON NAME]"
-weapon_description = "[WEAPON DESCRIPTION]"
-weapon_subtext = "[WEAPON SUBTEXT]"
 
 [node name="Cooldown Timer" type="Timer" parent="." unique_id=1237986117]
 

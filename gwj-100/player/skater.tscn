@@ -57,6 +57,7 @@ floor_block_on_wall = false
 floor_max_angle = 1.4503686
 floor_snap_length = 0.3
 script = ExtResource("1_qnw3k")
+player_max_health = 1000.0
 skateboard_mesh = NodePath("skateboard")
 ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
 jump_velocity = 8.0

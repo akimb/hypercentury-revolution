@@ -61,6 +61,7 @@ const GRAVITY := 9.8
 @onready var forward_corrector: RayCast3D = $ForwardCorrector
 @onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
 @onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
+@onready var weapon_holder: Marker3D = $"Weapon Holder"
 
 @onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
 @onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
@@ -80,6 +81,7 @@ var mouse_vis_toggle := false
 var left_perspective : bool = false
 var swap_tween: Tween
 var spin_tween : Tween
+var ui_tween : Tween
 var launch_y := 0.0
 var vert_hold := false
 var hover_vel := 0.0
@@ -98,7 +100,7 @@ var _spin_angle := 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	health_bar.value = player_max_health
+	health_bar.value = 0.0
 	meter_bar.value = 0.0
 	
 	player_ui.show()
@@ -368,6 +370,9 @@ func _ray_height(ray: RayCast3D) -> float:
 func _ray_reach(ray: RayCast3D) -> float:
 	return -(ray.position.y + ray.target_position.y)
 
+func get_current_weapon() -> WeaponBase:
+	return weapon_holder.get_active_weapon()
+
 #region Landing assist
 
 func align_for_landing(delta: float) -> void:
@@ -619,8 +624,6 @@ func _pound_impact(snap: bool) -> void:
 	main_camera.shake(minf(1.5 + combo * 0.5, 5.0), 0.2 + combo * 0.03)
 	ground_pounded.emit(combo)
 
-
-
 func determine_hypercombo() -> void:
 	if meter_bar.value >= 100.0:
 		start_hypercombo()
@@ -629,6 +632,11 @@ func determine_hypercombo() -> void:
 
 func start_hypercombo() -> void:
 	pass
+
+func heal(heal_value: float) -> void:
+	if health_bar.value >= player_max_health:
+		return
+	health_bar.value += heal_value
 
 func build_meter(meter_value: float) -> void:
 	if meter_bar.value >= 100.0:
@@ -653,3 +661,9 @@ func calculate_pound_explosion(explosion_data:ExplosionData, combo:float) -> Exp
 	explosion_data.max_damage = damage
 	explosion_data.duration = duration
 	return explosion_data
+
+#region UI
+func animate_max_ammo() -> void:
+	player_ui.animate_scale(player_ui.ammo.max_ammo, 0.2, 0.4, true, Color.GOLD)
+
+#endregion

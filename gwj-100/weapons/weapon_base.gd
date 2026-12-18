@@ -52,6 +52,7 @@ var charge := 0.0
 var reloading := false
 var trigger_locked := false
 var player : Player
+var max_ammo_capacity := 0
 
 
 var current_ammo: int = magazine_size:
@@ -63,6 +64,7 @@ func _ready() -> void:
 	cooldown_timer.one_shot = true
 	player = get_tree().get_first_node_in_group("player")
 	current_ammo = magazine_size
+	max_ammo_capacity = ammo_capacity
 	charge_ready_particle.hide()
 
 func _physics_process(delta: float) -> void:
@@ -222,6 +224,9 @@ func _play_charge_full_auto_sfx() -> void:
 	
 func _stop_charge_full_auto_sfx() -> void:
 	pass
+
+func replenish_ammo() -> void:
+	ammo_capacity = max_ammo_capacity
 
 func _get_hit_collision() -> void:
 	var camera := get_viewport().get_camera_3d()

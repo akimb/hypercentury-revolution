@@ -13,6 +13,7 @@ extends Node
 
 @onready var rpg: AudioStreamPlayer = $SFX/RPG
 @onready var laser_gun: AudioStreamPlayer = $"SFX/Laser Gun"
+@onready var pickup: AudioStreamPlayer = $SFX/Pickup
 
 #endregion
 

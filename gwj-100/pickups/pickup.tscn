@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://ccit7omj6agry"]
 
+[ext_resource type="Script" uid="uid://jfb17lbt521j" path="res://pickups/pickup.gd" id="1_0ketk"]
 [ext_resource type="Material" uid="uid://c0ocjwf3imf50" path="res://pickups/pickup_material.tres" id="1_ra232"]
+[ext_resource type="PackedScene" uid="uid://dx7tm0512stma" path="res://weapons/pistol/pistol.glb" id="2_pbiw3"]
+[ext_resource type="FontFile" uid="uid://bq4f5txb71gl0" path="res://ui/fonts/Xolonium-Regular.ttf" id="3_i5kuo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qcwwv"]
 radius = 1.0
@@ -11,13 +14,29 @@ radius = 1.0
 height = 2.0
 
 [node name="Pickup" type="Node3D" unique_id=78055692]
+script = ExtResource("1_0ketk")
+model = ExtResource("2_pbiw3")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1348317449]
+[node name="Player Detection" type="Area3D" parent="." unique_id=1348317449]
+collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1830295363]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player Detection" unique_id=1830295363]
 shape = SubResource("SphereShape3D_qcwwv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=398437213]
 mesh = SubResource("SphereMesh_uh23o")
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=637912547]
+[node name="Item Positioner" type="Marker3D" parent="." unique_id=637912547]
+
+[node name="Descriptor" type="Label3D" parent="." unique_id=2007361233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2494669, 0)
+billboard = 2
+texture_filter = 0
+modulate = Color(0.45882353, 1, 0.25882354, 1)
+text = "PICKUP DESCRIPTION"
+font = ExtResource("3_i5kuo")
+font_size = 64
+
+[node name="Deletion Timer" type="Timer" parent="." unique_id=1743936896]
+
+[connection signal="body_entered" from="Player Detection" to="." method="_on_player_detection_body_entered"]

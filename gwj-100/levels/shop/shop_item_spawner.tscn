@@ -66,7 +66,8 @@ font_size = 38
 [node name="BadgeAnchor" type="Node3D" parent="ItemAnchor" unique_id=1901921638]
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="ItemAnchor/BadgeAnchor" unique_id=1237512150]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.49826145, 1.1316191, 0)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.33474696, 1.1316191, 0)
+billboard = 2
 no_depth_test = true
 sprite_frames = SubResource("SpriteFrames_jksb7")
 

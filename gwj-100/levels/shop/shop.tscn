@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="5_ljrys"]
 [ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="6_8yb8m"]
 [ext_resource type="PackedScene" uid="uid://ycpwmwyokq75" path="res://levels/shop/shop_ui.tscn" id="8_8yb8m"]
+[ext_resource type="PackedScene" uid="uid://ccit7omj6agry" path="res://pickups/pickup.tscn" id="10_56goy"]
 
 [sub_resource type="Gradient" id="Gradient_7w5nn"]
 colors = PackedColorArray(0.0006946155, 0, 0.068612695, 1, 1, 1, 1, 1)
@@ -53,6 +54,7 @@ script = ExtResource("1_yvagp")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=888837885]
 transform = Transform3D(-0.5208661, -0.784952, -0.3354829, 0.48296294, -0.595035, 0.6424019, -0.70387876, 0.17257962, 0.68903625, 0, 0, 0)
+light_color = Color(0.76156104, 0.76156086, 0.761561, 1)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1035464852]
@@ -118,3 +120,14 @@ shadow_enabled = true
 spot_angle = 25.183744
 
 [node name="Shop UI" parent="." unique_id=785943750 instance=ExtResource("8_8yb8m")]
+
+[node name="Pickup" parent="." unique_id=78055692 instance=ExtResource("10_56goy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, 6)
+pickup_type = 1
+
+[node name="Pickup2" parent="." unique_id=1657472548 instance=ExtResource("10_56goy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, 1)
+pickup_type = 2
+
+[node name="Pickup3" parent="." unique_id=1510766592 instance=ExtResource("10_56goy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, -4)
