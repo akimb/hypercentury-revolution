@@ -1,12 +1,25 @@
 [gd_scene format=3 uid="uid://1ho61f3imwix"]
 
 [ext_resource type="Script" uid="uid://mevfhurtd58h" path="res://levels/shop/shop_item_spawner.gd" id="1_0xvj7"]
+[ext_resource type="FontFile" uid="uid://bq4f5txb71gl0" path="res://ui/fonts/Xolonium-Regular.ttf" id="2_ami6k"]
+[ext_resource type="Texture2D" path="res://vfx/textures/fireball/fireball_anim.tres" id="3_1x250"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_84m72"]
 albedo_color = Color(1, 0, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ljrys"]
 size = Vector3(1, 2, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jksb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1x250")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
 
 [node name="Shop Item Spawner" type="Marker3D" unique_id=1933569036]
 script = ExtResource("1_0xvj7")
@@ -28,6 +41,33 @@ debug_color = Color(0.99607843, 0, 0.23137255, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 shape = SubResource("BoxShape3D_ljrys")
 debug_color = Color(0.99607843, 0, 0.23137255, 1)
+
+[node name="ItemName" type="Label3D" parent="." unique_id=1728735263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4362569, 0)
+billboard = 2
+texture_filter = 1
+outline_render_priority = -3
+text = "ITEM NAME"
+font = ExtResource("2_ami6k")
+
+[node name="ItemType" type="Label3D" parent="." unique_id=1224257908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6172853, 0)
+billboard = 2
+texture_filter = 1
+outline_render_priority = -3
+modulate = Color(1, 1, 0.14509805, 1)
+text = "NEW GUN"
+font = ExtResource("2_ami6k")
+font_size = 38
+
+[node name="ItemAnchor" type="Node3D" parent="." unique_id=1915137004]
+
+[node name="BadgeAnchor" type="Node3D" parent="ItemAnchor" unique_id=1901921638]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="ItemAnchor/BadgeAnchor" unique_id=1237512150]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.49826145, 1.1316191, 0)
+no_depth_test = true
+sprite_frames = SubResource("SpriteFrames_jksb7")
 
 [connection signal="body_entered" from="Descriptor Area" to="." method="_on_descriptor_area_body_entered"]
 [connection signal="body_exited" from="Descriptor Area" to="." method="_on_descriptor_area_body_exited"]

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_g16vq")
-display_name = "Wave-O-Matic mk. II"
+weapon_name = "Wave-O-Matic mk. II"
 weapon_description = "After the spectacular failure of a weapon that was the first Wave-O-Matic, the Phrongo Corporation sought to make amends. What came to be is the mk. II version of the gun, now with 50% less radiation exposure!"
 weapon_subtext = "[color=orange]Increases damage and meter over time. Weapon range is effectively infinite.[/color]
 

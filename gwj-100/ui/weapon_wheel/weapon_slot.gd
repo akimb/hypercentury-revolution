@@ -7,7 +7,7 @@ extends VBoxContainer
 
 func show_weapon(data: WeaponData, icon_scale: float) -> void:
 	icon.texture = data.icon
-	label.text = data.display_name
+	label.text = data.weapon_name
 
 	var height := icon_box.y
 	if data.icon:

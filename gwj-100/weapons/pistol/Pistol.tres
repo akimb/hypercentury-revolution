@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_peeek")
-display_name = "Poppy"
+weapon_name = "Poppy"
 weapon_description = "Good ol' standard issue popgun given to every revolutionary. It ain't gonna win you many battles against the big B.O.Ts, but it will never fail to get you out in a pinch."
 weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
 Medium range.

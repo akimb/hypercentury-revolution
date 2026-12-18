@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b2dbya7i2mx6i"]
+
+[ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="1_3p8qr"]
+
+[resource]
+shader = ExtResource("1_3p8qr")
+shader_parameter/fire_color = Color(1.7663986e-05, 0.75070614, 0.16050684, 1)
+shader_parameter/fire_power_factor = 3.235
+shader_parameter/fire_intensity = 2.075
+shader_parameter/fire_start = 1.28
+shader_parameter/ball_size = 0.875
+shader_parameter/roughness = 0.675
+shader_parameter/detail = 6
+shader_parameter/scale = 4.0
+shader_parameter/lacunarity = 2.0

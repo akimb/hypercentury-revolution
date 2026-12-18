@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_55yy3")
-display_name = "Boomie"
+weapon_name = "Boomie"
 weapon_description = "Whenever you need a bit of oomph to take out the bigger B.O.Ts, you reach for Boomie. It only holds two rounds, but do you really need any more? "
 weapon_subtext = "[color=lightgreen]Grants a medium amount of meter.[/color]
 

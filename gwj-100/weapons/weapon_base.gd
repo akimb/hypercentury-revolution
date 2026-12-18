@@ -153,7 +153,6 @@ func ammo_capacity_is_depleted() -> bool:
 	return false
 
 func shoot() -> void:
-	player.shop_ui.hide()
 	
 	if not projectile_weapon:
 		_get_hit_collision()

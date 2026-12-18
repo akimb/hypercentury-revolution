@@ -12,8 +12,14 @@ var meter := 0.0
 @export var starting_weapons: Array[WeaponData] = []
 var owned: Array[WeaponData] = []
 
+
 func _ready() -> void:
 	owned = starting_weapons.duplicate()
+
+func unowned() -> Array[WeaponData]:
+	var result: Array[WeaponData] = []
+	result.assign(all_weapons.filter(func(w): return not owns(w)))
+	return result
 
 func owns(w: WeaponData) -> bool:
 	return w in owned

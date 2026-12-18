@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://ycpwmwyokq75"]
+
+[ext_resource type="Script" uid="uid://bpie4htbb7map" path="res://player/shop_ui.gd" id="1_eotx3"]
+[ext_resource type="Theme" uid="uid://bjb44h3i2lxhl" path="res://ui/ui_themes/shop_theme.tres" id="2_4m7fd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dchvb"]
+bg_color = Color(0, 0.19215687, 0.3372549, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dchvb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdpj1"]
+bg_color = Color(0, 0.19031936, 0.337447, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 1
+
+[node name="Shop UI" type="Control" unique_id=785943750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_eotx3")
+
+[node name="Item Description Card" type="Panel" parent="." unique_id=222213259]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -259.0
+offset_right = -16.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dchvb")
+
+[node name="Item Description" type="RichTextLabel" parent="Item Description Card" unique_id=214338622]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 12.0
+offset_right = 278.0
+offset_bottom = 247.0
+theme = ExtResource("2_4m7fd")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON DESCRIPTION]"
+
+[node name="Item Stat Card" type="Panel" parent="." unique_id=1606152173]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = -628.0
+offset_right = -16.0
+offset_bottom = -242.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tdpj1")
+
+[node name="Item Name" type="RichTextLabel" parent="Item Stat Card" unique_id=443206944]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 303.0
+offset_bottom = 55.0
+theme = ExtResource("2_4m7fd")
+bbcode_enabled = true
+text = "[WEAPON NAME]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Item Firing Type" type="RichTextLabel" parent="Item Stat Card" unique_id=422665402]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 61.0
+offset_right = 295.0
+offset_bottom = 104.0
+theme = ExtResource("2_4m7fd")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON FIRE TYPE]"
+
+[node name="Item Subtext" type="RichTextLabel" parent="Item Stat Card" unique_id=1384723012]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 104.0
+offset_right = 303.0
+offset_bottom = 315.0
+theme = ExtResource("2_4m7fd")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "[WEAPON SUBTEXT]"
+
+[node name="Shoot to Buy" type="RichTextLabel" parent="Item Stat Card" unique_id=681756757]
+layout_mode = 0
+offset_top = 320.0
+offset_right = 303.0
+offset_bottom = 360.0
+theme = ExtResource("2_4m7fd")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dchvb")
+bbcode_enabled = true
+text = "PRESS [color=gold][E][/color] TO BUY"
+horizontal_alignment = 1
+vertical_alignment = 1

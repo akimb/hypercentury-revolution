@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_yces8")
-display_name = "Crankshot"
+weapon_name = "Crankshot"
 weapon_description = "HovTeam dug this one out of one B.O.T's cold, mechanical hands and jerry-rigged it to better suit yours. 
 
 We'd say something along the lines of \"with great power comes great responsibility\", but knowing you, you'll probably be too blast-happy to care."

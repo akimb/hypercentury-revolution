@@ -3,6 +3,10 @@ class_name ShopItemSpawner extends Marker3D
 @export var display_item : PackedScene
 @export var show_debug : bool = false
 @onready var debug_sphere: CSGSphere3D = $"Debug Sphere"
+@onready var shop_ui: Control = $"../Shop UI"
+@onready var item_name: Label3D = $ItemName
+@onready var item_anchor: Node3D = $ItemAnchor
+@onready var badge_anchor: Node3D = $ItemAnchor/BadgeAnchor
 
 var player : Player
 var bob_height := 0.1
@@ -17,6 +21,7 @@ var d : Node3D
 var display_mesh : Node3D
 
 func _ready() -> void:
+	badge_anchor.position.y -= debug_sphere.position.y
 	if show_debug:
 		debug_sphere.show()
 	else:
@@ -26,9 +31,8 @@ func _ready() -> void:
 	set_display()
 	
 	player = get_tree().get_first_node_in_group("player")
-	if not player.is_node_ready():
-		await player.ready
-	descriptor = player.shop_ui
+
+	descriptor = shop_ui
 
 func _process(delta: float) -> void:
 	_turn_item(delta)
@@ -37,7 +41,7 @@ func _turn_item(delta: float) -> void:
 	if display_mesh:
 		display_mesh.rotation_degrees.y += delta * rotation_speed
 		time += delta
-		display_mesh.position.y = start_y + sin(time * bob_speed) * bob_height
+		item_anchor.position.y = start_y + sin(time * bob_speed) * bob_height
 
 func set_display() -> void:
 	if not display_item:
@@ -50,18 +54,20 @@ func set_display() -> void:
 	else:
 		display_mesh = d
 	
-	display_mesh.position = debug_sphere.position
 	display_mesh.show()
-	add_child(display_mesh)
+	if d is WeaponBase:
+		item_name.text = d.weapon_data.weapon_name
+		print(d.weapon_data.weapon_name)
+	item_anchor.add_child(display_mesh)
 
 
 func show_item_description() -> void:
 	descriptor.show()
 	if d is WeaponBase:
-		descriptor.weapon_data.item_name.text = d.weapon_name
-		descriptor.weapon_data.item_description.text = d.weapon_description
+		descriptor.item_name.text = d.weapon_data.weapon_name
+		descriptor.item_description.text = d.weapon_data.weapon_description
 		descriptor.item_firing_type.text = d.get_weapon_type_name()
-		descriptor.item_subtext.text = d.weapon_subtext
+		descriptor.item_subtext.text = d.weapon_data.weapon_subtext
 
 func hide_item_description() -> void:
 	descriptor.hide()
