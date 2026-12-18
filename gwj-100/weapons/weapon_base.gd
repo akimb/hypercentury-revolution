@@ -10,8 +10,9 @@ enum WEAPON_TYPE {
 }
 
 @export var weapon_name : String
-@export_multiline("Weapon Description") var weapon_description : String
-@export_multiline("Weapon Subtext") var weapon_subtext : String
+@export var weapon_data:WeaponData
+#@export_multiline("Weapon Description") var weapon_description : String
+#@export_multiline("Weapon Subtext") var weapon_subtext : String
 
 @export var weapon_mesh : Node3D
 @export var muzzle_flash : Array[MuzzleFlash] = []

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_7d5jj"]
 [ext_resource type="Script" uid="uid://dmpwj16a32le" path="res://weapons/rpg/rpg.gd" id="2_52sik"]
 [ext_resource type="PackedScene" uid="uid://cnta570onylxr" path="res://vfx/particles/rpg_muzzle_flash.tscn" id="3_r7aoa"]
+[ext_resource type="Resource" uid="uid://ue8y672qcx42" path="res://weapons/rpg/RPG.tres" id="3_t8q3w"]
 [ext_resource type="PackedScene" uid="uid://cduq68n4pq35k" path="res://weapons/rpg/rpg_bullet.tscn" id="3_xcnp3"]
 [ext_resource type="PackedScene" uid="uid://c3sq43ir4da1j" path="res://weapons/rpg/rpg_non_lethal_bullet.tscn" id="4_mr3rt"]
 [ext_resource type="PackedScene" uid="uid://cwtfj5lpqpkwc" path="res://weapons/rpg/rpg.glb" id="4_xcnp3"]
@@ -13,13 +14,7 @@
 script = ExtResource("2_52sik")
 non_lethal = false
 weapon_name = "Crankshot"
-weapon_description = "HovTeam dug this one out of one B.O.T's cold, mechanical hands and jerry-rigged it to better suit yours. 
-
-We'd say something along the lines of \"with great power comes great responsibility\", but knowing you, you'll probably be too blast-happy to care."
-weapon_subtext = "[color=red]Grants no meter.[/color]
-[color=orange]Can swap out regular ammunition for non-lethal, kinetic ammunition.[/color]
-
-Extremely powerful, limited ammo capacity. Unlimited range, but projectiles are affected by gravity. Large knockback power."
+weapon_data = ExtResource("3_t8q3w")
 weapon_mesh = NodePath("rpg")
 weapon_type = 2
 meter_fill_value = 0.0

@@ -6,4 +6,3 @@ class_name WeaponData extends Resource
 @export_multiline("Weapon Subtext") var weapon_subtext : String
 @export var price := 0
 @export var icon: Texture2D
-@export var scene: PackedScene

@@ -976,7 +976,6 @@ shape = SubResource("SphereShape3D_a33f8")
 target_desired_distance = 2.0
 path_max_distance = 10.01
 avoidance_enabled = true
-debug_enabled = true
 debug_use_custom = true
 debug_path_custom_color = Color(0, 1, 0, 1)
 
