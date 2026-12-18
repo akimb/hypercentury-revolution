@@ -67,6 +67,7 @@ func set_display() -> void:
 	item_anchor.add_child(display_mesh)
 
 	if type == Type.NEW:
+		$ItemAnchor/BadgeAnchor.visible = false
 		pass
 	elif type == Type.MOD:
 		item_name.text = "Meter Gain Upgrade"
