@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cxbbnv4fbax4h"]
+
+[ext_resource type="Script" uid="uid://bx3ey3fve5ltl" path="res://globals/preloader.gd" id="1_y56hv"]
+[ext_resource type="PackedScene" uid="uid://bkj2d523r3wva" path="res://ui/screens/game_screen.tscn" id="2_sxqo5"]
+
+[node name="Preloader" type="Node" unique_id=1700682187]
+script = ExtResource("1_y56hv")
+next_scene = ExtResource("2_sxqo5")
+scenes = null
+instatiated_scenes = null
+materials = null

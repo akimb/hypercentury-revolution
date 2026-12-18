@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cxar525ddd2s8" path="res://weapons/explosion.gd" id="1_t4ilm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23upt"]
-resource_local_to_scene = true
 transparency = 1
 albedo_color = Color(1, 0, 0, 1)
 

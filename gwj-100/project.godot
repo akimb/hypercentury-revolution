@@ -25,6 +25,7 @@ SoundBus="*uid://bmcp5c0v5k1yg"
 GameManager="*uid://ccwnevjasaxqf"
 Settings="*uid://c7451jwsmba06"
 DebugPanels="*res://addons/debug_panels/debug_panels.tscn"
+Preloader="*uid://cxbbnv4fbax4h"
 
 [display]
 
