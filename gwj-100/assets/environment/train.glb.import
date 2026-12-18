@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cgm4kmb8onqum"
-path="res://.godot/imported/streetlight.glb-33063e5164faaf8a26bc601768da05c7.scn"
+uid="uid://b0twtll0kujuv"
+path="res://.godot/imported/train.glb-f009fbb2d42c62e869ca771c00f559e2.scn"
 
 [deps]
 
-source_file="res://environment/streetlight.glb"
-dest_files=["res://.godot/imported/streetlight.glb-33063e5164faaf8a26bc601768da05c7.scn"]
+source_file="res://assets/environment/train.glb"
+dest_files=["res://.godot/imported/train.glb-f009fbb2d42c62e869ca771c00f559e2.scn"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sdduk42wcyd"
-path.s3tc="res://.godot/imported/bush_planter.png-93fc2342f8dd37238b35d4041fe1cd97.s3tc.ctex"
+path.s3tc="res://.godot/imported/bush_planter.png-8faabab7e71d1c83aa7dce7a3e0993f4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://environment/bush_planter.png"
-dest_files=["res://.godot/imported/bush_planter.png-93fc2342f8dd37238b35d4041fe1cd97.s3tc.ctex"]
+source_file="res://assets/environment/bush_planter.png"
+dest_files=["res://.godot/imported/bush_planter.png-8faabab7e71d1c83aa7dce7a3e0993f4.s3tc.ctex"]
 
 [params]
 

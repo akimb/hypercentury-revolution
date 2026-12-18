@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0hpqy0ruhw73"
-path.s3tc="res://.godot/imported/building_distant_building_distant.png-0e01c235bedabc4018cb2c9cd08e37f6.s3tc.ctex"
+uid="uid://dr28cv3pjkgh1"
+path.s3tc="res://.godot/imported/fence_fence.png-2970bf5818e2b6c0412ba87bc8edd9d7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "c7ed98a6df8f24a62954a808a3171a24"
+"md5": "149fdc3cabf69df21b7d72a2f83b35ee"
 }
 
 [deps]
 
-source_file="res://environment/building_distant_building_distant.png"
-dest_files=["res://.godot/imported/building_distant_building_distant.png-0e01c235bedabc4018cb2c9cd08e37f6.s3tc.ctex"]
+source_file="res://assets/environment/fence_fence.png"
+dest_files=["res://.godot/imported/fence_fence.png-2970bf5818e2b6c0412ba87bc8edd9d7.s3tc.ctex"]
 
 [params]
 

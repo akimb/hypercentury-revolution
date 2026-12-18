@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr28cv3pjkgh1"
-path.s3tc="res://.godot/imported/fence_fence.png-617a89edcaacb255e7a611c2063d9b7c.s3tc.ctex"
+uid="uid://cinup7prr55mf"
+path.s3tc="res://.godot/imported/pedestrian_bridge_pedestrian bridge.png-9d2e172a4590a6238e7fffe5394cf3a0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "149fdc3cabf69df21b7d72a2f83b35ee"
+"md5": "1e3f1c2178af0e0f13611b7f9560c94b"
 }
 
 [deps]
 
-source_file="res://environment/fence_fence.png"
-dest_files=["res://.godot/imported/fence_fence.png-617a89edcaacb255e7a611c2063d9b7c.s3tc.ctex"]
+source_file="res://assets/environment/pedestrian_bridge_pedestrian bridge.png"
+dest_files=["res://.godot/imported/pedestrian_bridge_pedestrian bridge.png-9d2e172a4590a6238e7fffe5394cf3a0.s3tc.ctex"]
 
 [params]
 

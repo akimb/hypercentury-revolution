@@ -23,6 +23,11 @@
 [ext_resource type="Material" uid="uid://d0slumvytmsd0" path="res://enemies/yellow_cartoon_shader.tres" id="15_m25b6"]
 [ext_resource type="Resource" uid="uid://bodni288of6y" path="res://weapons/rpg/player_rpg_explosion.tres" id="20_rn1fm"]
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="21_o7lg0"]
+[ext_resource type="Environment" uid="uid://dbm8l5et07wku" path="res://environment/main_environment.tres" id="22_ajgki"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ongys"]
+font = ExtResource("3_gbbqh")
+font_size = 32
 
 [sub_resource type="LabelSettings" id="LabelSettings_ig7tw"]
 font = ExtResource("3_gbbqh")
@@ -63,7 +68,7 @@ label = NodePath("CanvasLayer/VBoxContainer/LabelInfo")
 label_bar = NodePath("CanvasLayer/VBoxContainer/ProgressBar/Label")
 progress_bar = NodePath("CanvasLayer/VBoxContainer/ProgressBar")
 spawn_root = NodePath("node_3d")
-preload_resources = Array[Resource]([ExtResource("12_yyj41"), ExtResource("13_5biwj"), ExtResource("14_wdmob"), ExtResource("15_m25b6"), ExtResource("11_t71fq"), ExtResource("12_ajgki"), ExtResource("11_b08ut"), ExtResource("13_ekrkx"), ExtResource("14_gs28c"), ExtResource("20_rn1fm"), ExtResource("21_o7lg0"), ExtResource("14_b08ut"), ExtResource("8_7ddem"), ExtResource("7_e64df"), ExtResource("6_7xdq6"), ExtResource("5_lifps"), ExtResource("20_rn1fm"), ExtResource("8_p2ff0"), ExtResource("9_avghn"), ExtResource("10_u5ss7")])
+preload_resources = Array[Resource]([ExtResource("12_yyj41"), ExtResource("13_5biwj"), ExtResource("14_wdmob"), ExtResource("15_m25b6"), ExtResource("11_t71fq"), ExtResource("12_ajgki"), ExtResource("11_b08ut"), ExtResource("13_ekrkx"), ExtResource("14_gs28c"), ExtResource("20_rn1fm"), ExtResource("21_o7lg0"), ExtResource("14_b08ut"), ExtResource("8_7ddem"), ExtResource("7_e64df"), ExtResource("6_7xdq6"), ExtResource("5_lifps"), ExtResource("20_rn1fm"), ExtResource("8_p2ff0"), ExtResource("9_avghn"), ExtResource("10_u5ss7"), ExtResource("22_ajgki")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1333070092]
 layer = 2147483647
@@ -90,6 +95,12 @@ offset_bottom = 34.5
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=949057992]
+layout_mode = 2
+text = "Loading..."
+label_settings = SubResource("LabelSettings_ongys")
+horizontal_alignment = 1
 
 [node name="LabelInfo" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1565022006]
 layout_mode = 2

@@ -73,7 +73,7 @@ pound_explosion_data = SubResource("Resource_dchvb")
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]

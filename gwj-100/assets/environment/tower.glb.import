@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b7v2st7ati356"
-path="res://.godot/imported/mountains_distant.glb-8666ad595cbb042292937508ec64fe80.scn"
+uid="uid://dj4p6onkixgtm"
+path="res://.godot/imported/tower.glb-dd6093bf134d8277e6796dab0cb06c66.scn"
 
 [deps]
 
-source_file="res://environment/mountains_distant.glb"
-dest_files=["res://.godot/imported/mountains_distant.glb-8666ad595cbb042292937508ec64fe80.scn"]
+source_file="res://assets/environment/tower.glb"
+dest_files=["res://.godot/imported/tower.glb-dd6093bf134d8277e6796dab0cb06c66.scn"]
 
 [params]
 

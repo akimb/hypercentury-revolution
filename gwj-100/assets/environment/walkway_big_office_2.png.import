@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc03d6aph2r0e"
-path.s3tc="res://.godot/imported/train_train.png-bac29963952352ccf61a951e9cfeb9ee.s3tc.ctex"
+uid="uid://rka3gkrfywpr"
+path.s3tc="res://.godot/imported/walkway_big_office_2.png-46947d9213771bcc184ff941f381d05f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ebedce4ed088d625c89474e5cdd34a5b"
+"md5": "cdd2d552d29235e075d03feedc3d4ada"
 }
 
 [deps]
 
-source_file="res://environment/train_train.png"
-dest_files=["res://.godot/imported/train_train.png-bac29963952352ccf61a951e9cfeb9ee.s3tc.ctex"]
+source_file="res://assets/environment/walkway_big_office_2.png"
+dest_files=["res://.godot/imported/walkway_big_office_2.png-46947d9213771bcc184ff941f381d05f.s3tc.ctex"]
 
 [params]
 

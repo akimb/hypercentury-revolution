@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b1hd4awu2av20"]
 
-[ext_resource type="Texture2D" uid="uid://sdduk42wcyd" path="res://environment/bush_planter.png" id="1_vipi5"]
+[ext_resource type="Texture2D" uid="uid://sdduk42wcyd" path="res://assets/environment/bush_planter.png" id="1_vipi5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobjq"]
 render_priority = 1

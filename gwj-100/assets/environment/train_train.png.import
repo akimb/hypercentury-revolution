@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jhl6glynh84u"
-path.s3tc="res://.godot/imported/mountains_distant_mountains_distant.png-27eadaec7b462ece9ae17764d8ac499c.s3tc.ctex"
+uid="uid://cc03d6aph2r0e"
+path.s3tc="res://.godot/imported/train_train.png-324969e37bc53c61bdab004bc5f1f27b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "cddae9c300f1a1f0bfaf01219ec798d4"
+"md5": "ebedce4ed088d625c89474e5cdd34a5b"
 }
 
 [deps]
 
-source_file="res://environment/mountains_distant_mountains_distant.png"
-dest_files=["res://.godot/imported/mountains_distant_mountains_distant.png-27eadaec7b462ece9ae17764d8ac499c.s3tc.ctex"]
+source_file="res://assets/environment/train_train.png"
+dest_files=["res://.godot/imported/train_train.png-324969e37bc53c61bdab004bc5f1f27b.s3tc.ctex"]
 
 [params]
 

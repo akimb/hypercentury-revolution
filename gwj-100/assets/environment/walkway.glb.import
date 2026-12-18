@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b0twtll0kujuv"
-path="res://.godot/imported/train.glb-91f8bc7d3422db33091ecc1216034424.scn"
+uid="uid://b02rudm65rl4w"
+path="res://.godot/imported/walkway.glb-6ac3f02f93a9ff42696b847fc33b4cc5.scn"
 
 [deps]
 
-source_file="res://environment/train.glb"
-dest_files=["res://.godot/imported/train.glb-91f8bc7d3422db33091ecc1216034424.scn"]
+source_file="res://assets/environment/walkway.glb"
+dest_files=["res://.godot/imported/walkway.glb-6ac3f02f93a9ff42696b847fc33b4cc5.scn"]
 
 [params]
 

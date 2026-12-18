@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c0je7o0lfljhm"
-path="res://.godot/imported/fence.glb-fb163d4d4afd8724d984adbe82a2c6b7.scn"
+path="res://.godot/imported/fence.glb-1e8b7ccfb413b097384382a3a6ad2624.scn"
 
 [deps]
 
-source_file="res://environment/fence.glb"
-dest_files=["res://.godot/imported/fence.glb-fb163d4d4afd8724d984adbe82a2c6b7.scn"]
+source_file="res://assets/environment/fence.glb"
+dest_files=["res://.godot/imported/fence.glb-1e8b7ccfb413b097384382a3a6ad2624.scn"]
 
 [params]
 

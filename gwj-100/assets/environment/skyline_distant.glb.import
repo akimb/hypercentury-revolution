@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b02rudm65rl4w"
-path="res://.godot/imported/walkway.glb-270985ce2760ee1f798c843e67f19edc.scn"
+uid="uid://du563qkkkrx34"
+path="res://.godot/imported/skyline_distant.glb-221378c6790331bfb587b1fa42b35fdc.scn"
 
 [deps]
 
-source_file="res://environment/walkway.glb"
-dest_files=["res://.godot/imported/walkway.glb-270985ce2760ee1f798c843e67f19edc.scn"]
+source_file="res://assets/environment/skyline_distant.glb"
+dest_files=["res://.godot/imported/skyline_distant.glb-221378c6790331bfb587b1fa42b35fdc.scn"]
 
 [params]
 

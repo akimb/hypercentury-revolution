@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cla6negnr33vw"
-path.s3tc="res://.godot/imported/streetlight_building_distant.png-4fc443853088db7663900c6293cba988.s3tc.ctex"
+path.s3tc="res://.godot/imported/streetlight_building_distant.png-f7a565d0e96209d2e2e33ab20934c96d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://environment/streetlight_building_distant.png"
-dest_files=["res://.godot/imported/streetlight_building_distant.png-4fc443853088db7663900c6293cba988.s3tc.ctex"]
+source_file="res://assets/environment/streetlight_building_distant.png"
+dest_files=["res://.godot/imported/streetlight_building_distant.png-f7a565d0e96209d2e2e33ab20934c96d.s3tc.ctex"]
 
 [params]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d0hxea5gdfe43"
-path="res://.godot/imported/building_distant.glb-0d7f4e727f63cc3b06a0c04369af9c78.scn"
+uid="uid://c5gqcjou4kopq"
+path="res://.godot/imported/hills.glb-f68a11744d1a0e1cfd3b1cff33329435.scn"
 
 [deps]
 
-source_file="res://environment/building_distant.glb"
-dest_files=["res://.godot/imported/building_distant.glb-0d7f4e727f63cc3b06a0c04369af9c78.scn"]
+source_file="res://assets/environment/hills.glb"
+dest_files=["res://.godot/imported/hills.glb-f68a11744d1a0e1cfd3b1cff33329435.scn"]
 
 [params]
 

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwmhlcc8hqfmu"
-path.s3tc="res://.godot/imported/tower_big_office_2.png-83f455f3414c047058bfd7496e836e81.s3tc.ctex"
+uid="uid://dp6itl1fn84dx"
+path.s3tc="res://.godot/imported/tower_big_office_2.png-146c640714e6eaba02932cdcb27770cc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://environment/tower_big_office_2.png"
-dest_files=["res://.godot/imported/tower_big_office_2.png-83f455f3414c047058bfd7496e836e81.s3tc.ctex"]
+source_file="res://assets/environment/tower_big_office_2.png"
+dest_files=["res://.godot/imported/tower_big_office_2.png-146c640714e6eaba02932cdcb27770cc.s3tc.ctex"]
 
 [params]
 

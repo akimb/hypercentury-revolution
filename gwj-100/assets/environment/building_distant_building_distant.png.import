@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf6nwom7h0ywf"
-path.s3tc="res://.godot/imported/skyline_distant_skyline_distant.png-9fea00afb589e0ec16316de3122a6a02.s3tc.ctex"
+uid="uid://0hpqy0ruhw73"
+path.s3tc="res://.godot/imported/building_distant_building_distant.png-0c3d52888aff1e507497811002f3dedb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "8dfb1009c29d1dcda514b12fee50f7cb"
+"md5": "c7ed98a6df8f24a62954a808a3171a24"
 }
 
 [deps]
 
-source_file="res://environment/skyline_distant_skyline_distant.png"
-dest_files=["res://.godot/imported/skyline_distant_skyline_distant.png-9fea00afb589e0ec16316de3122a6a02.s3tc.ctex"]
+source_file="res://assets/environment/building_distant_building_distant.png"
+dest_files=["res://.godot/imported/building_distant_building_distant.png-0c3d52888aff1e507497811002f3dedb.s3tc.ctex"]
 
 [params]
 

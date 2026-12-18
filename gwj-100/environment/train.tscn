@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6yod3lebukp"]
 
-[ext_resource type="PackedScene" uid="uid://b0twtll0kujuv" path="res://environment/train.glb" id="1_c2kh3"]
+[ext_resource type="PackedScene" uid="uid://b0twtll0kujuv" path="res://assets/environment/train.glb" id="1_c2kh3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c2kh3"]
 size = Vector3(2.300002, 2.5340767, 26.1184)

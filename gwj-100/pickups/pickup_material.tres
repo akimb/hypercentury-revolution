@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c0ocjwf3imf50"]
+
+[ext_resource type="Shader" uid="uid://c3gupqbodigrb" path="res://pickups/pickup_material.gdshader" id="1_uig33"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_uig33")
+shader_parameter/color = Color(0.480932, 0.86665064, 0.57905257, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/fresnel_power = 2.0
+shader_parameter/core = 0.25
+shader_parameter/scan_density = 30.00000133
+shader_parameter/scan_speed = 3.0000003325
+shader_parameter/scan_strength = 1.0
+shader_parameter/sweep = 0.50000002375
+shader_parameter/glitch_amount = 0.25
+shader_parameter/glitch_size = 0.12
+shader_parameter/glitch_speed = 6.0
+shader_parameter/glitch_slices = 8.0
+shader_parameter/flicker = 0.2

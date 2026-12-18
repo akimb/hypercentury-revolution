@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ccit7omj6agry"]
+
+[ext_resource type="Material" uid="uid://c0ocjwf3imf50" path="res://pickups/pickup_material.tres" id="1_ra232"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qcwwv"]
+radius = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_uh23o"]
+material = ExtResource("1_ra232")
+radius = 1.0
+height = 2.0
+
+[node name="Pickup" type="Node3D" unique_id=78055692]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1348317449]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1830295363]
+shape = SubResource("SphereShape3D_qcwwv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=398437213]
+mesh = SubResource("SphereMesh_uh23o")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=637912547]

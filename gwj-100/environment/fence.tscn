@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cttkmm2pco0hw"]
 
-[ext_resource type="Texture2D" uid="uid://dr28cv3pjkgh1" path="res://environment/fence_fence.png" id="1_26v1l"]
+[ext_resource type="Texture2D" uid="uid://dr28cv3pjkgh1" path="res://assets/environment/fence_fence.png" id="1_26v1l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f045"]
 resource_name = "Material.009"

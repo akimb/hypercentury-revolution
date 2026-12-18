@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dggdxime7m0s8"]
 
-[ext_resource type="Texture2D" uid="uid://bipcpwvobdjn8" path="res://assets/environment/store_lawson.png" id="1_cobjq"]
+[ext_resource type="Texture2D" uid="uid://wjwp7o5qam3s" path="res://assets/environment/big_office_big_office_1.png" id="1_cobjq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobjq"]
 render_priority = 1

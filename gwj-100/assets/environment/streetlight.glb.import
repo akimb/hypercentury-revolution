@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c5gqcjou4kopq"
-path="res://.godot/imported/hills.glb-7b9d6540aa4516cfccc200435b52a6c7.scn"
+uid="uid://cgm4kmb8onqum"
+path="res://.godot/imported/streetlight.glb-3f399ecf999d45f1b812465973faacb8.scn"
 
 [deps]
 
-source_file="res://environment/hills.glb"
-dest_files=["res://.godot/imported/hills.glb-7b9d6540aa4516cfccc200435b52a6c7.scn"]
+source_file="res://assets/environment/streetlight.glb"
+dest_files=["res://.godot/imported/streetlight.glb-3f399ecf999d45f1b812465973faacb8.scn"]
 
 [params]
 

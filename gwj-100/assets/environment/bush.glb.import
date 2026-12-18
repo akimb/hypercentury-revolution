@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dj4p6onkixgtm"
-path="res://.godot/imported/tower.glb-e7c212eb4439e1caa069e99444f0f153.scn"
+uid="uid://bk8eesuqbog5d"
+path="res://.godot/imported/bush.glb-346a60530e4f517330c403dbcd0fe7b9.scn"
 
 [deps]
 
-source_file="res://environment/tower.glb"
-dest_files=["res://.godot/imported/tower.glb-e7c212eb4439e1caa069e99444f0f153.scn"]
+source_file="res://assets/environment/bush.glb"
+dest_files=["res://.godot/imported/bush.glb-346a60530e4f517330c403dbcd0fe7b9.scn"]
 
 [params]
 

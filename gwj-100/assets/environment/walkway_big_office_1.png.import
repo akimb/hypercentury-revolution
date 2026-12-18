@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl2mpaunuk3sw"
-path.s3tc="res://.godot/imported/walkway_big_office_2.png-52eb1ab168b2b7b7f258aff33d282a30.s3tc.ctex"
+uid="uid://c8506js2o3l2p"
+path.s3tc="res://.godot/imported/walkway_big_office_1.png-092723874c9e464c614632ad9f613653.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "cdd2d552d29235e075d03feedc3d4ada"
+"md5": "5efbaa3088050e9b469c87ac726b5763"
 }
 
 [deps]
 
-source_file="res://environment/walkway_big_office_2.png"
-dest_files=["res://.godot/imported/walkway_big_office_2.png-52eb1ab168b2b7b7f258aff33d282a30.s3tc.ctex"]
+source_file="res://assets/environment/walkway_big_office_1.png"
+dest_files=["res://.godot/imported/walkway_big_office_1.png-092723874c9e464c614632ad9f613653.s3tc.ctex"]
 
 [params]
 

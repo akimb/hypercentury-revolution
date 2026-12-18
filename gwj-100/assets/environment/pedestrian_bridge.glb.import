@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://du563qkkkrx34"
-path="res://.godot/imported/skyline_distant.glb-95bbab681551b83615efa9ab7a3c1afb.scn"
+uid="uid://dp6k8vxk0b557"
+path="res://.godot/imported/pedestrian_bridge.glb-f31c7fed21cfaa7dd84c8442916f5df7.scn"
 
 [deps]
 
-source_file="res://environment/skyline_distant.glb"
-dest_files=["res://.godot/imported/skyline_distant.glb-95bbab681551b83615efa9ab7a3c1afb.scn"]
+source_file="res://assets/environment/pedestrian_bridge.glb"
+dest_files=["res://.godot/imported/pedestrian_bridge.glb-f31c7fed21cfaa7dd84c8442916f5df7.scn"]
 
 [params]
 
