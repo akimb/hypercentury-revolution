@@ -1,0 +1,165 @@
+[gd_scene format=4 uid="uid://b1hd4awu2av20"]
+
+[ext_resource type="Texture2D" uid="uid://sdduk42wcyd" path="res://environment/bush_planter.png" id="1_vipi5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobjq"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xiiax"]
+next_pass = SubResource("StandardMaterial3D_cobjq")
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
+[sub_resource type="Shader" id="Shader_7l66d"]
+code = "// Manga screentone toon shader for Godot 4
+// Two-tone cel shading with printed-style dots, lines or crosshatch in the shadows.
+// The pattern is drawn in screen pixels, so the dot size stays the same at any distance.
+//
+// MIT License. Copyright (c) 2026 GameShipKit (gameshipkit.com)
+// Free to use in commercial and non-commercial projects. Keep this notice.
+// More looks (anime, painterly, sketch, outlines) and a live preview:
+// https://gameshipkit.com/tools/toon-shader-maker-3d/
+
+shader_type spatial;
+render_mode diffuse_lambert, specular_disabled;
+
+uniform vec4 albedo : source_color = vec4(1.0);
+uniform sampler2D albedo_texture : source_color, hint_default_white, filter_linear_mipmap;
+// 0..1 colour mix: 0 keeps the texture colour, 1 makes everything greyscale like a printed page
+uniform float greyscale : hint_range(0.0, 1.0) = 0.0;
+
+group_uniforms shading;
+uniform vec4 shadow_color : source_color = vec4(0.82, 0.82, 0.86, 1.0);
+uniform float shadow_threshold : hint_range(0.0, 1.0) = 0.5;
+uniform float edge_softness : hint_range(0.0, 0.2) = 0.01;
+
+group_uniforms screentone;
+uniform int pattern : hint_range(0, 3) = 1; // 0 none, 1 dots, 2 lines, 3 crosshatch
+uniform vec4 pattern_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float pattern_size : hint_range(3.0, 24.0) = 6.0; // pixels per cell
+uniform float pattern_angle : hint_range(0.0, 180.0) = 45.0; // degrees
+uniform float pattern_reach : hint_range(0.05, 1.0) = 0.6; // how far into the light the pattern goes
+uniform float pattern_strength : hint_range(0.0, 1.0) = 0.9;
+
+group_uniforms highlight;
+uniform vec4 highlight_color : source_color = vec4(1.0);
+uniform float highlight_size : hint_range(0.0, 0.3) = 0.02;
+
+// one line of a hatch pattern: thicker where it is darker
+float hatch(float c, float s) {
+	float d = abs(fract(c) - 0.5) * 2.0;
+	return (1.0 - smoothstep(s * 0.9, s * 0.9 + 0.15, d)) * smoothstep(0.0, 0.1, s);
+}
+
+// 0..1 coverage of the pattern at this screen pixel for a light level l
+float screentone(vec2 frag, float l) {
+	if (pattern == 0) return 0.0;
+	float s = clamp((pattern_reach - l) / max(pattern_reach, 0.01), 0.0, 1.0);
+	if (s <= 0.0) return 0.0;
+	float a = radians(pattern_angle);
+	vec2 q = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * frag / pattern_size;
+	if (pattern == 1) {
+		// dots grow with the square root of darkness, like halftone print
+		float r = sqrt(s) * 0.62;
+		return 1.0 - smoothstep(r - 0.06, r + 0.06, length(fract(q) - 0.5));
+	}
+	float m = hatch(q.y, s);
+	if (pattern == 3) m = max(m, hatch(q.x, (s - 0.45) * 1.8));
+	return m;
+}
+
+void fragment() {
+	vec3 c = (texture(albedo_texture, UV) * albedo).rgb;
+	ALBEDO = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), greyscale);
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	float l = clamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, 0.0, 1.0) * ATTENUATION;
+	float lit = smoothstep(shadow_threshold - edge_softness, shadow_threshold + edge_softness, l);
+	vec3 shade = mix(shadow_color.rgb, vec3(1.0), lit);
+	// mix the shade toward the pattern colour, so black dots stay black on any albedo
+	shade = mix(shade, pattern_color.rgb, screentone(FRAGCOORD.xy, l) * pattern_strength);
+	vec3 lc = LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += shade * lc;
+	if (highlight_size > 0.0) {
+		float ndh = max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0);
+		float sp = smoothstep(1.0 - highlight_size, 1.0 - highlight_size + 0.005, ndh);
+		SPECULAR_LIGHT += highlight_color.rgb * sp * lit * lc;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fmbh1"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_xiiax")
+shader = SubResource("Shader_7l66d")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("1_vipi5")
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vr5yo"]
+_surfaces = [{
+"aabb": AABB(-0.75000095, 0, -2.5, 1.5, 1.2209262, 5),
+"format": 34896613377,
+"index_count": 126,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIAAwAFAAEAAwAGAAUABgAEAAcABAACAAcABgAHAAUACAACAAEACQAHAAIACQACAAgACgAFAAcACgAHAAkACwABAAUACwAFAAoACAABAAsACQAMAAoACAANAAkACQANAAwACwAOAAgACAAOAA0ACgAPAAsACgAMAA8ACwAPAA4AEAAMAA0AEQAPAAwAEQAMABAAEgAOAA8AEgAPABEAEwANAA4AEwAOABIAEAANABMAEgAUABMAEAAVABEAEQAWABIAEgAWABQAEQAVABYAEwAUABcAEwAXABAAFwAUABYAEAAXABUAFwAWABUA"),
+"name": "bush",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAEGdAAAAAAAAQZ3//wAAAAAAAAAAAAD//wAA//8AAP//QZ0AAAAA//8AAAAAAAD//0Gd//8AAKgcQZ1m9wAAVuNBnWb3AABW40GdmAgAAKgcQZ2YCAAAVuMAhZgIAABW4wCFZvcAAKgcAIVm9wAAqBwAhZgIAAD40wCFwBIAAAYsAIXAEgAABiwAhT7tAAD40wCFPu0AAPjT//8+7QAABiz//8ASAAAGLP//Pu0AAPjT///AEgAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8vml5"]
+resource_name = "bush_Cube_009"
+_surfaces = [{
+"aabb": AABB(-0.75000095, 0, -2.5, 1.5, 1.2209262, 5),
+"attribute_data": PackedByteArray("Z/3+36Ng//9n/f7/o2D+34nG/t+Bl/7/icb+/4GX/t+jYP7fZ/3+/6Ng//9n/f7fgZf+34nG/v+Bl/7/icb+327Jz+EQwa3gEMHP4W7JreDI15rgJLJi4nKzmuAW2WLiJsqa4MW/YuIUwZrgdcti4sjXmuAksmLicrOa4BbZYuImyprgxb9i4hTBmuB1y2LiWZy6nrHBboCxwbqeWZxugBDBz+Fuya3gbsnP4RDBreAB1s/hfbSt4H20z+EB1q3gfbTP4QHWreAB1s/hfbSt4COc/7/axb2/AMT/v9rFFsNJmr2/AMTUwiOc1MJJmhbDWWxPgbHxpZ5ZbKWesfFPgbHBup5ZnG6AWZy6nrHBboAMXrqe//9ugP//up4MXm6A//+6ngxeboAMXrqe//9ugA=="),
+"format": 34896613399,
+"index_count": 126,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKAArACkALAAtAC4ALAAvAC0AMAAxADIAMAAzADEANAA1ADYANgA1ADcANAA4ADUANgA3ADkAOgA4ADQAOQA3ADsAOgA7ADgAOQA7ADoAPAA9AD4APAA/AD0AQABBAEIAQABDAEEARABFAEYARABHAEUASABJAEoASABLAEkA"),
+"name": "bush",
+"primitive": 3,
+"uv_scale": Vector4(2.72199, 2.0000353, 0, 0),
+"vertex_count": 76,
+"vertex_data": PackedByteArray("AAAAAP///z8AAEGdAAD/PwAAQZ3///8/AAAAAAAA/z8AAAAAAAAAAP//QZ0AAAAAAABBnQAAAAD//wAAAAAAAP//AAAAAP////9Bnf///////0GdAAD/////AAD///////8AAP////8AAEGd////////QZ3/////AAAAAP////+oHEGdZvcAAFbjAIVm9wAAVuNBnWb3AACoHACFZvcAAKgcQZ1m91TVAABBnQAAVNWoHEGdmAhU1QAAQZ3//1TVqBxBnZgI/////0GdAAD//1bjQZ2YCP//AABBnQAA//9W40GdmAhU1f//QZ3//1TVVuNBnWb3VNX//0GdAABU1VbjQZ1m9/+/AABBnf///7+oHEGdZvf/v///QZ3///+/BiwAhT7tAID40///Pu0AgPjTAIU+7QCABiz//z7tAIBW40GdmAj//6gcAIWYCP//qBxBnZgI//9W4wCFmAj//1bjQZ1m9/8/VuMAhZgI/z9W40GdmAj/P1bjAIVm9/8/qBxBnZgI//+oHACFZvf//6gcQZ1m9///qBwAhZgI//8GLACFPu1U1agcAIWYCFTVBiwAhcASVNVW4wCFmAhU1agcAIVm91TV+NMAhcASVNX40wCFPu1U1VbjAIVm91TV+NP//8ASVNUGLP//Pu1U1QYs///AElTV+NP//z7tVNX40wCFwBIAAAYs///AEgAABiwAhcASAAD40///wBIAAPjTAIU+7f+/+NP//8AS/7/40wCFwBL/v/jT//8+7f+/BiwAhcASAAAGLP//Pu0AAAYsAIU+7QAABiz//8ASAAD/f////3////9/////f////3////9/////f////3////+//3//v/9//7//f/+//3//f/9//3//f/9//3//f/9//3////9/////f////3///6mqqqqpqqqqqaqqqqmqqqr/f/+//3//v/9//7//f/+/VNWqKlTVqipU1aoqVNWqKv///3////9/////f////3//f////3////9/////f////3//f/9//3//f/9//3//f/9/////f////3////9/////v/9//7//f/+//3//v/9/VNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqiqqqqqqqqqqqqqqqqqqqqqq////f////3////9/////f/9/AAD/fwAA/38AAP9/AAD/P/9//z//f/8//3//P/9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vr5yo")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vipi5"]
+size = Vector3(1.5, 1.2209262, 5)
+
+[node name="Bush" type="StaticBody3D" unique_id=826086905]
+
+[node name="bush" type="MeshInstance3D" parent="." unique_id=353861309]
+material_overlay = SubResource("ShaderMaterial_fmbh1")
+mesh = SubResource("ArrayMesh_8vml5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2061772341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 0.6104631, 0)
+shape = SubResource("BoxShape3D_vipi5")

@@ -1,0 +1,166 @@
+[gd_scene format=4 uid="uid://brg8uq0yqvs3v"]
+
+[ext_resource type="Texture2D" uid="uid://cla6negnr33vw" path="res://environment/streetlight_building_distant.png" id="1_aky61"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cobjq"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xiiax"]
+next_pass = SubResource("StandardMaterial3D_cobjq")
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
+[sub_resource type="Shader" id="Shader_7l66d"]
+code = "// Manga screentone toon shader for Godot 4
+// Two-tone cel shading with printed-style dots, lines or crosshatch in the shadows.
+// The pattern is drawn in screen pixels, so the dot size stays the same at any distance.
+//
+// MIT License. Copyright (c) 2026 GameShipKit (gameshipkit.com)
+// Free to use in commercial and non-commercial projects. Keep this notice.
+// More looks (anime, painterly, sketch, outlines) and a live preview:
+// https://gameshipkit.com/tools/toon-shader-maker-3d/
+
+shader_type spatial;
+render_mode diffuse_lambert, specular_disabled;
+
+uniform vec4 albedo : source_color = vec4(1.0);
+uniform sampler2D albedo_texture : source_color, hint_default_white, filter_linear_mipmap;
+// 0..1 colour mix: 0 keeps the texture colour, 1 makes everything greyscale like a printed page
+uniform float greyscale : hint_range(0.0, 1.0) = 0.0;
+
+group_uniforms shading;
+uniform vec4 shadow_color : source_color = vec4(0.82, 0.82, 0.86, 1.0);
+uniform float shadow_threshold : hint_range(0.0, 1.0) = 0.5;
+uniform float edge_softness : hint_range(0.0, 0.2) = 0.01;
+
+group_uniforms screentone;
+uniform int pattern : hint_range(0, 3) = 1; // 0 none, 1 dots, 2 lines, 3 crosshatch
+uniform vec4 pattern_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float pattern_size : hint_range(3.0, 24.0) = 6.0; // pixels per cell
+uniform float pattern_angle : hint_range(0.0, 180.0) = 45.0; // degrees
+uniform float pattern_reach : hint_range(0.05, 1.0) = 0.6; // how far into the light the pattern goes
+uniform float pattern_strength : hint_range(0.0, 1.0) = 0.9;
+
+group_uniforms highlight;
+uniform vec4 highlight_color : source_color = vec4(1.0);
+uniform float highlight_size : hint_range(0.0, 0.3) = 0.02;
+
+// one line of a hatch pattern: thicker where it is darker
+float hatch(float c, float s) {
+	float d = abs(fract(c) - 0.5) * 2.0;
+	return (1.0 - smoothstep(s * 0.9, s * 0.9 + 0.15, d)) * smoothstep(0.0, 0.1, s);
+}
+
+// 0..1 coverage of the pattern at this screen pixel for a light level l
+float screentone(vec2 frag, float l) {
+	if (pattern == 0) return 0.0;
+	float s = clamp((pattern_reach - l) / max(pattern_reach, 0.01), 0.0, 1.0);
+	if (s <= 0.0) return 0.0;
+	float a = radians(pattern_angle);
+	vec2 q = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * frag / pattern_size;
+	if (pattern == 1) {
+		// dots grow with the square root of darkness, like halftone print
+		float r = sqrt(s) * 0.62;
+		return 1.0 - smoothstep(r - 0.06, r + 0.06, length(fract(q) - 0.5));
+	}
+	float m = hatch(q.y, s);
+	if (pattern == 3) m = max(m, hatch(q.x, (s - 0.45) * 1.8));
+	return m;
+}
+
+void fragment() {
+	vec3 c = (texture(albedo_texture, UV) * albedo).rgb;
+	ALBEDO = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))), greyscale);
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	float l = clamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, 0.0, 1.0) * ATTENUATION;
+	float lit = smoothstep(shadow_threshold - edge_softness, shadow_threshold + edge_softness, l);
+	vec3 shade = mix(shadow_color.rgb, vec3(1.0), lit);
+	// mix the shade toward the pattern colour, so black dots stay black on any albedo
+	shade = mix(shade, pattern_color.rgb, screentone(FRAGCOORD.xy, l) * pattern_strength);
+	vec3 lc = LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += shade * lc;
+	if (highlight_size > 0.0) {
+		float ndh = max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0);
+		float sp = smoothstep(1.0 - highlight_size, 1.0 - highlight_size + 0.005, ndh);
+		SPECULAR_LIGHT += highlight_color.rgb * sp * lit * lc;
+	}
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1uluq"]
+render_priority = 10
+next_pass = SubResource("StandardMaterial3D_xiiax")
+shader = SubResource("Shader_7l66d")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("1_aky61")
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.1801574, 0.1795044, 0.2175202, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.20000000298023
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uen08"]
+_surfaces = [{
+"aabb": AABB(-0.111000024, -9.356602e-09, -0.28466713, 1.7684834, 4.949162, 0.5693364),
+"format": 34896613377,
+"index_count": 174,
+"index_data": PackedByteArray("AAAUABUAAAABABQAAwAAABUAAQAWABQAAQAEABYABAADABcAAwAVABcABAAXABYAFQAUABgAFwAVAAIAFQAYAAIAFgAXABkAFwACABkAFAAWAAUAFAAFABgAFgAZAAUAAgAYAA0AGQACAAsAAgANAAsABQAZAAcAGQALAAcAGAAFAAYAGAAGAA0ABQAHAAYACwANAAwADQAKAAwADQAGAAoACwAMAAkABwALAAkABgAIAAoABwAJAAgABgAHAAgAGgAbAA4ADgAbABAAHAAOABAAHAAaAA4AGwAaAB0AGgAeAB0AHgAbAB0AHAAfABoAGgAfAB4AIAAQABsAHgAgABsAHAAQACEAIAAhABAAEgAfABwAIQASABwAIAATACEAIQATABIAIAAiABMAHgAiACAAEgATACIAHwARAB4AHgARACIAEgAPAB8AHwAPABEADwASACIADwAiABEA"),
+"lods": [0.65242994, PackedByteArray("AAABAAIAAwAAAAIABAADAAIAAQAEAAUABAACAAUAAQAFAAIAAgAFAAYABQACAAcABQAHAAYABgAHAAgABwAJAAgABgAIAAoABwALAAkAAgALAAcACwAMAAkAAgAGAA0AAgANAAsADQAGAAoACwANAAwADQAKAAwADgAPABAADwARABAAEgAPAA4ADwASABEAEAASAA4AEgATABEAEAARABMAEAATABIA")],
+"name": "building_distant",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 35,
+"vertex_data": PackedByteArray("5pwP/P9/AAA0nwr4rKMAADcZ5ur/fwAANJ8K+FJcAACCoQT0/38AAD0sWuX/fwAAmByE1f9/AAAREFTWcVgAABEQAAAWTgAAAAAAAP9/AAAiIAAA/38AAIkDI9f/fwAAERAAAOixAAAREFTWjKcAAGySefCuyQAA//+Q9YAyAAA0j1L5rskAAAL+BfuAMgAA//+Q9X3NAAAC/gX7fc0AAMdPOvKtpAAAYksl9v9/AAArVE/u/38AAMdPOvJRWwAAuiIg6CKmAAC6IiDo3FkAAGySefBPNgAAZo1K/v9/AAApty7y//8AADSPUvlPNgAA3rM9+wAAAAApty7yAAAAACOy////fwAA3rM9+///AAAg/XT9/38AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rrh5f"]
+resource_name = "streetlight_Plane_007"
+_surfaces = [{
+"aabb": AABB(-0.111000024, -9.356602e-09, -0.28466713, 1.7684834, 4.949162, 0.5693364),
+"attribute_data": PackedByteArray("hoQRlYaEEpV0hBeVdoQZlYeEFJV0hCCVc4QflXGEH5WGhBKVhoQRlXSEF5WHhBSVdoQZlXOEH5VxhB+VdIQglWl6g3+NkdyBjZGDf4B6X4GAeqh9jZErfZZ6g3+NkSt9jZGDf4B6qH2Ael+BjZHcgX6EFZWUhBOVfoQSlZOEEZWEhB6Vk4QXlZOEHpV+hBOVfoQRlYWEEZWFhBOVhIQSlZSEE5WFhBWVk4QRld51uG/edbFvz3W4b3uEFJV7hBOVfIQWlXWEGJV7hBOVe4QUlXyEFpV1hBiVhYQVlYGEEJWFhBKVhYQVlYmEEZWEhBKVioQVlYmEG5WJhCGVk4QblYSEG5WJhBWVhIQYlYqEFZWJhBGV1HW6b891sW/Uda9vgYQQlQ=="),
+"format": 34896613399,
+"index_count": 174,
+"index_data": PackedByteArray("AAAuAC8AAAABAC4AAQAwAC4AAQAEADAALgAwAAMALwAuADEALgADADEAMQADAAUALwAxAAIAMQAFAAYAAgAxAAYAAgAGAAcACAAyADMACAAJADIACwAIADMAMwAyAAoACwAzADQAMwAKADUANAAzADUANQAKAA4ANAA1AAwANQAOAA0ADAA1AA0ADAANAA8AEAARABIAEAATABEAFAAQABIAFAASABUAFgAXABgAFgAZABcAGgAWABgAGgAYABsANgA3ABwAHAA3AB4ANwA2ADgAOQA6ADsAOQA8ADoAPAAfADoAPAAdAB8APQAiAD4APQA+ACAAPQA/ACIAPQAgAEAAQQA/AD0AQQA9AEAAQQAhAD8AQQBAAEIAQwAnAEQAQwApACcARAAoAEMARAAqACgARQBGAC0ARQBHAEYAKwBHAEUAKwAsAEcAIwAkAEgAJgAjAEgAJgBIACUA"),
+"lods": [0.65242994, PackedByteArray("AAABAAIAAQADAAIAAQAEAAMAAgADAAUAAgAFAAYAAgAGAAcACAAJAAoACwAIAAoACwAKAAwADAAKAA0ACgAOAA0ADAANAA8AEAARABIAEAATABEAFAAQABIAFAASABUAFgAXABgAFgAZABcAGgAWABgAGgAYABsAHAAdAB4AHQAfAB4AIAAhACIAIwAkACUAJgAjACUAJwAoACkAJwAqACgAKwAsAC0A")],
+"name": "building_distant",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 73,
+"vertex_data": PackedByteArray("5pwP/P9//780nwr4rKMcgDcZ5ur/f/+/PSxa5f9/CMCCoQT0/3//v5gchNX/f/+/ERBU1oynRoOJAyPX/3//vzSfCvhSXAcA5pwP/P9/ZD43Gebq/39cJ4KhBPT/f0w+PSxa5f9/JCUREFTWcVj0AIkDI9f/f+sKmByE1f9/7QmJAyPX/38bJhEQAADoscM/AAAAAP9/iCoREFTWjKesPxEQVNZxWIwBERAAABZOLACYHITV/39v2REQAAAWTtL/IiAAAP9/MtUREFTWcVh2/hEQVNaMp92/ERAAAOixxb9sknnwrsmcBP//kPWAMhsFNI9S+a7Jmw4C/gX7gDLPGTSPUvmuyTuuAv4F+4AyFuMC/gX7fc0Oqf//kPV9zcqkAv4F+33NZ68C/gX7gDK52///kPWAMqPbNI9S+a7JEqn//5D1fc11pGySefCuyfuoAv4F+33N+ab//5D1fc3UP///kPWAMtQ/bJJ58K7J1D/HTzryraRMg2JLJfb/f/+/K1RP7v9/EMC6IiDoIqbWhWJLJfb/f1A7x0868lFbHAMrVE/u/39QOroiIOjcWegDbJJ58E82igJmjUr+/39YFTSPUvlPNgIIbJJ58E82PAXesz37AAADFzSPUvlPNgYQKbcu8gAAlwAjsv///38OwN6zPfv//6eXIP10/f9/q8RmjUr+/3+Cxt6zPfsAANzoNI9S+U82TeQpty7y//+LhN6zPfv//5SXKbcu8v//1D9sknnwTzbUPym3LvIAANQ/IP10/f9/cMdg6ouVDJloH+65CsbJQ445+BX7afFs4RLem8LcGZVB69D//H/u/75qK/4SuBYAx5UmAEa4zP/rhOH/eb8tAGNAilpErWCAWoB+Vb6qz3zshcRBpL7ov7s/86X5UkXAGEDTqmlVbEFKvtN8+IVhgFqAl1MefdzVnH4z92Aqhdlhe5LLZtX31ONxFriXUE+V5AYXwnEWba0BHjCLkgcPqBrZ4o+cE+1wA/CGuf9BWAdUcVoHVHFbB1RxSN3YoLjbcqTKIDhbCbu+wN78uqKy//59YQD0XAz/oXi7MN968up5Nd3wvkhlLVqA5v+QeGn/TKvMBhaAcPsbiVXuH5x1yjtlNuKOu/j8V4nC5Zi4IHE/8eDsJJpYB1RxWwdUcVkHVHEYvgwf")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_uen08")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_aky61"]
+data = PackedVector3Array(0.9729, 4.8729997, 0, 0.44009998, 4.683, 0.081599995, 0.4098, 4.7587, 0, 0.9729, 4.8729997, 0, 0.9888, 4.7953, 0.0793, 0.44009998, 4.683, 0.081599995, 0.9888, 4.7953, 0.0793, 0.4705, 4.6071997, 0, 0.44009998, 4.683, 0.081599995, 0.9888, 4.7953, 0.0793, 1.0047, 4.7174997, 0, 0.4705, 4.6071997, 0, 0.44009998, 4.683, 0.081599995, 0.4705, 4.6071997, 0, 0.1946, 4.434, 0, 0.4098, 4.7587, 0, 0.44009998, 4.683, 0.081599995, 0.12889999, 4.4877, 0.0848, 0.44009998, 4.683, 0.081599995, 0.1946, 4.434, 0, 0.12889999, 4.4877, 0.0848, 0.12889999, 4.4877, 0.0848, 0.1946, 4.434, 0, 0.0865, 4.1279, 0, 0.4098, 4.7587, 0, 0.12889999, 4.4877, 0.0848, 0.0632, 4.5413, 0, 0.12889999, 4.4877, 0.0848, 0.0865, 4.1279, 0, 0, 4.1436, 0.088, 0.0632, 4.5413, 0, 0.12889999, 4.4877, 0.0848, 0, 4.1436, 0.088, 0.0632, 4.5413, 0, 0, 4.1436, 0.088, -0.0866, 4.1591997, 0, 0.9888, 4.7953, -0.0793, 0.4098, 4.7587, 0, 0.44009998, 4.683, -0.081599995, 0.9888, 4.7953, -0.0793, 0.9729, 4.8729997, 0, 0.4098, 4.7587, 0, 1.0047, 4.7174997, 0, 0.9888, 4.7953, -0.0793, 0.44009998, 4.683, -0.081599995, 0.44009998, 4.683, -0.081599995, 0.4098, 4.7587, 0, 0.0632, 4.5413, 0, 1.0047, 4.7174997, 0, 0.44009998, 4.683, -0.081599995, 0.4705, 4.6071997, 0, 0.44009998, 4.683, -0.081599995, 0.0632, 4.5413, 0, 0.12889999, 4.4877, -0.0848, 0.4705, 4.6071997, 0, 0.44009998, 4.683, -0.081599995, 0.12889999, 4.4877, -0.0848, 0.12889999, 4.4877, -0.0848, 0.0632, 4.5413, 0, -0.0866, 4.1591997, 0, 0.4705, 4.6071997, 0, 0.12889999, 4.4877, -0.0848, 0.1946, 4.434, 0, 0.12889999, 4.4877, -0.0848, -0.0866, 4.1591997, 0, 0, 4.1436, -0.088, 0.1946, 4.434, 0, 0.12889999, 4.4877, -0.0848, 0, 4.1436, -0.088, 0.1946, 4.434, 0, 0, 4.1436, -0.088, 0.0865, 4.1279, 0, -0.0866, 4.1591997, 0, 0, 0, 0.110999994, -0.110999994, 0, 0, -0.0866, 4.1591997, 0, 0, 4.1436, 0.088, 0, 0, 0.110999994, 0, 4.1436, -0.088, -0.0866, 4.1591997, 0, -0.110999994, 0, 0, 0, 4.1436, -0.088, -0.110999994, 0, 0, 0, 0, -0.110999994, 0.0865, 4.1279, 0, 0, 0, -0.110999994, 0.110999994, 0, 0, 0.0865, 4.1279, 0, 0, 4.1436, -0.088, 0, 0, -0.110999994, 0, 4.1436, 0.088, 0.0865, 4.1279, 0, 0.110999994, 0, 0, 0, 4.1436, 0.088, 0.110999994, 0, 0, 0, 0, 0.110999994, 0.9005, 4.6489997, -0.1639, 0.86579996, 4.9161997, 0, 0.9005, 4.6489997, 0.1639, 0.9005, 4.6489997, 0.1639, 0.86579996, 4.9161997, 0, 0.87829995, 4.8201, 0.1639, 0.86579996, 4.9161997, 0, 0.9005, 4.6489997, -0.1639, 0.87829995, 4.8201, -0.1639, 0.9005, 4.6489997, -0.1639, 1.1316, 4.8571997, -0.2847, 0.87829995, 4.8201, -0.1639, 0.9005, 4.6489997, -0.1639, 1.1543, 4.6819997, -0.2847, 1.1316, 4.8571997, -0.2847, 1.1543, 4.6819997, -0.2847, 1.6437, 4.8529997, -0.1724, 1.1316, 4.8571997, -0.2847, 1.1543, 4.6819997, -0.2847, 1.6574999, 4.7474, -0.1724, 1.6437, 4.8529997, -0.1724, 1.1195999, 4.9491997, 0, 1.6437, 4.8529997, 0.1723, 1.1316, 4.8571997, 0.2847, 1.1195999, 4.9491997, 0, 1.1316, 4.8571997, 0.2847, 0.87829995, 4.8201, 0.1639, 1.1195999, 4.9491997, 0, 1.6376, 4.9, 0, 1.6437, 4.8529997, 0.1723, 1.1195999, 4.9491997, 0, 0.87829995, 4.8201, 0.1639, 0.86579996, 4.9161997, 0, 1.1316, 4.8571997, -0.2847, 1.6376, 4.9, 0, 1.1195999, 4.9491997, 0, 1.1316, 4.8571997, -0.2847, 1.1195999, 4.9491997, 0, 0.86579996, 4.9161997, 0, 1.1316, 4.8571997, -0.2847, 1.6437, 4.8529997, -0.1724, 1.6376, 4.9, 0, 1.1316, 4.8571997, -0.2847, 0.86579996, 4.9161997, 0, 0.87829995, 4.8201, -0.1639, 1.1543, 4.6819997, 0.2847, 0.87829995, 4.8201, 0.1639, 1.1316, 4.8571997, 0.2847, 1.1543, 4.6819997, 0.2847, 0.9005, 4.6489997, 0.1639, 0.87829995, 4.8201, 0.1639, 1.1316, 4.8571997, 0.2847, 1.6574999, 4.7474, 0.1723, 1.1543, 4.6819997, 0.2847, 1.1316, 4.8571997, 0.2847, 1.6437, 4.8529997, 0.1723, 1.6574999, 4.7474, 0.1723, 1.1543, 4.6819997, 0.2847, 0.9005, 4.6489997, -0.1639, 0.9005, 4.6489997, 0.1639, 1.1543, 4.6819997, 0.2847, 1.1543, 4.6819997, -0.2847, 0.9005, 4.6489997, -0.1639, 1.6574999, 4.7474, 0.1723, 1.1543, 4.6819997, -0.2847, 1.1543, 4.6819997, 0.2847, 1.6574999, 4.7474, 0.1723, 1.6574999, 4.7474, -0.1724, 1.1543, 4.6819997, -0.2847, 1.6574999, 4.7474, 0.1723, 1.6437, 4.8529997, 0.1723, 1.6376, 4.9, 0, 1.6574999, 4.7474, -0.1724, 1.6574999, 4.7474, 0.1723, 1.6376, 4.9, 0, 1.6574999, 4.7474, -0.1724, 1.6376, 4.9, 0, 1.6437, 4.8529997, -0.1724)
+
+[node name="Streelight" type="StaticBody3D" unique_id=409299541]
+
+[node name="streetlight" type="MeshInstance3D" parent="." unique_id=1145173705]
+material_overlay = SubResource("ShaderMaterial_1uluq")
+mesh = SubResource("ArrayMesh_rrh5f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=337283595]
+shape = SubResource("ConcavePolygonShape3D_aky61")

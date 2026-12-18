@@ -1,0 +1,56 @@
+[gd_scene format=4 uid="uid://cttkmm2pco0hw"]
+
+[ext_resource type="Texture2D" uid="uid://dr28cv3pjkgh1" path="res://environment/fence_fence.png" id="1_26v1l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f045"]
+resource_name = "Material.009"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_26v1l")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_p3rkh"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -4.000001, 1, 1e-05, 8.000001),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAEAAEAAwAFAAQABQAGAAQABQAHAAYABwAIAAYABwAJAAgA"),
+"name": "Material.009",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("AAAAAP//AAD//+4B/78AAP//7gH//wAAAAAAAP+/AAD//+4B/38AAAAAAAD/fwAA///uAf8/AAAAAAAA/z8AAP//7gEAAAAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fwxeq"]
+resource_name = "fence_Plane_001"
+_surfaces = [{
+"aabb": AABB(-1, 0, -4.000001, 1, 1e-05, 8.000001),
+"attribute_data": PackedByteArray("6n9zf//////qf/////9zf+p/c3//////6n//////c3/qf3N//////+p//////3N/6n9zf//////qf/////9zfw=="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"material": SubResource("StandardMaterial3D_8f045"),
+"name": "Material.009",
+"primitive": 3,
+"uv_scale": Vector4(1.9988306, 1.9916117, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAP//VNX//+4B/79U1f//7gH//1TVAAAAAP+/VNUAAAAA/79U1f//7gH/f1TV///uAf+/VNUAAAAA/39U1QAAAAD/f1TV///uAf8/VNX//+4B/39U1QAAAAD/P1TVAAAAAP8/VNX//+4BAABU1f//7gH/P1TVAAAAAAAAVNVU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_p3rkh")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26v1l"]
+size = Vector3(1, 0.001, 8.000001)
+
+[node name="Fence" type="StaticBody3D" unique_id=1043113470]
+
+[node name="fence" type="MeshInstance3D" parent="." unique_id=934432103]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("ArrayMesh_fwxeq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=528841843]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 5e-06, 0.5, -4.7683716e-07)
+shape = SubResource("BoxShape3D_26v1l")
