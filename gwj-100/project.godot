@@ -37,6 +37,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/csg_blockout/plugin.cfg", "res://addons/debug_panels/plugin.cfg", "res://addons/monitor_overlay/plugin.cfg", "res://addons/road-generator/plugin.cfg")
 
+[filesystem]
+
+import/blender/enabled=false
+
 [global_group]
 
 Player=""
