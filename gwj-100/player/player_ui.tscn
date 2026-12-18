@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="6_g0o1p"]
 [ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="7_l5euh"]
 [ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="8_a1bc3"]
+[ext_resource type="Script" uid="uid://b7pt03u6nvh8" path="res://player/weapon_wheel.gd" id="20_wwheel"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
 frequency = 0.1355
@@ -27,6 +28,10 @@ shader_parameter/mask_edge = 0.195
 shader_parameter/animation_speed = 20.0
 shader_parameter/blur_strength = 0.00999999977648
 shader_parameter/effect_power = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wheelbg"]
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
 content_margin_left = 2.0
@@ -94,8 +99,8 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ylms7"]
 font = ExtResource("4_l1xbc")
-font_size = 48
-outline_size = 20
+font_size = 26
+outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Player UI" type="Control" unique_id=230833992]
@@ -130,6 +135,46 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
+
+[node name="Weapon Wheel" type="Control" parent="." unique_id=2063275913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("20_wwheel")
+
+[node name="Background" type="Panel" parent="Weapon Wheel" unique_id=1469164512]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -142.0
+offset_top = -246.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wheelbg")
+
+[node name="Stack" type="VBoxContainer" parent="Weapon Wheel" unique_id=1384058131]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -98.0
+offset_right = -8.0
+offset_bottom = -98.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
 
 [node name="Player Healthbar" type="Control" parent="." unique_id=1241751758]
 layout_mode = 1
@@ -181,10 +226,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = -393.0
-offset_right = 383.8562
-offset_bottom = -176.59137
+offset_left = -1003.5914
+offset_top = -379.0
+offset_right = -633.73517
+offset_bottom = -162.59137
 grow_horizontal = 0
 grow_vertical = 0
 rotation = 1.5707964
@@ -196,10 +241,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -108.0
-offset_top = -191.0
-offset_right = -81.0
-offset_bottom = -27.0
+offset_left = -1125.5913
+offset_top = -177.0
+offset_right = -1098.5913
+offset_bottom = -13.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
@@ -217,10 +262,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -63.0
-offset_top = -191.0
-offset_right = -24.0
-offset_bottom = -19.0
+offset_left = -1080.5913
+offset_top = -177.0
+offset_right = -1041.5913
+offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "METER"
@@ -296,10 +341,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -304.0
-offset_top = -191.0
-offset_right = -196.0
-offset_bottom = -124.0
+offset_left = -134.0
+offset_top = -94.0
+offset_right = -54.0
+offset_bottom = -60.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "100"
@@ -314,10 +359,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -296.0
-offset_top = -135.0
-offset_right = -188.0
-offset_bottom = -68.0
+offset_left = -112.0
+offset_top = -66.0
+offset_right = -32.0
+offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "/"
@@ -332,10 +377,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -252.0
-offset_top = -76.0
-offset_right = -144.0
-offset_bottom = -9.0
+offset_left = -90.0
+offset_top = -38.0
+offset_right = -10.0
+offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "100"

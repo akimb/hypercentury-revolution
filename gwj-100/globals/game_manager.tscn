@@ -10,4 +10,4 @@
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2")])
-starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])
+starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2")])
