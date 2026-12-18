@@ -42,9 +42,13 @@ enum WEAPON_TYPE {
 @export var bullet : Array[PackedScene]
 @export var infinite_ammo := false
 
+var upgrades:Array[Upgrade] = []
+
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 @onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
 @onready var charge_ready_particle: MeshInstance3D = $"Charge Ready Particle"
+
+var mods
 
 var shooting := false
 var can_shoot := true
