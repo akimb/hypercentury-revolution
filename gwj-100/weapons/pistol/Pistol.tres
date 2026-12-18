@@ -2,16 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://eb5u5qqobv30" path="res://ui/weapon_icons/pistol_silhouette.png" id="1_g0gwm"]
 [ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="1_peeek"]
-[ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="2_sg5sm"]
 
 [resource]
 script = ExtResource("1_peeek")
-id = &"pistol"
 display_name = "Poppy"
 weapon_description = "Good ol' standard issue popgun given to every revolutionary. It ain't gonna win you many battles against the big B.O.Ts, but it will never fail to get you out in a pinch."
 weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
 Medium range.
 Infinite ammo. Blast away!"
 icon = ExtResource("1_g0gwm")
-scene = ExtResource("2_sg5sm")
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

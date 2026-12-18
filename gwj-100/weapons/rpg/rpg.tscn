@@ -13,7 +13,6 @@
 [node name="RPG" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_7d5jj")]
 script = ExtResource("2_52sik")
 non_lethal = false
-weapon_name = "Crankshot"
 weapon_data = ExtResource("3_t8q3w")
 weapon_mesh = NodePath("rpg")
 weapon_type = 2

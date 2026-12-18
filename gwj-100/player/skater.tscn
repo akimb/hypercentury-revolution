@@ -273,11 +273,9 @@ transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5766398, 0)
 mesh = SubResource("CapsuleMesh_qnw3k")
 
-[node name="Weapon Holder" type="Marker3D" parent="." unique_id=1772559528 node_paths=PackedStringArray("weapon_1", "weapon_2")]
+[node name="Weapon Holder" type="Marker3D" parent="." unique_id=1772559528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7015346, 0)
 script = ExtResource("7_gtgpj")
-weapon_1 = NodePath("Pistol")
-weapon_2 = NodePath("Shotgun")
 
 [node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
@@ -287,9 +285,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
 
 [node name="RPG" parent="Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)
-weapon_name = ""
-weapon_description = ""
-weapon_subtext = ""
 crosshair_type = ExtResource("12_tdpj1")
 meter_fill_value = 1.0
 

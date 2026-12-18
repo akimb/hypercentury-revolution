@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bc87hkbd2iqqd" path="res://weapons/laser/laser_gun.gd" id="2_qmq5g"]
 [ext_resource type="Texture2D" uid="uid://d2dj30e1ocil5" path="res://ui/crosshairs/crosshair004.png" id="2_w5coy"]
 [ext_resource type="PackedScene" uid="uid://bckcrulb6vq3j" path="res://weapons/temp/lowpoly_laser_gun.glb" id="3_kjg5j"]
+[ext_resource type="Resource" uid="uid://debofhycjbg7l" path="res://weapons/laser/Lasergun.tres" id="3_l2jly"]
 [ext_resource type="PackedScene" uid="uid://nvpf2l41m17c" path="res://vfx/particles/laser_muzzle_flash.tscn" id="4_qmq5g"]
 
 [node name="Laser Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_ttshv")]
@@ -13,12 +14,7 @@ cooldown_step = 0.05
 damage_growth = 1.3
 max_meter_multiplier = 5.0
 max_damage_multiplier = 3.0
-weapon_name = "Wave-O-Matic mk. II"
-weapon_description = "After the spectacular failure of a weapon that was the first Wave-O-Matic, the Phrongo Corporation sought to make amends. What came to be is the mk. II version of the gun, now with 50% less radiation exposure!
-"
-weapon_subtext = "[color=orange]Increases damage and meter over time. Weapon range is effectively infinite.[/color]
-
-[color=red]Consumes 2 ammo per shot.[/color]"
+weapon_data = ExtResource("3_l2jly")
 weapon_mesh = NodePath("Sketchfab_Scene")
 muzzle_flash = [NodePath("Laser Muzzle Flash")]
 weapon_type = 3

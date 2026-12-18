@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_rxqsx"]
 [ext_resource type="Script" uid="uid://cifjjuveb5lx8" path="res://weapons/shotgun/shotgun.gd" id="2_ggjqm"]
+[ext_resource type="Resource" uid="uid://dk8jlt4clvump" path="res://weapons/shotgun/Shotgun.tres" id="3_2taoa"]
 [ext_resource type="PackedScene" uid="uid://d1a77b61bvrhk" path="res://vfx/particles/shotgun_muzzle_flash.tscn" id="3_apfrx"]
 [ext_resource type="Texture2D" uid="uid://x37n202pnxkc" path="res://ui/crosshairs/crosshair180.png" id="3_f42wg"]
 [ext_resource type="PackedScene" uid="uid://dpe8xap4fun" path="res://weapons/shotgun/shotgun.glb" id="5_f42wg"]
@@ -9,11 +10,7 @@
 
 [node name="Shotgun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_rxqsx")]
 script = ExtResource("2_ggjqm")
-weapon_name = "Boomie"
-weapon_description = "Whenever you need a bit of oomph to take out the bigger B.O.Ts, you reach for Boomie. It only holds two rounds, but do you really need any more? "
-weapon_subtext = "[color=lightgreen]Grants a medium amount of meter.[/color]
-
-Powerful, but smaller range and knocks back anything it touches. Including you."
+weapon_data = ExtResource("3_2taoa")
 weapon_mesh = NodePath("shotgun2")
 muzzle_flash = [NodePath("Shotgun Muzzle Flash"), NodePath("Shotgun Muzzle Flash2")]
 crosshair_type = ExtResource("3_f42wg")
@@ -30,10 +27,10 @@ shake_intensity = 0.5
 
 [node name="shotgun2" parent="." index="0" unique_id=620456523 instance=ExtResource("5_f42wg")]
 
-[node name="shotgun_barrel" parent="shotgun2" index="0" unique_id=1040506849]
+[node name="shotgun_barrel" parent="shotgun2" index="0" unique_id=1453577364]
 material_overlay = ExtResource("5_ya88x")
 
-[node name="shotgun" parent="shotgun2" index="1" unique_id=1663463667]
+[node name="shotgun" parent="shotgun2" index="1" unique_id=1022726852]
 material_overlay = ExtResource("5_ya88x")
 
 [node name="Shotgun Muzzle Flash" parent="." index="2" unique_id=1441817659 instance=ExtResource("3_apfrx")]

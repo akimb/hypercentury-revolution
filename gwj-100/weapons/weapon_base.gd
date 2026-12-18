@@ -9,7 +9,7 @@ enum WEAPON_TYPE {
 	CHARGE_FULL_AUTO,
 }
 
-@export var weapon_name : String
+#@export var weapon_name : String
 @export var weapon_data:WeaponData
 #@export_multiline("Weapon Description") var weapon_description : String
 #@export_multiline("Weapon Subtext") var weapon_subtext : String

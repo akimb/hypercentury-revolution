@@ -1,4 +1,5 @@
 extends Node
+signal weapons_changed
 
 var keep_instantiated_scenes : Array[PackedScene] = []
 
@@ -8,10 +9,22 @@ var meter := 0.0
 
 
 @export var all_weapons: Array[WeaponData] = [] 
+@export var starting_weapons: Array[WeaponData] = []
+var owned: Array[WeaponData] = []
 
 func _ready() -> void:
-	pass
+	owned = starting_weapons.duplicate()
 
+func owns(w: WeaponData) -> bool:
+	return w in owned
+
+func buy(w: WeaponData) -> bool:
+	if owns(w) or total_money < w.price:
+		return false
+	total_money -= w.price
+	owned.append(w)
+	weapons_changed.emit()
+	return true
 
 func _process(_delta: float) -> void:
 	pass

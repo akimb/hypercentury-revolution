@@ -58,8 +58,8 @@ func set_display() -> void:
 func show_item_description() -> void:
 	descriptor.show()
 	if d is WeaponBase:
-		descriptor.item_name.text = d.weapon_name
-		descriptor.item_description.text = d.weapon_description
+		descriptor.weapon_data.item_name.text = d.weapon_name
+		descriptor.weapon_data.item_description.text = d.weapon_description
 		descriptor.item_firing_type.text = d.get_weapon_type_name()
 		descriptor.item_subtext.text = d.weapon_subtext
 

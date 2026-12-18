@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dk8jlt4clvump"]
+
+[ext_resource type="Texture2D" uid="uid://4rinxu2ubrao" path="res://ui/weapon_icons/shotgun_silhouette.png" id="1_8po73"]
+[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="2_55yy3"]
+
+[resource]
+script = ExtResource("2_55yy3")
+display_name = "Boomie"
+weapon_description = "Whenever you need a bit of oomph to take out the bigger B.O.Ts, you reach for Boomie. It only holds two rounds, but do you really need any more? "
+weapon_subtext = "[color=lightgreen]Grants a medium amount of meter.[/color]
+
+Powerful, but smaller range and knocks back anything it touches. Including you."
+icon = ExtResource("1_8po73")
+metadata/_custom_type_script = "uid://cr1jig24m4jw0"

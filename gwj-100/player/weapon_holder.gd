@@ -2,15 +2,12 @@ extends Marker3D
 
 signal weapon_changed(weapon: WeaponBase)
 
-@export var weapon_1 : WeaponBase
-@export var weapon_2 : WeaponBase
-@export var weapon_3 : WeaponBase
-
-var current_weapon : WeaponBase
+var unlocked: Array[WeaponBase] = []
+var current_weapon: WeaponBase
 
 func _ready() -> void:
-	current_weapon = weapon_1
-	set_active_weapon(weapon_1)
+	GameManager.weapons_changed.connect(refresh_unlocked)
+	refresh_unlocked()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("scroll_up"):
@@ -18,35 +15,44 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("scroll_down"):
 		previous_weapon()
 
-func set_active_weapon(active_weapon: WeaponBase) -> void:
+func refresh_unlocked() -> void:
+	unlocked.clear()
 	for child in get_children():
-		if child == active_weapon:
-			current_weapon = active_weapon
-			child.visible = true
-			child.replace_crosshair()
-			child.process_mode = Node.PROCESS_MODE_INHERIT
-		else:
-			child.visible = false
-			child.process_mode = Node.PROCESS_MODE_DISABLED
-	
+		if not child is WeaponBase:
+			continue
+		if child.weapon_data == null:
+			push_warning("%s has no weapon_data, it can't be unlocked" % child.name)
+		elif GameManager.owns(child.weapon_data):
+			unlocked.append(child)
+
+	if current_weapon and current_weapon in unlocked:
+		return
+	set_active_weapon(unlocked[0] if not unlocked.is_empty() else null)
+
+func set_active_weapon(active_weapon: WeaponBase) -> void:
+	current_weapon = active_weapon
+	for child in get_children():
+		if not child is WeaponBase:
+			continue
+		var active: bool = child == active_weapon
+		child.visible = active
+		child.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+	if current_weapon:
+		current_weapon.replace_crosshair()
 	weapon_changed.emit(current_weapon)
 
 func next_weapon() -> void:
-	var index = get_current_index()
-	index = wrapi(index - 1, 0, get_child_count())
-	set_active_weapon(get_child(index))
+	_cycle(-1)
 
 func previous_weapon() -> void:
-	var index = get_current_index()
-	index = wrapi(index + 1, 0, get_child_count())
-	set_active_weapon(get_child(index))
+	_cycle(1)
 
-func get_current_index() -> int:
-	for index in get_child_count():
-		if get_child(index).visible:
-			return index
-	
-	return 0
+func _cycle(step: int) -> void:
+	if unlocked.size() < 2:
+		return
+	var index := unlocked.find(current_weapon)
+	set_active_weapon(unlocked[wrapi(index + step, 0, unlocked.size())])
 
 func get_active_weapon() -> WeaponBase:
 	return current_weapon
