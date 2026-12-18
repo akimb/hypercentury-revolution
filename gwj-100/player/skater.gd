@@ -59,6 +59,7 @@ const GRAVITY := 9.8
 	$RayCastFront2
 ]
 @onready var forward_corrector: RayCast3D = $ForwardCorrector
+@onready var booster_trail: Trail3D = $skateboard/Trail3D
 @onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
 @onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
 @onready var weapon_holder: Marker3D = $"Weapon Holder"
@@ -121,6 +122,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta):
 	current_velocity.emit(velocity.length())
 	_update_board_pitch(delta)
+
+	# no trail when riding backwards or it drags through the board, air spins are fine
+	booster_trail.emitting = not is_grounded or velocity.dot(-global_basis.z) > 0.5
 	if not is_spinning_attack and reset_orientation():
 		return
 	

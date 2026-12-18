@@ -15,6 +15,8 @@ const SPEED = 3.0
 @export var radius = 3.0
 
 func _ready() -> void:
+	# own copy, otherwise every explosion shares the material and stays faded out
+	test_visual.mesh = test_visual.mesh.duplicate(true)
 	mesh = test_visual.mesh
 	mesh.radius = 1.0
 	mesh.height = 2.0
