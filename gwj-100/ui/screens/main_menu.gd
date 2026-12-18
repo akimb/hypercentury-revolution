@@ -7,7 +7,7 @@ extends Control
 @onready var credits: Button = $"Button Container/Credits"
 @onready var exit: Button = $"Button Container/Exit"
 
-const SKATEPARK = preload("uid://c1efcsgxhs1hf")
+const NEXT_LEVEL := preload("uid://bphoe6pcd33mq")
 
 func _ready() -> void:
 	play_button.grab_focus()
@@ -15,4 +15,4 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_packed(SKATEPARK)
+	get_tree().change_scene_to_packed(NEXT_LEVEL)
