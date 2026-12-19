@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cggqt80vipekf"]
+
+[ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_mibo4"]
+
+[node name="Weapon Base" unique_id=1448404196 instance=ExtResource("1_mibo4")]
