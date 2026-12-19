@@ -11,10 +11,11 @@
 [ext_resource type="Resource" uid="uid://6pfo7oh67f7p" path="res://weapons/upgrades/DamageUpgrade.tres" id="9_elunc"]
 [ext_resource type="Resource" uid="uid://erqaahcvlr8k" path="res://weapons/upgrades/perks/RegeneratingMag.tres" id="10_xo2a5"]
 [ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="11_perk"]
+[ext_resource type="Resource" uid="uid://bdusf745vi64e" path="res://weapons/upgrades/perks/ExplodingBullets.tres" id="12_4rkhh"]
 
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2")])
 starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
-perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5")])
+perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh")])

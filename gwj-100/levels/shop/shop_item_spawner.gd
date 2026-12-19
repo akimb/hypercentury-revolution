@@ -98,6 +98,10 @@ func show_item_description() -> void:
 		shop_ui.item_subtext.text = d.weapon_data.weapon_subtext
 
 func buy():
+	item_name.hide()
+	$ItemAnchor.hide()
+	item_type.modulate = Color("fff700ff")
+	item_type.text = "SOLD!"
 	hide_item_description()
 
 func hide_item_description() -> void:

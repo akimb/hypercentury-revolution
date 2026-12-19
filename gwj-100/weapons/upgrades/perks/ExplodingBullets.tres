@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bdusf745vi64e"]
+
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_1unxt"]
+[ext_resource type="Resource" uid="uid://b1mlxf0k8c6pl" path="res://weapons/pistol/Pistol.tres" id="1_m6at6"]
+[ext_resource type="Texture2D" uid="uid://bipsug7rot6nh" path="res://weapons/upgrades/perks/ExplodingBullets.png" id="2_m3s3s"]
+
+[resource]
+script = ExtResource("1_1unxt")
+for_weapon = ExtResource("1_m6at6")
+title = "Explosive Ammo"
+icon = ExtResource("2_m3s3s")
+stat = &"exploding_bullets"
+amount = 1.0
+description = "Extra highly unstable gunpowder is stuffed throughout the entire bullet. Causes your shots to explode on impact. Be careful!"
+price = 350
+metadata/_custom_type_script = "uid://cag25s246uo3t"

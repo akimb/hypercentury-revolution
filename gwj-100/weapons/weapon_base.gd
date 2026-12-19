@@ -106,6 +106,10 @@ func apply_upgrades() -> void:
 			base_stats[stat] = get(stat)
 		var value: float = (base_stats[stat] + added.get(stat, 0.0)) * (1.0 + percent.get(stat, 0.0))
 		set(stat, type_convert(value, typeof(base_stats[stat])))
+	on_gun_modified()
+
+func on_gun_modified():
+	pass
 
 func update_trigger(delta: float) -> void:
 	match weapon_type:

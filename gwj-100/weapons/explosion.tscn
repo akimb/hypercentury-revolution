@@ -1,23 +1,72 @@
 [gd_scene format=3 uid="uid://baohiquro01fy"]
 
 [ext_resource type="Script" uid="uid://cxar525ddd2s8" path="res://weapons/explosion.gd" id="1_t4ilm"]
+[ext_resource type="Shader" path="res://vfx/shaders/toon_explosion.gdshader" id="2_fire"]
+[ext_resource type="Shader" path="res://vfx/shaders/toon_ring.gdshader" id="3_ring"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23upt"]
-transparency = 1
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_q7epf"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_23upt")
+render_priority = 0
+shader = ExtResource("2_fire")
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire"]
+radial_segments = 48
+rings = 24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ring")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ring"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+size = Vector3(0.06, 0.5, 0.06)
+
+[sub_resource type="Curve" id="Curve_spark"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_23upt"]
+resource_local_to_scene = true
 
 [node name="Explosion" type="Node3D" unique_id=1501374242]
 script = ExtResource("1_t4ilm")
 
-[node name="TestVisual" type="MeshInstance3D" parent="." unique_id=1883245366]
-transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-mesh = SubResource("SphereMesh_q7epf")
+[node name="Boom" type="Node3D" parent="." unique_id=1883245366]
+
+[node name="Fireball" type="MeshInstance3D" parent="Boom" unique_id=402918735]
+material_override = SubResource("ShaderMaterial_fire")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_fire")
+
+[node name="Ring" type="MeshInstance3D" parent="Boom" unique_id=1739206648]
+material_override = SubResource("ShaderMaterial_ring")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_ring")
+
+[node name="Sparks" type="CPUParticles3D" parent="Boom" unique_id=926731507]
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_spark")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+damping_min = 25.0
+damping_max = 35.0
+scale_amount_curve = SubResource("Curve_spark")
 
 [node name="DamageArea" type="Area3D" parent="." unique_id=1505262070]
 collision_layer = 8
@@ -25,5 +74,3 @@ collision_mask = 6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamageArea" unique_id=644589773]
 shape = SubResource("SphereShape3D_23upt")
-
-[connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]

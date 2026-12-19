@@ -1,6 +1,8 @@
 class_name Pistol extends WeaponBase
 
 var ammo_on_hit := 0
+var exploding_bullets := 0
+const PISTOL_EXPLODING_BULLET = preload("uid://dpe5n4srdhc25")
 
 func _ready() -> void:
 	super()
@@ -21,6 +23,13 @@ func _animate_reload() -> void:
 	SoundBus.twirl.pitch_scale = 1.0
 	SoundBus.twirl.play()
 	await tween.finished
+
+func on_gun_modified():
+	if exploding_bullets >= 1:
+		projectile_weapon = true
+		
+		pass
+		
 
 func on_hit_enemy(enemy: BaseEnemy) -> void:
 	super(enemy)

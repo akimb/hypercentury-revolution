@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dpe5n4srdhc25"]
+
+[ext_resource type="PackedScene" uid="uid://bpkpe6xdhlvof" path="res://weapons/projectile.tscn" id="1_i1m4m"]
+[ext_resource type="PackedScene" uid="uid://baohiquro01fy" path="res://weapons/explosion.tscn" id="2_okk2h"]
+[ext_resource type="Script" uid="uid://s3iw5auyhe07" path="res://weapons/ExplosionData.gd" id="3_a4y3k"]
+[ext_resource type="AudioStream" uid="uid://b08ijityo48dd" path="res://sounds/sfx/explosion.ogg" id="4_u0lrh"]
+
+[sub_resource type="Resource" id="Resource_rlvh0"]
+resource_local_to_scene = true
+script = ExtResource("3_a4y3k")
+hit_self = true
+hit_mask = 7
+radius = 1.0
+color = Color(0, 0.8117647, 1, 1)
+metadata/_custom_type_script = "uid://s3iw5auyhe07"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb7sg"]
+albedo_color = Color(0, 0.72156864, 0.9372549, 1)
+emission_enabled = true
+emission = Color(0, 0.72156864, 0.9372549, 1)
+rim_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_3ciqn"]
+material = SubResource("StandardMaterial3D_nb7sg")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xntnb"]
+radius = 0.052240066
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wiw7v"]
+radius = 0.05071718
+
+[sub_resource type="Curve" id="Curve_3ciqn"]
+_data = [Vector2(0, 0.9438202), 0.0, 0.0, 0, 0, Vector2(0.123563215, 0.507353), 0.0, 0.0, 0, 0, Vector2(0.3045977, 0.91176474), 0.0, 0.0, 0, 0, Vector2(0.46551722, 0.44117653), 0.0, 0.0, 0, 0, Vector2(0.5862069, 0.6544118), 0.0, 0.0, 0, 0, Vector2(0.6896552, 0.4338236), 0.0, 0.0, 0, 0, Vector2(0.7643678, 0.48529416), 0.0, 0.0, 0, 0, Vector2(0.90804595, 0.1544118), 0.0, 0.0, 0, 0, Vector2(0.95402294, 0.23529416), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 10
+
+[sub_resource type="Gradient" id="Gradient_hj8se"]
+colors = PackedColorArray(0.71459526, 0.94519717, 0.9999998, 1, 0.5803922, 0.92156863, 1, 0.38039216)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cs5m1"]
+radius = 0.05
+
+[node name="PistolExplodingBullet" unique_id=1536050353 instance=ExtResource("1_i1m4m")]
+collision_mask = 7
+gravity_scale = 0.1
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+initial_velocity = Vector3(0, 0, -200)
+projectile_lifetime = 0.0
+explosion_on_hit = SubResource("Resource_rlvh0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=792717264]
+mesh = SubResource("SphereMesh_3ciqn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=2010873009]
+shape = SubResource("SphereShape3D_xntnb")
+
+[node name="Hitbox" parent="." index="3" unique_id=1535868401]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" index="0" unique_id=1837174593]
+shape = SubResource("SphereShape3D_wiw7v")
+disabled = true
+
+[node name="Trail3D" type="Trail3D" parent="." index="4" unique_id=1469749915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025231615)
+cast_shadow = 0
+custom_aabb = AABB(-0.05, -0.05, -0.05, 0.1, 0.1, 0.1)
+lifetime = 0.25
+width = 0.05
+width_curve = SubResource("Curve_3ciqn")
+color = Color(0.5803209, 0.9229599, 0.99999994, 1)
+color_gradient = SubResource("Gradient_hj8se")
+material_mode = 1
+min_section_length = 0.1
+
+[node name="ShapeCast3D" parent="." index="5" unique_id=955495085]
+shape = SubResource("SphereShape3D_cs5m1")
+target_position = Vector3(0, 0, 0)
+
+[node name="Explosion SFX" parent="." index="6" unique_id=1491131251]
+stream = ExtResource("4_u0lrh")
+max_polyphony = 10
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

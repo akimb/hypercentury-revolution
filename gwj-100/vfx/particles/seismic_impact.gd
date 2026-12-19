@@ -11,7 +11,7 @@ extends Base_Explosion
 @onready var ground_ring: MeshInstance3D = $Visuals/GroundRing
 
 func _ready() -> void:
-	test_visual.visible = false
+	boom.visible = false
 	visuals.visible = false
 	collision_shape_3d.shape.radius = radius
 	_play_visuals.call_deferred()

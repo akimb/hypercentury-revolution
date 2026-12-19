@@ -7,6 +7,7 @@ class_name ExplosionData
 @export var damage_bullet_ratio := 0.1
 @export var duration := 0.3
 @export var radius := 3.0
+@export var color:Color
 
 var damage := 1.0
 
@@ -21,6 +22,9 @@ func spawn(parent: Node, pos: Vector3, bd:float) -> void:
 	node.radius = radius
 	node.duration = duration
 	node.damage = damage
+	if color:
+		
+		node.set_color(color)
 	parent.add_child(node)
 
 	node.damage_area.collision_mask = hit_mask
