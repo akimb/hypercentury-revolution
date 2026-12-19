@@ -160,7 +160,7 @@ shader_parameter/highlight_size = 0.02
 size = Vector3(4.013672, 20, 3.9327393)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_csj1d"]
-size = Vector3(14, 20, 12.529175)
+size = Vector3(14, 20, 14)
 
 [node name="Apartment" type="StaticBody3D" unique_id=1142937387]
 
@@ -174,5 +174,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99316406, 10, 6.0336304)
 shape = SubResource("BoxShape3D_va37r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=643856331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -1.7354126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -1)
 shape = SubResource("BoxShape3D_csj1d")

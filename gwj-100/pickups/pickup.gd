@@ -25,6 +25,8 @@ var _blink_timer := 0.0
 
 const AMMO_PROP = preload("uid://chgl6dc140lel")
 const HEALTH_PROP = preload("uid://b6bdsphkpotr5")
+const METER_PROP = preload("uid://dxl8lb84id0d0")
+
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -35,6 +37,9 @@ func _ready() -> void:
 			item_positioner.add_child(HEALTH_PROP.instantiate())
 		PICKUP_TYPE.AMMO:
 			item_positioner.add_child(AMMO_PROP.instantiate())
+		PICKUP_TYPE.METER:
+			item_positioner.add_child(METER_PROP.instantiate())
+	
 	deletion_timer.wait_time = lifetime
 	deletion_timer.one_shot = true
 	deletion_timer.start(lifetime)

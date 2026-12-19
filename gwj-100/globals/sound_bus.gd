@@ -15,11 +15,16 @@ extends Node
 @onready var laser_gun: AudioStreamPlayer = $"SFX/Laser Gun"
 @onready var pickup: AudioStreamPlayer = $SFX/Pickup
 
+@onready var power_punch: AudioStreamPlayer = $"SFX/Power Punch"
+
 #endregion
 
 #region Music
 @onready var lawsons: AudioStreamPlayer = $Music/Lawsons
 @onready var digboy_: AudioStreamPlayer = $"Music/Digboy!"
+@onready var go_go_go: AudioStreamPlayer = $Music/GoGoGo
+@onready var skating_at_the_mall: AudioStreamPlayer = $Music/SkatingAtTheMall
+@onready var jettisoned_set_radium_futuristic: AudioStreamPlayer = $Music/JettisonedSetRadiumFuturistic
 
 #endregion
 

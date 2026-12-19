@@ -24,7 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+color = Color(0, 0, 0, 0.8)
 
 [node name="Title" type="Label" parent="Menu" unique_id=1453316016]
 layout_mode = 1

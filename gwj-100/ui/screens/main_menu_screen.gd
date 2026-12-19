@@ -11,7 +11,7 @@ var current_screen : Control
 var previous_screen : Control
 
 func _ready() -> void:
-	#SoundBus.main_menu_song.play()
+	SoundBus.jettisoned_set_radium_futuristic.play()
 	
 	for child in get_children():
 		if child is Control:
@@ -34,6 +34,7 @@ func swap_screens(next_screen: Control) -> void:
 
 
 func _on_play_pressed() -> void:
+	SoundBus.jettisoned_set_radium_futuristic.stop()
 	main_menu._play_main_game()
 
 

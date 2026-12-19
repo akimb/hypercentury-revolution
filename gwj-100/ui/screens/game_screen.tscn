@@ -982,6 +982,12 @@ uv1_offset = Vector3(0.675, 0, 0)
 [sub_resource type="BoxMesh" id="BoxMesh_3sy1f"]
 size = Vector3(1, 1, 64)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ls2gp"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
 [sub_resource type="LabelSettings" id="LabelSettings_ggjqm"]
 font = ExtResource("4_4pkeh")
 font_size = 45
@@ -1171,7 +1177,6 @@ material_override = SubResource("StandardMaterial3D_b36yb")
 mesh = SubResource("BoxMesh_3sy1f")
 
 [node name="Title Screen" type="Control" parent="." unique_id=1275598388]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1205,10 +1210,10 @@ vertical_alignment = 1
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="Title Screen" unique_id=665952988]
 layout_mode = 0
-offset_left = 480.0
-offset_top = 222.0
-offset_right = 1136.0
-offset_bottom = 342.0
+offset_left = 445.0
+offset_top = 239.00003
+offset_right = 1122.0
+offset_bottom = 382.00003
 rotation = -0.109309375
 theme_override_colors/default_color = Color(1, 0.3882353, 0.5411765, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -1217,6 +1222,7 @@ theme_override_constants/shadow_offset_y = 10
 theme_override_constants/outline_size = 40
 theme_override_fonts/normal_font = ExtResource("5_frk5s")
 theme_override_font_sizes/normal_font_size = 107
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ls2gp")
 bbcode_enabled = true
 text = "revolution!"
 fit_content = true
@@ -1242,6 +1248,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Main Menu" type="Control" parent="." unique_id=535288545]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
