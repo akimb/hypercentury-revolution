@@ -33,7 +33,13 @@ shader_parameter/effect_power = 0.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wheelbg"]
 bg_color = Color(0, 0, 0, 0.5)
-corner_radius_top_left = 10
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 20
+corner_radius_bottom_right = 20
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
@@ -170,13 +176,14 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -142.0
-offset_top = -246.0
+offset_top = -245.0
+offset_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wheelbg")
 
-[node name="Stack" type="VBoxContainer" parent="Weapon Wheel" unique_id=1384058131]
+[node name="Stack" type="VBoxContainer" parent="Weapon Wheel/Background" unique_id=1384058131]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -357,10 +364,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -134.0
-offset_top = -94.0
-offset_right = -54.0
-offset_bottom = -60.0
+offset_left = -135.0
+offset_top = -97.0
+offset_right = -55.0
+offset_bottom = -63.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "100"
@@ -375,10 +382,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -112.0
-offset_top = -66.0
-offset_right = -32.0
-offset_bottom = -32.0
+offset_left = -113.0
+offset_top = -69.0
+offset_right = -33.0
+offset_bottom = -35.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "/"
@@ -393,10 +400,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -90.0
-offset_top = -38.0
-offset_right = -10.0
-offset_bottom = -4.0
+offset_left = -81.0
+offset_top = -37.0
+offset_right = -1.0
+offset_bottom = -3.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "100"

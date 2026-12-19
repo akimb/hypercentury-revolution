@@ -12,7 +12,5 @@ const NEXT_LEVEL := preload("uid://bphoe6pcd33mq")
 func _ready() -> void:
 	play_button.grab_focus()
 
-
-
-func _on_play_pressed() -> void:
+func _play_main_game() -> void:
 	get_tree().change_scene_to_packed(NEXT_LEVEL)
