@@ -55,3 +55,13 @@ func owns(w: WeaponData) -> bool:
 
 func _process(_delta: float) -> void:
 	pass
+
+# debug keys, f2 shop f3 level 1 f4 money
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F5:
+			get_tree().change_scene_to_file("uid://c7lhygkoai1ih")
+		elif event.keycode == KEY_F6:
+			get_tree().change_scene_to_file("uid://bphoe6pcd33mq")
+		elif event.keycode == KEY_F7:
+			add_money(1000)

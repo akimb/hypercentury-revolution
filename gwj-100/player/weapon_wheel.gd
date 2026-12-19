@@ -26,6 +26,7 @@ func _ready() -> void:
 	weapon_holder = player.get_node("Weapon Holder")
 	weapon_holder.weapon_scrolled.connect(_on_weapon_scrolled)
 	GameManager.weapons_changed.connect(_rebuild, CONNECT_DEFERRED)
+	GameManager.upgrades_changed.connect(_layout)
 	_rebuild()
 
 func _rebuild() -> void:
