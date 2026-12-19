@@ -558,11 +558,10 @@ func start_spin_trick() -> void:
 	play_combo_sound()
 	$SpinComboTimer.start(spin_combo_window)
 	spin_combo_changed.emit(spin_combo, spin_combo_window)
-	#spin_tween = create_tween()
-	#spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_IN_OUT)
 
 func _animate_camera_shift() -> void:
-	main_camera
+	if camera_tween:
+		camera_tween.kill()
 
 func pose_spin_attack(delta:float) -> void:
 	var flat:Vector3 = -global_basis.z

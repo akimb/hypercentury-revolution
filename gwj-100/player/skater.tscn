@@ -68,9 +68,6 @@ size = Vector3(0.35827637, 0.20507813, 1)
 radius = 0.27490234
 height = 1.0661621
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8523m"]
-albedo_color = Color(0, 1, 1, 1)
-
 [node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("skateboard_mesh", "ray_correctors") groups=["entity", "player"]]
 collision_layer = 2
 collision_mask = 5
@@ -90,7 +87,6 @@ ride_height = 0.3
 spin_drift_keep = 0.21
 spin_gravity_scale = 0.07
 spin_combo_window = 0.8
-spin_max_combo = 8
 pound_bounce = 5.0
 pound_bounce_per_combo = 1.4
 pound_explosion_data = SubResource("Resource_dchvb")
@@ -98,7 +94,7 @@ pound_explosion_data = SubResource("Resource_dchvb")
 [node name="character" parent="." unique_id=1716600842 instance=ExtResource("15_kbj0g")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.064118624, 0.0630787, 0.008112669)
 
-[node name="Skeleton3D" parent="character/rig" parent_id_path=PackedInt32Array(1716600842, 1193467554) index="0" unique_id=146756399]
+[node name="Skeleton3D" parent="character/rig" parent_id_path=PackedInt32Array(1716600842, 181923722) index="0" unique_id=1516954165]
 bones/1/position = Vector3(0.1208559, 1.1175871e-08, 0.08410917)
 bones/10/rotation = Quaternion(-0.0009289369, -0.2756822, 0.96124834, -0.00026641545)
 bones/13/position = Vector3(-0.25886893, 0, 0)
@@ -294,7 +290,7 @@ bones/412/position = Vector3(-0.18062007, -0.30299205, 0.46719766)
 bones/412/rotation = Quaternion(0.77963215, -0.5290507, 0.16978197, 0.2888827)
 bones/412/scale = Vector3(0.9999999, 25.638914, 1)
 
-[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=377545895]
+[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=418685040]
 material_overlay = SubResource("StandardMaterial3D_gehjj")
 
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
@@ -425,22 +421,6 @@ bus = &"SFX"
 
 [node name="Spin Camera Holder" type="Marker3D" parent="." unique_id=1556726995]
 transform = Transform3D(-0.48479238, -0.32120046, -0.81351495, 0, 0.9301255, -0.36724183, 0.87462926, -0.17803605, -0.45091775, -2.397649, -0.66845965, -1.2632073)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1309871266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
-material = SubResource("StandardMaterial3D_8523m")
-
-[node name="CSGSphere3D3" type="CSGSphere3D" parent="." unique_id=1073303976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
-material = SubResource("StandardMaterial3D_8523m")
-
-[node name="CSGSphere3D4" type="CSGSphere3D" parent="." unique_id=1697436768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -15)
-material = SubResource("StandardMaterial3D_8523m")
-
-[node name="CSGSphere3D2" type="CSGSphere3D" parent="." unique_id=1920298954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -10)
-material = SubResource("StandardMaterial3D_8523m")
 
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
 [connection signal="timeout" from="SpinComboTimer" to="." method="_on_spin_combo_timer_timeout"]
