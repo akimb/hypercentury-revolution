@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bqey3o1r380xr"
+path="res://.godot/imported/Jettisoned Set Radium Futuristic.ogg-697d1b6234cc4501187fc1782ef7017b.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/music/Jettisoned Set Radium Futuristic.ogg"
+dest_files=["res://.godot/imported/Jettisoned Set Radium Futuristic.ogg-697d1b6234cc4501187fc1782ef7017b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
