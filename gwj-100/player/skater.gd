@@ -3,6 +3,10 @@ class_name Player
 
 signal current_velocity(speed:float)
 signal ground_pounded(combo:int)
+# combo 0 means it ended, window is how long until it ends
+signal spin_combo_changed(combo:int, window:float)
+# 0 to 1 towards the next combo
+signal spin_progress_changed(progress:float)
 const GRAVITY:float = 9.8
 @onready var spin_combo_sound: AudioStreamPlayer3D = $SpinComboSound
 @onready var player_ui: Control = $"CameraRig/SpringArm3D/Main Camera/Player UI"
@@ -101,6 +105,12 @@ var spin_drift:Vector3 = Vector3.ZERO
 var spin_combo:int = 1
 var spin_combo_progress:float = 0.0
 var spin_angle:float = 0.0
+var air_time:float = 0.0
+var air_spin_total:float = 0.0
+
+const SPIN_TRICK_MONEY:int = 25
+const BIG_AIR_TIME:float = 1.0
+const BIG_AIR_MONEY_PER_SEC:int = 20
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -170,6 +180,7 @@ func _physics_process(delta:float) -> void:
 			last_steep_normal = target
 			steep_timer = 0.25
 		if just_landed:
+			#land_trick()
 			ground_normal = target
 			hover_vel = velocity.dot(ground_normal) * hover_landing_impact
 		else:
@@ -182,6 +193,8 @@ func _physics_process(delta:float) -> void:
 
 	elif was_grounded:
 		was_grounded = false
+		air_time = 0.0
+		air_spin_total = 0.0
 		if steep_timer > 0.0 && velocity.y > 0.0:
 			vert_air = true
 			vert_dir = Vector3(last_steep_normal.x, 0.0, last_steep_normal.z).normalized()
@@ -229,6 +242,8 @@ func _physics_process(delta:float) -> void:
 	steer(delta, grounded)
 	if !grounded && !is_spinning_attack:
 		align_for_landing(delta)
+		air_time += delta
+		air_spin_total += air_spin_vel * delta
 
 	move_and_slide()
 	snap_to_ground(grounded, delta)
@@ -255,7 +270,7 @@ func _physics_process(delta:float) -> void:
 @export var spin_max_fall:float = 1.5
 @export var spin_combo_window:float = 0.9
 @export var spin_presses_base:float = 2.0
-@export var spin_presses_per_combo:float = 0.5
+@export var spin_presses_per_combo:float = 0.6
 @export var spin_max_combo:int = 8
 @export var spin_visual_speed_deg:float = 900.0
 @export var spin_visual_speed_per_combo:float = 180.0
@@ -265,6 +280,7 @@ func _physics_process(delta:float) -> void:
 @export var pound_bounce_per_combo:float = 1.5
 @export_range(0.0, 1.0) var pound_keep_speed:float = 0.25
 @export var pound_explosion_data:ExplosionData
+@export var pound_damage:float = 20.0
 @export_group("")
 
 var air_spin_vel:float = 0.0
@@ -470,6 +486,9 @@ func reset_orientation() -> bool:
 			steep_timer = 0.0
 			jump_timer = 0.0
 			lean = 0.0
+			# bailed, no trick
+			air_time = 0.0
+			air_spin_total = 0.0
 			return true
 
 	return false
@@ -505,6 +524,7 @@ func start_spin_trick() -> void:
 	spin_state = SpinState.SPINNING
 	play_combo_sound()
 	$SpinComboTimer.start(spin_combo_window)
+	spin_combo_changed.emit(spin_combo, spin_combo_window)
 	#spin_tween = create_tween()
 	#spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_IN_OUT)
 
@@ -568,6 +588,14 @@ func add_spin_progress() -> void:
 		spin_combo += 1
 		$SpinComboTimer.start(spin_combo_window)
 		play_combo_sound()
+		spin_combo_changed.emit(spin_combo, spin_combo_window)
+		# maxed out, no point waiting for the timer
+		if spin_combo >= spin_max_combo:
+			$SpinComboTimer.stop()
+			spin_state = SpinState.POUNDING
+
+	var needed:float = round(spin_presses_base + spin_presses_per_combo * (spin_combo - 1))
+	spin_progress_changed.emit(1.0 if spin_combo >= spin_max_combo else spin_combo_progress / needed)
 
 const COMBO_PITCHES:Array[float] = [1.0, 1.12, 1.26, 1.33, 1.5, 1.68, 1.89, 2.0]
 
@@ -588,14 +616,14 @@ func pound_impact(snap:bool) -> void:
 	spin_state = SpinState.NONE
 	
 	pound_explosion_data.radius = 2 + combo * 0.75
-	pound_explosion_data.damage = pound_explosion_data.damage * combo
 	pound_explosion_data.duration = 0.2 + 0.1 * combo
 
-	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0), pound_explosion_data.damage)
+	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0), pound_damage * combo)
 
 	$SpinComboTimer.stop()
 	spin_combo = 0
 	spin_combo_progress = 0.0
+	spin_combo_changed.emit(0, 0.0)
 
 	var keep:Vector3 = Vector3(pre_spin_velocity.x, 0.0, pre_spin_velocity.z) * pound_keep_speed
 	velocity = keep + Vector3.UP * (pound_bounce + pound_bounce_per_combo * (combo - 1))
@@ -605,6 +633,21 @@ func pound_impact(snap:bool) -> void:
 	can_spin = false
 	main_camera.shake(min(1.5 + combo * 0.5, 5.0), 0.2 + combo * 0.03)
 	ground_pounded.emit(combo)
+
+#func land_trick() -> void:
+#	var lines:PackedStringArray = []
+#	var money:int = 0
+#	# 30 degrees of slack so a slightly short 360 still counts
+#	var spins:int = int((abs(rad_to_deg(air_spin_total)) + 30.0) / 360.0)
+#	if spins > 0:
+#		lines.append(str(spins * 360))
+#		money += SPIN_TRICK_MONEY * spins * spins
+#	if air_time >= BIG_AIR_TIME:
+#		lines.append("BIG AIR %.1fs" % air_time)
+#		money += int(air_time * BIG_AIR_MONEY_PER_SEC)
+#	if money > 0:
+#		GameManager.add_money(money)
+#		player_ui.show_trick("\n".join(lines), money)
 
 func determine_hypercombo() -> void:
 	if meter_bar.value >= 100.0:
@@ -633,16 +676,6 @@ func _on_head_hitter_body_entered(body: Node3D) -> void:
 func _on_spin_combo_timer_timeout() -> void:
 	if spin_state == SpinState.SPINNING:
 		spin_state = SpinState.POUNDING
-
-
-func calculate_pound_explosion(explosion_data:ExplosionData, combo) -> ExplosionData:
-	var radius = 2 + combo * 0.75
-	var damage = explosion_data.damage * combo
-	var duration = 0.2 + 0.1 * combo
-	explosion_data.radius = radius
-	explosion_data.damage = damage
-	explosion_data.duration = duration
-	return explosion_data
 
 func animate_max_ammo() -> void:
 	player_ui.animate_scale(player_ui.ammo.max_ammo, 0.2, 0.4, true, Color.GOLD)

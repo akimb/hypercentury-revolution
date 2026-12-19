@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://b8ey87ci2qh2h"]
+
+[ext_resource type="Resource" uid="uid://dk8jlt4clvump" path="res://weapons/shotgun/Shotgun.tres" id="1_l6gdx"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_r60ns"]
+[ext_resource type="Texture2D" uid="uid://bwwfq0xr8tb2g" path="res://weapons/upgrades/perks/Knockback.png" id="2_c0it6"]
+
+[resource]
+script = ExtResource("1_r60ns")
+for_weapon = ExtResource("1_l6gdx")
+title = "Knockback Rounds"
+icon = ExtResource("2_c0it6")
+stat = &"knockback"
+amount = 40.0
+description = "Heavy shotgun rounds pack a punch and forcibly move targets out of the way.  Slam them into walls to do extra damage!"
+price = 250
+metadata/_custom_type_script = "uid://cag25s246uo3t"

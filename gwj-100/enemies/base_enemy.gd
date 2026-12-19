@@ -27,6 +27,12 @@ class_name BaseEnemy extends CharacterBody3D
 @onready var target_tracker: Marker3D = $"Target Tracker"
 @onready var look_at_modifier_3d: LookAtModifier3D = $enemy_robot2/Armature/Skeleton3D/LookAtModifier3D
 
+var knockback := Vector3.ZERO
+const KNOCKBACK_DECAY := 30.0
+const WALL_SLAM_MIN_SPEED := 6.0
+# damage per m/s over the min speed
+const WALL_SLAM_DAMAGE := 4.0
+
 static var _damage_number_pool: Array = []
 var player : Player
 var target : Vector3
@@ -55,13 +61,38 @@ func switch_to(prev_state : LimboState, state: LimboState) -> void:
 	previous_state = prev_state
 	state_machine.change_active_state(state)
 
+func apply_knockback(force: Vector3):
+	knockback += Vector3(force.x, 0.0, force.z)
+	velocity.y += force.y
+
 func _physics_process(delta: float) -> void:
 	if not scaling_wall and not is_on_floor():
 		velocity.y += get_gravity().y * delta
 	
 	target_tracker.global_position = player.global_position
 	look_at_player()
+	
+	
+	velocity += knockback
 	move_and_slide()
+	check_wall_slam()
+	velocity -= knockback
+	knockback = knockback.move_toward(Vector3.ZERO, KNOCKBACK_DECAY * delta)
+
+func check_wall_slam() -> void:
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		var normal := hit.get_normal()
+		# skip floors, ceilings and the player
+		if abs(normal.y) > 0.5 or hit.get_collider() is Player:
+			continue
+		var impact := -knockback.dot(normal)
+		if impact <= 0.0:
+			continue
+		# wall ate this part of the knockback, take it out so it doesn't come back as a bounce
+		knockback += normal * impact
+		if impact > WALL_SLAM_MIN_SPEED:
+			calculate_damage((impact - WALL_SLAM_MIN_SPEED) * WALL_SLAM_DAMAGE)
 
 func look_at_player() -> void:
 	if not player:
@@ -75,12 +106,13 @@ func look_at_player() -> void:
 	if global_position.distance_to(target) > 0.01:
 		look_at(target, Vector3.UP, true)
 
-func calculate_damage(damage : float) -> void:
+func calculate_damage(damage : float, show_number := true) -> void:
 	if state_machine.get_active_state() == death:
 		return
-	
+
 	current_health -= damage
-	spawn_damage_number(damage)
+	if show_number:
+		spawn_damage_number(damage)
 	
 	## TODO Implement states
 	if current_health <= 0.0:

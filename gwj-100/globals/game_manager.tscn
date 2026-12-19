@@ -12,10 +12,12 @@
 [ext_resource type="Resource" uid="uid://erqaahcvlr8k" path="res://weapons/upgrades/perks/RegeneratingMag.tres" id="10_xo2a5"]
 [ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="11_perk"]
 [ext_resource type="Resource" uid="uid://bdusf745vi64e" path="res://weapons/upgrades/perks/ExplodingBullets.tres" id="12_4rkhh"]
+[ext_resource type="Resource" uid="uid://nvd4m3is7sh5" path="res://weapons/upgrades/perks/ShotgunSlugs.tres" id="13_iwrrc"]
+[ext_resource type="Resource" uid="uid://b8ey87ci2qh2h" path="res://weapons/upgrades/perks/KnockbackRounds.tres" id="14_cb81y"]
 
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2")])
-starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])
+starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("5_cy0l5")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
-perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh")])
+perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("13_iwrrc"), ExtResource("14_cb81y")])

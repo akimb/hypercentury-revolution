@@ -1,5 +1,7 @@
 class_name Shotgun extends WeaponBase
 
+var slug_upgrade:int = 0
+
 func _ready() -> void:
 	super()
 
@@ -20,3 +22,10 @@ func _animate_reload() -> void:
 	SoundBus.twirl.pitch_scale = 0.8
 	SoundBus.twirl.play()
 	await tween.finished
+
+func on_gun_modified():
+	
+	if slug_upgrade > 0:
+		spread_shot = false
+		damage = damage * 15
+	super()

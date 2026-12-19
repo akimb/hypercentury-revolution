@@ -11,6 +11,10 @@
 [ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="7_l5euh"]
 [ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="8_a1bc3"]
 [ext_resource type="LabelSettings" uid="uid://bni6xejkaqd1d" path="res://ui/ui_themes/coins_label_setting.tres" id="11_ggnpw"]
+[ext_resource type="FontFile" uid="uid://bq4f5txb71gl0" path="res://ui/fonts/Xolonium-Regular.ttf" id="13_g0o1p"]
+[ext_resource type="Shader" uid="uid://cnopdtn5557gl" path="res://vfx/shaders/text_fill.gdshader" id="14_a1bc3"]
+[ext_resource type="FontFile" uid="uid://c0nvg42xt106e" path="res://ui/fonts/GraffitiYouth-Regular.otf" id="15_hdq56"]
+[ext_resource type="FontFile" uid="uid://bu6maaiqp6b34" path="res://ui/fonts/squaretype b.ttf" id="16_hdq56"]
 [ext_resource type="Script" uid="uid://b7pt03u6nvh8" path="res://player/weapon_wheel.gd" id="20_wwheel"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
@@ -116,6 +120,74 @@ outline_color = Color(0, 0, 0, 1)
 font = ExtResource("4_l1xbc")
 font_size = 26
 outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ggnpw"]
+font = ExtResource("13_g0o1p")
+font_size = 36
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5c30"]
+shader = ExtResource("6_g0o1p")
+shader_parameter/fire_color = Color(0.5897504, 0.8721882, 0.99999994, 1)
+shader_parameter/fire_power_factor = -0.18
+shader_parameter/fire_intensity = 2.93
+shader_parameter/fire_start = 0.73
+shader_parameter/ball_size = 0.975
+shader_parameter/roughness = 0.655
+shader_parameter/detail = 6
+shader_parameter/scale = 4.345
+shader_parameter/lacunarity = 1.775
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l5euh"]
+shader = ExtResource("14_a1bc3")
+shader_parameter/fill_color = Color(0, 0.70919096, 0.8025145, 1)
+shader_parameter/empty_color = Color(1, 1, 1, 1)
+shader_parameter/fill = -0.5
+shader_parameter/label_height = 64.0
+shader_parameter/wave_height = -1.935
+shader_parameter/wave_size = 0.15
+shader_parameter/wave_speed = 4.0
+shader_parameter/bob_amount = 0.0
+shader_parameter/bob_speed = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_g0o1p"]
+font = ExtResource("15_hdq56")
+font_size = 80
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 25
+shadow_color = Color(0, 0, 0, 0.972549)
+shadow_offset = Vector2(4.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_combobg"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_combofill"]
+bg_color = Color(0.5897504, 0.8721882, 0.99999994, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_spamjump"]
+font = ExtResource("16_hdq56")
+font_size = 33
+outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
 [node name="Player UI" type="Control" unique_id=230833992]
@@ -402,6 +474,97 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "100"
 label_settings = SubResource("LabelSettings_56goy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TrickLabel" type="Label" parent="." unique_id=47768689]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "360 SPIN + 3s AIRTIME"
+label_settings = SubResource("LabelSettings_ggnpw")
+horizontal_alignment = 1
+
+[node name="ComboFire" type="Panel" parent="." unique_id=1858891626]
+material = SubResource("ShaderMaterial_s5c30")
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.88
+anchor_right = 0.45
+anchor_bottom = 0.88
+offset_left = 24.478943
+offset_top = -348.24
+offset_right = 320.383
+offset_bottom = -101.945984
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+scale = Vector2(0.825, 1.112)
+
+[node name="SpinComboLabel" type="Label" parent="." unique_id=2001578491]
+material = SubResource("ShaderMaterial_l5euh")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.88
+anchor_right = 0.45
+anchor_bottom = 0.88
+offset_left = -175.52103
+offset_top = -206.23999
+offset_right = -15.521027
+offset_bottom = -76.23999
+grow_horizontal = 2
+grow_vertical = 2
+text = "8x"
+label_settings = SubResource("LabelSettings_g0o1p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinComboBar" type="ProgressBar" parent="." unique_id=1467302958]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.72
+anchor_right = 0.5
+anchor_bottom = 0.72
+offset_left = -110.0
+offset_top = 7.3499756
+offset_right = 110.0
+offset_bottom = 19.349976
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_combobg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_combofill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="SpamLabel" type="Label" parent="SpinComboBar" unique_id=318840562]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = 4.0
+offset_right = 90.0
+offset_bottom = 32.0
+grow_horizontal = 2
+text = "SPAM JUMP!"
+label_settings = SubResource("LabelSettings_spamjump")
 horizontal_alignment = 1
 vertical_alignment = 1
 

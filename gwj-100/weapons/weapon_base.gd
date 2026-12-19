@@ -28,7 +28,7 @@ var damage:= 0.0
 var damage_rand_ratio := 1.0
 
 @export var crit_chance := 5.0
-
+@export var knockback := 0.0
 @export var weapon_range := 100.0
 @export var magazine_size := 16
 @export var ammo_capacity := 100:
@@ -46,6 +46,13 @@ var damage_rand_ratio := 1.0
 @export var projectile_weapon := false
 @export var bullet : Array[PackedScene]
 @export var infinite_ammo := false
+
+@export_group("Spread Shot")
+@export var spread_shot := false
+@export var pellets := 8
+## how far from the crosshair pellets can go, in degrees
+@export var spread_radius := 5.0
+@export_group("")
 
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 @onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
@@ -91,6 +98,8 @@ func _physics_process(delta: float) -> void:
 		update_trigger(delta)
 		
 func apply_upgrades() -> void:
+	damage = min_damage
+	damage_rand_ratio = max_damage/min_damage
 	var added: Dictionary[StringName, float] = {}
 	var percent: Dictionary[StringName, float] = {}
 	for u in weapon_data.upgrades:
@@ -109,6 +118,9 @@ func apply_upgrades() -> void:
 	on_gun_modified()
 
 func on_gun_modified():
+	if spread_shot:
+		meter_fill_value = meter_fill_value / pellets
+		knockback = knockback / pellets
 	pass
 
 func update_trigger(delta: float) -> void:
@@ -269,24 +281,34 @@ func _get_hit_collision() -> void:
 	var center := get_viewport().get_visible_rect().size / 2.0
 
 	var from := camera.project_ray_origin(center)
-	var to := from + camera.project_ray_normal(center) * weapon_range
+	var aim := camera.project_ray_normal(center)
 
-	var query := PhysicsRayQueryParameters3D.create(from, to)
+	var query := PhysicsRayQueryParameters3D.new()
+	query.from = from
 	query.exclude = [camera.owner.get_rid()] if camera.owner is CollisionObject3D else []
 	query.collision_mask = 0xFFFFFFFF & ~(1 << 4)
 	query.collide_with_areas = true
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	
-	#if hit:
-	#	draw_debug_sphere(hit)
-	#	print("hit ", hit.collider.name, " at ", hit.position)
-	#	print("hit on screen: ", camera.unproject_position(hit.position), " center: ", center)
-	
-	if hit and hit.collider is EnemyHitbox:
-		var enemy: BaseEnemy = hit.collider.enemy
-		if enemy.state_machine.get_active_state().name != "Death":
-			on_hit_enemy(enemy)
-		
+	var space := get_world_3d().direct_space_state
+
+	var shots := pellets if spread_shot else 1
+	var spread := tan(deg_to_rad(spread_radius)) if spread_shot else 0.0
+	# count pellets per enemy so they only take damage once per shot
+	var hits: Dictionary[BaseEnemy, int] = {}
+	for i in shots:
+		var a := randf() * TAU
+		var r := sqrt(randf()) * spread
+		var dir := aim + camera.global_basis.x * cos(a) * r + camera.global_basis.y * sin(a) * r
+		query.to = from + dir.normalized() * weapon_range
+		var hit := space.intersect_ray(query)
+		#if hit:
+		#	draw_debug_sphere(hit)
+		if hit and hit.collider is EnemyHitbox:
+			var enemy: BaseEnemy = hit.collider.enemy
+			hits[enemy] = hits.get(enemy, 0) + 1
+
+	for enemy in hits:
+		on_hit_enemy(enemy, hits[enemy])
+
 
 func get_bullet_scene() -> PackedScene:
 	return bullet[0]
@@ -312,8 +334,14 @@ func draw_debug_sphere(hit: Dictionary) -> void:
 	dot.global_position = hit.position
 	get_tree().create_timer(2.0).timeout.connect(dot.queue_free)
 
-func on_hit_enemy(enemy: BaseEnemy) -> void:
-	var n_damage := floorf(randf_range(damage, damage * damage_rand_ratio))
-	enemy.calculate_damage(n_damage)
-	player.build_meter(meter_fill_value)
-	pass
+func on_hit_enemy(enemy: BaseEnemy, hits: int = 1) -> void:
+	var n_damage := 0.0
+	# one number per pellet, but the damage goes in as one hit
+	for i in hits:
+		var pellet := floorf(randf_range(damage, damage * damage_rand_ratio))
+		n_damage += pellet
+		enemy.spawn_damage_number(pellet)
+	var dir := -get_viewport().get_camera_3d().global_basis.z
+	enemy.apply_knockback(dir * knockback * hits)
+	enemy.calculate_damage(n_damage, false)
+	player.build_meter(meter_fill_value * hits)

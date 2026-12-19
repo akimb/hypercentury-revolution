@@ -31,7 +31,7 @@ func on_gun_modified():
 		pass
 		
 
-func on_hit_enemy(enemy: BaseEnemy) -> void:
-	super(enemy)
+func on_hit_enemy(enemy: BaseEnemy, hits: int = 1) -> void:
+	super(enemy, hits)
 	current_ammo += ammo_on_hit
 	

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://nvd4m3is7sh5"]
+
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_0f7et"]
+[ext_resource type="Resource" uid="uid://dk8jlt4clvump" path="res://weapons/shotgun/Shotgun.tres" id="1_it3ri"]
+[ext_resource type="Texture2D" uid="uid://b5yh85dx5hbcg" path="res://weapons/upgrades/perks/ShotgunSlugs.png" id="2_ctt6r"]
+
+[resource]
+script = ExtResource("1_0f7et")
+for_weapon = ExtResource("1_it3ri")
+title = "Slug Rounds"
+icon = ExtResource("2_ctt6r")
+stat = &"slug_upgrade"
+amount = 1.0
+description = "Swap out your puny buckshot rounds for some heavy hitting slug rounds. Does TONS of damage, but requires you to aim well!"
+price = 400
+metadata/_custom_type_script = "uid://cag25s246uo3t"

@@ -282,7 +282,7 @@ libraries/ = SubResource("AnimationLibrary_vw3jb")
 transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="Label3D" type="Label3D" parent="Label Container" unique_id=892684962]
-billboard = 2
+billboard = 1
 double_sided = false
 render_priority = 10
 text = "1234567890"
