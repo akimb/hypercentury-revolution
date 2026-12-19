@@ -394,7 +394,6 @@ offset_right = -71.0
 offset_bottom = 95.0
 grow_horizontal = 0
 text = "zc"
-label_settings = ExtResource("11_ggnpw")
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -27,7 +27,6 @@ GameManager="*uid://ccwnevjasaxqf"
 Settings="*uid://c7451jwsmba06"
 DebugPanels="*res://addons/debug_panels/debug_panels.tscn"
 Preloader="*uid://cxbbnv4fbax4h"
-MenuLayer="*uid://bhn876iigne0v"
 PauseMenu="*res://ui/screens/pause_menu.tscn"
 
 [display]

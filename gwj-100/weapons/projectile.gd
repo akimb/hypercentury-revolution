@@ -71,11 +71,6 @@ func _on_body_entered(body: Node) -> void:
 	on_object_hit(body)
 	pass
 
-func _on_hitbox_area_entered(area: Area3D) -> void:
-
-	#on_object_hit(area.owner)
-	pass # Replace with function body.
-
 func _on_lifetime_timeout() -> void:
 	if spawn_on_timeout != null:
 		var n_on_timeout := spawn_on_timeout.instantiate() as Node3D

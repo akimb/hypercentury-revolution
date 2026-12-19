@@ -1,0 +1,48 @@
+[gd_scene format=4 uid="uid://chgl6dc140lel"]
+
+[ext_resource type="Texture2D" uid="uid://buvp5sc5cqah3" path="res://assets/props/ammo_ammo.png" id="1_dyydh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbsap"]
+resource_name = "ammo"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_dyydh")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u5j8a"]
+_surfaces = [{
+"aabb": AABB(-0.23446582, -0.17135029, -0.12377383, 0.46893165, 0.34270057, 0.24754766),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "ammo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_huv5h"]
+resource_name = "ammo_Cube_003"
+_surfaces = [{
+"aabb": AABB(-0.23446582, -0.17135029, -0.12377383, 0.46893165, 0.34270057, 0.24754766),
+"attribute_data": PackedByteArray("latN6a3n5L2t503plavkvbEWTenJUhOXyVJN6bEWE5csgFEtlatpaSyAaWmVq1EtsRZNaclSExfJUk1psRYTF/3Wi3+Vq1Et/dZRLZWri3/JUhOXMX5N6clSTekxfhOX"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_lbsap"),
+"name": "ammo",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAP//////////////////AAD/////AAD///////8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAABU1f//AAD//1TV//8AAAAAVNUAAAAA//9U1f////8AAFTVAAD/////VNUAAP//AABU1f///////1TVVNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7//v/9//7//f/+//3//v/9//////////////////////1VVVFVVVVRVVFVUVVVVVFWqqqqqqqqqqqqqqqqqqqqq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_u5j8a")
+
+[node name="Ammo Prop" type="Node3D" unique_id=1484110267]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="ammo" type="MeshInstance3D" parent="." unique_id=935502612]
+mesh = SubResource("ArrayMesh_huv5h")
