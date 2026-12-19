@@ -56,7 +56,7 @@ func owns(w: WeaponData) -> bool:
 func _process(_delta: float) -> void:
 	pass
 
-# debug keys, f2 shop f3 level 1 f4 money
+# debug keys, f5 shop f6 level 1 f7 money f8 enemy
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F5:
@@ -65,3 +65,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_tree().change_scene_to_file("uid://bphoe6pcd33mq")
 		elif event.keycode == KEY_F7:
 			add_money(1000)
+		elif event.keycode == KEY_F8:
+			spawn_enemy_in_front()
+
+func spawn_enemy_in_front():
+	var player = get_tree().get_first_node_in_group("player")
+	if !player:
+		return
+	var forward:Vector3 = -player.global_basis.z
+	forward.y = 0
+	var enemy = load("uid://bqkbgydmpp8kd").instantiate()
+	get_tree().current_scene.add_child(enemy)
+	enemy.global_position = player.global_position + forward.normalized() * 5 + Vector3.UP

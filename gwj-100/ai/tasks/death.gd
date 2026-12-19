@@ -9,6 +9,7 @@ func _enter() -> void:
 	agent.set_collision_mask_value(2, false)
 	agent.set_collision_layer_value(3, false)
 	agent.look_at_modifier_3d.active = false
+	agent.get_node("Hitbox/CollisionShape3D").set_deferred("disabled", true)
 
 func _update(delta: float) -> void:
 	
