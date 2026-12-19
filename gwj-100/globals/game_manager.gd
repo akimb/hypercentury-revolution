@@ -9,13 +9,25 @@ signal on_coins_changed
 @export var upgrades:Array[Upgrade] = []
 @export var perks:Array[Perk] = []
 
-var keep_instantiated_scenes : Array[PackedScene] = []
+@export var keep_instantiated_scenes : Array[PackedScene] = []
+@onready var prespawn_scenes: Node3D = $"Prespawn Scenes"
 
 var total_money := 1000
 var max_health := 100
 var meter := 0.0
 
 var owned: Array[WeaponData] = []
+
+func _ready() -> void:
+	prespawn_instantiated_scenes()
+	owned = starting_weapons.duplicate()
+
+func prespawn_instantiated_scenes() -> void:
+	for child in keep_instantiated_scenes:
+		var b = child.instantiate()
+		print(b.name + " has instantiated successfully.")
+		prespawn_scenes.add_child(b)
+		b.queue_free()
 
 func add_money(amount:int):
 	total_money += amount
@@ -27,9 +39,6 @@ func remove_money(amount:int):
 	total_money = max(0, total_money)
 	on_coins_changed.emit()
 	pass
-
-func _ready() -> void:
-	owned = starting_weapons.duplicate()
 
 # guns are bought once, upgrades and perks stack per gun
 func stacks(item: Buyable, weapon: WeaponData) -> int:

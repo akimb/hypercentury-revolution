@@ -69,7 +69,8 @@ func _physics_process(delta: float) -> void:
 	if not scaling_wall and not is_on_floor():
 		velocity.y += get_gravity().y * delta
 	
-	target_tracker.global_position = player.global_position
+	if player:
+		target_tracker.global_position = player.global_position
 	look_at_player()
 	
 	
