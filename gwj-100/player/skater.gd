@@ -82,6 +82,7 @@ const GRAVITY:float = 9.8
 
 @onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
 @onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
+@onready var spin_camera_holder: Marker3D = $"Spin Camera Holder"
 
 var vert_air:bool = false
 var vert_dir:Vector3 = Vector3.ZERO
@@ -97,6 +98,7 @@ var reset_basis:Basis = Basis.IDENTITY
 var left_perspective : bool = false
 var swap_tween: Tween
 var spin_tween : Tween
+var camera_tween : Tween
 var ui_tween : Tween
 var launch_y:float = 0.0
 var vert_hold:bool = false
@@ -358,7 +360,6 @@ func steer(delta:float, grounded:bool) -> void:
 
 	skateboard_mesh.rotation.z = lean * deg_to_rad(visual_lean_deg)
 
-
 func snap_to_ground(grounded:bool, delta:float) -> void:
 	if !grounded:
 		hover_vel = 0.0
@@ -543,6 +544,8 @@ func handle_front_crash() -> void:
 func start_spin_trick() -> void:
 	if is_spinning_attack || !can_spin || (spin_tween && spin_tween.is_running()):
 		return
+	_animate_camera_shift()
+	weapon_holder.hide()
 	can_spin = false
 	spin_combo_progress = 0.0
 	spin_combo = 1
@@ -557,6 +560,9 @@ func start_spin_trick() -> void:
 	spin_combo_changed.emit(spin_combo, spin_combo_window)
 	#spin_tween = create_tween()
 	#spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_IN_OUT)
+
+func _animate_camera_shift() -> void:
+	main_camera
 
 func pose_spin_attack(delta:float) -> void:
 	var flat:Vector3 = -global_basis.z
@@ -662,6 +668,7 @@ func pound_impact(snap:bool) -> void:
 	ground_normal = Vector3.UP
 	can_spin = false
 	main_camera.shake(min(1.5 + combo * 0.5, 5.0), 0.2 + combo * 0.03)
+	weapon_holder.show()
 	ground_pounded.emit(combo)
 
 #func land_trick() -> void:
@@ -709,3 +716,31 @@ func _on_spin_combo_timer_timeout() -> void:
 
 func animate_max_ammo() -> void:
 	player_ui.animate_scale(player_ui.ammo.max_ammo, 0.2, 0.4, true, Color.GOLD)
+
+func get_player_vision_cone_point(
+	min_range: float, 
+	min_lateral_range: float,
+	max_range: float,
+	max_lateral_range: float
+	) -> Vector3:
+	
+	var random_dir_vector := 0
+	if randi_range(1, 2) % 2 == 0:
+		random_dir_vector = -1
+	else:
+		random_dir_vector = 1
+	
+	var cam_basis := -main_camera.global_basis.z
+	cam_basis.y = 0.0
+	cam_basis = cam_basis.normalized()
+	
+	var min_cone_z := main_camera.global_position + (cam_basis * (min_range + 2.0))
+	var min_cone_x := random_dir_vector * min_lateral_range * main_camera.global_basis.x
+	
+	var max_cone_z := main_camera.global_position + (cam_basis * (max_range + 2.0))
+	var max_cone_x := random_dir_vector * max_lateral_range * main_camera.global_basis.x
+	
+	var actual_distance := (max_cone_z + max_cone_x) - (min_cone_z + min_cone_x)
+	var random_distance := actual_distance * randf_range(0.0, 1.0)
+	
+	return min_cone_z + random_distance
