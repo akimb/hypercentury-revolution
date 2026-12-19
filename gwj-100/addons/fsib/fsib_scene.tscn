@@ -19,7 +19,7 @@
 [ext_resource type="Theme" uid="uid://y5nnl486vvka" path="res://ui/ui_themes/main_menu_theme.tres" id="13_ekrkx"]
 [ext_resource type="PackedScene" uid="uid://nvpf2l41m17c" path="res://vfx/particles/laser_muzzle_flash.tscn" id="14_b08ut"]
 [ext_resource type="Theme" uid="uid://bjb44h3i2lxhl" path="res://ui/ui_themes/shop_theme.tres" id="14_gs28c"]
-[ext_resource type="Material" uid="uid://bk56wao6qt0dc" path="res://enemies/red_cartoon_shader.tres" id="14_wdmob"]
+[ext_resource type="Material" uid="uid://bk56wao6qt0dc" path="res://enemies/blue_cartoon_shader.tres" id="14_wdmob"]
 [ext_resource type="Material" uid="uid://d0slumvytmsd0" path="res://enemies/yellow_cartoon_shader.tres" id="15_m25b6"]
 [ext_resource type="Resource" uid="uid://bodni288of6y" path="res://weapons/rpg/player_rpg_explosion.tres" id="20_rn1fm"]
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="21_o7lg0"]
