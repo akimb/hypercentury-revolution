@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://5uhld3vyr374"]
 
-[ext_resource type="Script" path="res://ui/screens/pause_menu.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://3hiv6mrompbb" path="res://ui/screens/pause_menu.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://8ihj7f170esc" path="res://ui/screens/main_menu_button.tscn" id="2_button"]
 [ext_resource type="FontFile" uid="uid://c4mpx2q7ilxsc" path="res://ui/fonts/08 Underground.ttf" id="3_font"]
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" unique_id=2012206745]
 process_mode = 3
 layer = 100
 script = ExtResource("1_script")
 
-[node name="Menu" type="Control" parent="."]
+[node name="Menu" type="Control" parent="." unique_id=1966790624]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="Menu"]
+[node name="Dim" type="ColorRect" parent="Menu" unique_id=428561170]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,7 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Title" type="Label" parent="Menu"]
+[node name="Title" type="Label" parent="Menu" unique_id=1453316016]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,13 +42,14 @@ grow_vertical = 2
 rotation = -0.109309375
 pivot_offset = Vector2(330, 70)
 theme_override_colors/font_color = Color(1, 0.3882353, 0.5411765, 1)
+theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 107
 text = "paused!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="Control" parent="Menu"]
+[node name="Buttons" type="Control" parent="Menu" unique_id=2021381141]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -59,33 +60,54 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Resume" parent="Menu/Buttons" instance=ExtResource("2_button")]
+[node name="Resume" parent="Menu/Buttons" unique_id=915139248 instance=ExtResource("2_button")]
 layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = -230.0
 offset_top = -110.0
 offset_right = 70.0
 offset_bottom = -22.0
+grow_horizontal = 1
+grow_vertical = 1
 focus_neighbor_top = NodePath("../Main Menu")
 focus_neighbor_bottom = NodePath("../Settings")
 text = "Resume"
 focus_rotation = -10.0
 
-[node name="Settings" parent="Menu/Buttons" instance=ExtResource("2_button")]
+[node name="Settings" parent="Menu/Buttons" unique_id=2063112697 instance=ExtResource("2_button")]
 layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = -170.0
 offset_top = -22.0
 offset_right = 226.0
 offset_bottom = 66.0
+grow_horizontal = 1
+grow_vertical = 1
 focus_neighbor_top = NodePath("../Resume")
 focus_neighbor_bottom = NodePath("../Main Menu")
 text = "Settings"
 
-[node name="Main Menu" parent="Menu/Buttons" instance=ExtResource("2_button")]
+[node name="Main Menu" parent="Menu/Buttons" unique_id=173551318 instance=ExtResource("2_button")]
 layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = -230.0
 offset_top = 66.0
 offset_right = 220.0
 offset_bottom = 154.0
+grow_horizontal = 1
+grow_vertical = 1
 focus_neighbor_top = NodePath("../Settings")
 focus_neighbor_bottom = NodePath("../Resume")
 text = "Main Menu"

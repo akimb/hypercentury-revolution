@@ -23,12 +23,18 @@ var player : Player
 var tween : Tween
 var _blink_timer := 0.0
 
+const AMMO_PROP = preload("uid://chgl6dc140lel")
+const HEALTH_PROP = preload("uid://b6bdsphkpotr5")
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	descriptor.text = PICKUP_TYPE.keys()[pickup_type]
-	if model:
-		item_positioner.add_child(model.instantiate())
 	
+	match pickup_type:
+		PICKUP_TYPE.HEALTH:
+			item_positioner.add_child(HEALTH_PROP.instantiate())
+		PICKUP_TYPE.AMMO:
+			item_positioner.add_child(AMMO_PROP.instantiate())
 	deletion_timer.wait_time = lifetime
 	deletion_timer.one_shot = true
 	deletion_timer.start(lifetime)
