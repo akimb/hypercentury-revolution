@@ -11,4 +11,6 @@ weapon_subtext = "[color=lightgreen]Grants a medium amount of meter.[/color]
 
 Powerful, but smaller range and knocks back anything it touches. Including you."
 icon = ExtResource("1_8po73")
+scene = "uid://cuamw3mvaxnyl"
+price = 300
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

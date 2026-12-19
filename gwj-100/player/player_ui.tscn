@@ -325,7 +325,7 @@ label_settings = SubResource("LabelSettings_8523m")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Coins" unique_id=1242001895]
+[node name="CoinsTotal" type="Label" parent="Coins" unique_id=1242001895]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

@@ -4,6 +4,7 @@ class_name PlayerUI extends Control
 @onready var meter_progressbar: Control = $"Meter Progressbar"
 @onready var coins: Control = $Coins
 @onready var ammo: Control = $Ammo
+@onready var coins_total: Label = $Coins/CoinsTotal
 
 var player : Player
 var tween : Tween
@@ -11,6 +12,13 @@ var tween : Tween
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	player_healthbar._initialize_healthbar(player.player_max_health)
+	GameManager.connect("on_coins_changed", set_coin_text)
+	
+	coins_total.text =str( GameManager.total_money)
+
+func set_coin_text():
+	coins_total.text =str( GameManager.total_money)
+
 
 func validate_full_meter() -> bool:
 	if meter_progressbar.meter_bar.value >= meter_progressbar.meter_bar.max_value:

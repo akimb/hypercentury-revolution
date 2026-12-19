@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_7w5nn"]
 [ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="4_ab8xu"]
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="5_ljrys"]
-[ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="6_8yb8m"]
+[ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://weapons/laser/laser_gun.tscn" id="6_8yb8m"]
 [ext_resource type="PackedScene" uid="uid://ycpwmwyokq75" path="res://levels/shop/shop_ui.tscn" id="8_8yb8m"]
 [ext_resource type="PackedScene" uid="uid://ccit7omj6agry" path="res://pickups/pickup.tscn" id="10_56goy"]
 
@@ -72,21 +72,21 @@ shape = SubResource("BoxShape3D_n8ptj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.50049984, 0)
 mesh = SubResource("BoxMesh_yfwmk")
 
-[node name="Shop Item Spawner" parent="." unique_id=1933569036 instance=ExtResource("1_rkbot")]
+[node name="Spawners" type="Node" parent="." unique_id=1188016254]
+
+[node name="Shop Item Spawner" parent="Spawners" unique_id=1933569036 instance=ExtResource("1_rkbot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.863976, 0)
 display_item = ExtResource("3_7w5nn")
 
-[node name="Shop Item Spawner2" parent="." unique_id=403597725 instance=ExtResource("1_rkbot")]
+[node name="Shop Item Spawner2" parent="Spawners" unique_id=403597725 instance=ExtResource("1_rkbot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.863976, 0)
 display_item = ExtResource("4_ab8xu")
-type = 2
 
-[node name="Shop Item Spawner3" parent="." unique_id=1766037186 instance=ExtResource("1_rkbot")]
+[node name="Shop Item Spawner3" parent="Spawners" unique_id=1766037186 instance=ExtResource("1_rkbot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.863976, 0)
 display_item = ExtResource("5_ljrys")
-type = 2
 
-[node name="Shop Item Spawner4" parent="." unique_id=616492524 instance=ExtResource("1_rkbot")]
+[node name="Shop Item Spawner4" parent="Spawners" unique_id=616492524 instance=ExtResource("1_rkbot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.863976, 0)
 display_item = ExtResource("6_8yb8m")
 
@@ -120,6 +120,7 @@ shadow_enabled = true
 spot_angle = 25.183744
 
 [node name="Shop UI" parent="." unique_id=785943750 instance=ExtResource("8_8yb8m")]
+unique_name_in_owner = true
 
 [node name="Pickup" parent="." unique_id=78055692 instance=ExtResource("10_56goy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, 6)

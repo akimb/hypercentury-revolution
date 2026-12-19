@@ -11,4 +11,6 @@ weapon_subtext = "[color=orange]Increases damage and meter over time. Weapon ran
 
 [color=red]Consumes 2 ammo per shot.[/color]"
 icon = ExtResource("1_8dpdy")
+scene = "uid://ddypaublhn4m8"
+price = 350
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

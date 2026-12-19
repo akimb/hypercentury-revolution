@@ -1,12 +1,67 @@
 extends Node3D
 @onready var shop_ui: Control = $"Shop UI"
+@onready var spawners: Node = $Spawners
 
-var shop_weapons = GameManager.unowned()
+const SHOP_SIZE := 4
+
+var offers: Array[Dictionary] = []
+var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	shop_ui.hide()
-	pass
+	roll_shop()
 
+func roll_shop() -> void:
+	var guns: Array[Dictionary] = []
+	var upgrades: Array[Dictionary] = []
+	var perks: Array[Dictionary] = []
 
-func _process(_delta: float) -> void:
-	pass
+	for w in GameManager.unowned():
+		guns.append({"item": w, "weapon": w, "weight": 1.0})
+
+	for w in GameManager.owned:
+		for u in GameManager.upgrades + GameManager.perks:
+			if u is Perk and u.for_weapon != w:
+				continue
+			var stacks := w.stacks(u)
+			if stacks >= u.max_stacks:
+				continue
+			var offer := {"item": u, "weapon": w, "weight": 1.0 / (1.0 + 0.5 * log(1.0 + stacks))}
+			if u is Perk:
+				perks.append(offer)
+			else:
+				upgrades.append(offer)
+
+	offers.clear()
+	for pool in [guns, upgrades, perks]:
+		if not pool.is_empty():
+			offers.append(pick(pool))
+	var everything := guns + upgrades + perks
+	while offers.size() < SHOP_SIZE and not everything.is_empty():
+		offers.append(pick(everything))
+		
+	var all_spawners = spawners.get_children()
+	for i in all_spawners.size():
+		if i < offers.size():
+			all_spawners[i].offer = offers[i].item
+			all_spawners[i].weapon = offers[i].weapon
+			all_spawners[i].set_display()
+
+func pick(pool: Array) -> Dictionary:
+	var weights := PackedFloat32Array(pool.map(func(o: Dictionary) -> float: return o.weight))
+	return pool.pop_at(rng.rand_weighted(weights))
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		
+		var current_spawner:ShopItemSpawner = shop_ui.current_spawner
+		if current_spawner:
+			
+			if GameManager.total_money >= current_spawner.offer.price:
+				print("Bought ", current_spawner.offer, " for ", current_spawner.weapon)
+				GameManager.remove_money(current_spawner.offer.price)
+				GameManager.purchased_buyable(current_spawner.offer, current_spawner.weapon)
+				current_spawner.buy()
+			else:
+				print ("money: ", GameManager.total_money, " less than price: ", current_spawner.offer.price)
+		pass

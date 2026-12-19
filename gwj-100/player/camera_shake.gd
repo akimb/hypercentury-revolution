@@ -12,8 +12,8 @@ func shake(max_rot_deg : float = 2.0, duration : float = 0.25) -> void:
 	var start_rotation := rotation
 	
 	while time_left > 0:
-		var offset_x = randf_range(-max_rot, max_rot)
-		var offset_y = randf_range(-max_rot, max_rot)
+		var offset_x := randf_range(-max_rot, max_rot)
+		var offset_y := randf_range(-max_rot, max_rot)
 		
 		rotation.x = start_rotation.x + offset_x
 		rotation.y = start_rotation.y + offset_y

@@ -12,17 +12,22 @@
 [ext_resource type="PackedScene" uid="uid://8br47a8rtfii" path="res://vfx/particles/seismic_impact.tscn" id="9_seismic"]
 [ext_resource type="PackedScene" uid="uid://bpkh3oweht4dx" path="res://weapons/rpg/rpg.tscn" id="11_tgaqg"]
 [ext_resource type="Texture2D" uid="uid://oi7msc6fi1ba" path="res://ui/crosshairs/crosshair029.png" id="12_tdpj1"]
-[ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://vfx/particles/laser_gun.tscn" id="17_ylms7"]
+[ext_resource type="PackedScene" uid="uid://ddypaublhn4m8" path="res://weapons/laser/laser_gun.tscn" id="17_ylms7"]
 [ext_resource type="AudioStream" uid="uid://dhuaell5qxvsb" path="res://sounds/sfx/combo.ogg" id="19_gsljx"]
 
 [sub_resource type="Resource" id="Resource_dchvb"]
 script = ExtResource("3_ylms7")
 hit_mask = 5
-min_damage = 10.0
-max_damage = 500.0
+damage_bullet_ratio = 1.0
 radius = 10.0
 explosion_scene = ExtResource("9_seismic")
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
+emission_enabled = true
+emission = Color(0, 0.8666667, 1, 1)
+emission_energy_multiplier = 4.0
+rim_enabled = true
 
 [sub_resource type="Curve" id="Curve_cetff"]
 _data = [Vector2(0, 0.62500006), 0.0, 0.0, 0, 0, Vector2(0.31034482, 0.5588236), 0.0, 0.0, 0, 0, Vector2(0.5488506, 0.4338236), 0.0, 0.0, 0, 0, Vector2(0.77586204, 0.24264711), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
@@ -30,12 +35,6 @@ point_count = 5
 
 [sub_resource type="Gradient" id="Gradient_dchvb"]
 colors = PackedColorArray(1, 1, 1, 1, 6.738305e-07, 0.7806314, 0.7812023, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
-emission_enabled = true
-emission = Color(0, 0.8666667, 1, 1)
-emission_energy_multiplier = 4.0
-rim_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
 size = Vector3(0.30055237, 0.034942627, 1.0020142)
@@ -81,16 +80,16 @@ pound_explosion_data = SubResource("Resource_dchvb")
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
+
 [node name="Trail3D" type="Trail3D" parent="skateboard" unique_id=785755302]
 transform = Transform3D(0.83333313, 0, 0, 0, 0.83333313, 0, 0, 0, 0.83333313, 0, 0.02049061, 0.5162631)
-custom_aabb = AABB(-0.28, -0.28000984, -0.28, 0.56, 0.56000984, 0.56)
+custom_aabb = AABB(-0.28, -0.28, -0.28, 0.56, 0.56, 0.56)
 width = 0.28
 width_curve = SubResource("Curve_cetff")
 color = Color(1.5302858, 1.5302858, 1.5302858, 1)
 color_gradient = SubResource("Gradient_dchvb")
-
-[node name="hoverboard" parent="skateboard" index="1" unique_id=1061008156]
-surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0.0019251406, 0.48)

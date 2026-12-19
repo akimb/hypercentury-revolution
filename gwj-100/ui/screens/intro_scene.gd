@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCREEN = preload("uid://bkj2d523r3wva")
+const GAME_SCREEN := preload("uid://bkj2d523r3wva")
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 
 func _ready() -> void:

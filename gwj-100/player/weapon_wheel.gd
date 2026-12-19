@@ -5,7 +5,7 @@ extends Control
 @onready var stack_bottom := stack.offset_bottom
 @onready var gap := stack.get_theme_constant("separation")
 
-const WEAPON_SLOT = preload("res://ui/weapon_wheel/weapon_slot.tscn")
+const WEAPON_SLOT := preload("res://ui/weapon_wheel/weapon_slot.tscn")
 
 var weapon_holder: Node
 var weapons: Array[WeaponBase] = []
@@ -33,7 +33,7 @@ func _rebuild() -> void:
 	shown = mini(weapons.size(), 3)
 
 	# one extra slot above and below so guns can slide in and out
-	var slot_count = shown + 2 if shown > 0 else 0
+	var slot_count := shown + 2 if shown > 0 else 0
 	while slots.size() < slot_count:
 		var slot: WeaponSlot = WEAPON_SLOT.instantiate()
 		stack.add_child(slot)

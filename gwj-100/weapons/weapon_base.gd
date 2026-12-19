@@ -2,6 +2,7 @@ class_name WeaponBase extends Node3D
 
 signal ammo_changed
 
+
 enum WEAPON_TYPE {
 	SEMI_AUTO,
 	FULL_AUTO,
@@ -22,6 +23,10 @@ enum WEAPON_TYPE {
 @export var meter_fill_value := 1.0
 @export var min_damage := 8.0
 @export var max_damage := 14.0
+
+var damage:= 0.0
+var damage_rand_ratio := 1.0
+
 @export var crit_chance := 5.0
 
 @export var weapon_range := 100.0
@@ -42,8 +47,6 @@ enum WEAPON_TYPE {
 @export var bullet : Array[PackedScene]
 @export var infinite_ammo := false
 
-var upgrades:Array[Upgrade] = []
-
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 @onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
 @onready var charge_ready_particle: MeshInstance3D = $"Charge Ready Particle"
@@ -58,6 +61,8 @@ var trigger_locked := false
 var player : Player
 var max_ammo_capacity := 0
 
+var base_stats: Dictionary[StringName, Variant] = {}
+
 
 var current_ammo: int = magazine_size:
 	set(value):
@@ -65,11 +70,18 @@ var current_ammo: int = magazine_size:
 		ammo_changed.emit()
 
 func _ready() -> void:
+	
+	damage = min_damage
+	damage_rand_ratio = max_damage/min_damage
+	
 	cooldown_timer.one_shot = true
 	player = get_tree().get_first_node_in_group("player")
 	current_ammo = magazine_size
 	max_ammo_capacity = ammo_capacity
 	charge_ready_particle.hide()
+	
+	GameManager.upgrades_changed.connect(apply_upgrades)
+	apply_upgrades()
 
 func _physics_process(delta: float) -> void:
 	if trigger_locked:
@@ -78,6 +90,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		update_trigger(delta)
 		
+func apply_upgrades() -> void:
+	var added: Dictionary[StringName, float] = {}
+	var percent: Dictionary[StringName, float] = {}
+	for u in weapon_data.upgrades:
+		if u.stat not in self:
+			continue
+		if u.percent:
+			percent[u.stat] = percent.get(u.stat, 0.0) + u.amount
+		else:
+			added[u.stat] = added.get(u.stat, 0.0) + u.amount
+
+	for stat in added.keys() + percent.keys():
+		if stat not in base_stats:
+			base_stats[stat] = get(stat)
+		var value: float = (base_stats[stat] + added.get(stat, 0.0)) * (1.0 + percent.get(stat, 0.0))
+		set(stat, type_convert(value, typeof(base_stats[stat])))
 
 func update_trigger(delta: float) -> void:
 	match weapon_type:
@@ -252,10 +280,9 @@ func _get_hit_collision() -> void:
 	
 	if hit and hit.collider is EnemyHitbox:
 		var enemy: BaseEnemy = hit.collider.enemy
-		var damage := floorf(randf_range(min_damage, max_damage))
-		enemy.calculate_damage(damage)
 		if enemy.state_machine.get_active_state().name != "Death":
-			player.build_meter(meter_fill_value)
+			on_hit_enemy(enemy)
+		
 
 func get_bullet_scene() -> PackedScene:
 	return bullet[0]
@@ -280,3 +307,9 @@ func draw_debug_sphere(hit: Dictionary) -> void:
 	add_child(dot)
 	dot.global_position = hit.position
 	get_tree().create_timer(2.0).timeout.connect(dot.queue_free)
+
+func on_hit_enemy(enemy: BaseEnemy) -> void:
+	var n_damage := floorf(randf_range(damage, damage * damage_rand_ratio))
+	enemy.calculate_damage(n_damage)
+	player.build_meter(meter_fill_value)
+	pass

@@ -34,7 +34,7 @@ var scaling_wall := false
 var player_in_range := false
 
 var previous_state : LimboState
-const DAMAGE_NUMBER = preload("uid://c830anl422bor")
+const DAMAGE_NUMBER := preload("uid://c830anl422bor")
 var no_turning_states : Array[LimboState]
 var current_health : float = max_health:
 	set(value):
@@ -121,7 +121,7 @@ static func _get_damage_number() -> DamageNumber:
 			return pooled
  	
 	var number := DAMAGE_NUMBER.instantiate() as DamageNumber
-	number.tree_exiting.connect(func(): _damage_number_pool.append(number))
+	number.tree_exiting.connect(func() -> void: _damage_number_pool.append(number))
 	return number
 
 

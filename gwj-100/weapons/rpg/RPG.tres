@@ -14,4 +14,6 @@ weapon_subtext = "[color=red]Grants no meter.[/color]
 
 Extremely powerful, limited ammo capacity. Unlimited range, but projectiles are affected by gravity. Large knockback power."
 icon = ExtResource("1_a1xpg")
+scene = "uid://bpkh3oweht4dx"
+price = 400
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

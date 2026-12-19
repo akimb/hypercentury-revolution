@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://erqaahcvlr8k"]
+
+[ext_resource type="Resource" uid="uid://b1mlxf0k8c6pl" path="res://weapons/pistol/Pistol.tres" id="1_nb3rg"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_rke10"]
+[ext_resource type="Texture2D" uid="uid://dsaoc02pky52i" path="res://weapons/upgrades/perks/RegeneratingMag.png" id="2_ijlm0"]
+
+[resource]
+script = ExtResource("1_rke10")
+for_weapon = ExtResource("1_nb3rg")
+title = "REG-MAGZ Nanobots"
+icon = ExtResource("2_ijlm0")
+stat = &"ammo_on_hit"
+amount = 1.0
+description = "Developed for soldiers, this nanobot technology rewards proper aim control by automatically reloading a bullet into your magazine on a successful hit! Blast away, but be accurate!"
+price = 300
+price_increase = 50
+max_stacks = 3
+metadata/_custom_type_script = "uid://cag25s246uo3t"

@@ -11,4 +11,5 @@ weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
 Medium range.
 Infinite ammo. Blast away!"
 icon = ExtResource("1_g0gwm")
+scene = "uid://brfdsaqnwxcr7"
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

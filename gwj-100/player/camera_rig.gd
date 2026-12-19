@@ -24,7 +24,7 @@ var pivot := Vector3.ZERO
 var heading := 0.0
 var shoulder := 0.0
 var left_perspective := false
-var aiming := true
+var aiming := false
 var tween : Tween
  
  

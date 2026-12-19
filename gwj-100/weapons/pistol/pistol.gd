@@ -1,5 +1,7 @@
 class_name Pistol extends WeaponBase
 
+var ammo_on_hit := 0
+
 func _ready() -> void:
 	super()
 
@@ -19,3 +21,8 @@ func _animate_reload() -> void:
 	SoundBus.twirl.pitch_scale = 1.0
 	SoundBus.twirl.play()
 	await tween.finished
+
+func on_hit_enemy(enemy: BaseEnemy) -> void:
+	super(enemy)
+	current_ammo += ammo_on_hit
+	

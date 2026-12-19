@@ -23,7 +23,6 @@ animations = [{
 
 [node name="Shop Item Spawner" type="Marker3D" unique_id=1933569036]
 script = ExtResource("1_0xvj7")
-type = 1
 
 [node name="Debug Sphere" type="CSGSphere3D" parent="." unique_id=363079737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -64,12 +63,17 @@ font_size = 38
 [node name="ItemAnchor" type="Node3D" parent="." unique_id=1915137004]
 
 [node name="BadgeAnchor" type="Node3D" parent="ItemAnchor" unique_id=1901921638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.335, 1.132, 0.3714357)
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="ItemAnchor/BadgeAnchor" unique_id=1237512150]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.33474696, 1.1316191, 0)
+[node name="AnimatedBadge" type="AnimatedSprite3D" parent="ItemAnchor/BadgeAnchor" unique_id=1237512150]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+visible = false
 billboard = 2
-no_depth_test = true
 sprite_frames = SubResource("SpriteFrames_jksb7")
+
+[node name="Badge" type="Sprite3D" parent="ItemAnchor/BadgeAnchor" unique_id=683168245]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+billboard = 2
 
 [connection signal="body_entered" from="Descriptor Area" to="." method="_on_descriptor_area_body_entered"]
 [connection signal="body_exited" from="Descriptor Area" to="." method="_on_descriptor_area_body_exited"]

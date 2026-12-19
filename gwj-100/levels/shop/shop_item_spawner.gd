@@ -3,11 +3,13 @@ class_name ShopItemSpawner extends Marker3D
 @export var display_item : PackedScene
 @export var show_debug : bool = false
 @onready var debug_sphere: CSGSphere3D = $"Debug Sphere"
-@onready var shop_ui: Control = $"../Shop UI"
 @onready var item_name: Label3D = $ItemName
 @onready var item_anchor: Node3D = $ItemAnchor
 @onready var badge_anchor: Node3D = $ItemAnchor/BadgeAnchor
 @onready var item_type: Label3D = $ItemType
+@onready var shop_ui: Control = %"Shop UI"
+@onready var animated_badge: AnimatedSprite3D = $ItemAnchor/BadgeAnchor/AnimatedBadge
+@onready var badge: Sprite3D = $ItemAnchor/BadgeAnchor/Badge
 
 var player : Player
 var bob_height := 0.1
@@ -17,13 +19,13 @@ var start_y := 0.0
 var time := 0.0
 
 var amount_shot := 0
-var descriptor : Control
+
 var d : Node3D
 var display_mesh : Node3D
 
-@export var type:Type
+var offer:Buyable
+var weapon:WeaponData
 
-enum Type{PERK,NEW,MOD}
 
 func _ready() -> void:
 	badge_anchor.position.y -= debug_sphere.position.y
@@ -37,7 +39,6 @@ func _ready() -> void:
 	
 	player = get_tree().get_first_node_in_group("player")
 
-	descriptor = shop_ui
 
 func _process(delta: float) -> void:
 	_turn_item(delta)
@@ -49,46 +50,62 @@ func _turn_item(delta: float) -> void:
 		item_anchor.position.y = start_y + sin(time * bob_speed) * bob_height
 
 func set_display() -> void:
-	if not display_item:
+	
+	if display_mesh:
+		display_mesh.queue_free()
+	if not weapon:
+		self.hide()
 		return
-	
-	
-	d = display_item.instantiate()
-	
-	if d is WeaponBase and d.weapon_mesh:
-		display_mesh = d.weapon_mesh.duplicate() as Node3D
-	else:
-		display_mesh = d
-	
+	show()
+
+	d = load(weapon.scene).instantiate()
+	display_mesh = d.weapon_mesh.duplicate() if d.weapon_mesh else d
 	display_mesh.show()
-	if d is WeaponBase:
-		item_name.text = d.weapon_data.weapon_name
-
 	item_anchor.add_child(display_mesh)
+	item_name.text = weapon.weapon_name
 
-	if type == Type.NEW:
-		$ItemAnchor/BadgeAnchor.visible = false
-		pass
-	elif type == Type.MOD:
-		item_name.text = "Meter Gain Upgrade"
-		item_type.text = d.weapon_data.weapon_name + " Mod"
-		item_type.modulate = Color.LAWN_GREEN
+	if offer is WeaponData:
+		badge_anchor.visible = false
+		item_type.modulate = Color("#4DD0FF")
+	elif offer is Perk:
+		animated_badge.hide()
+		badge.show()
+		badge.scale = Vector3.ONE * 40.0 /offer.icon.get_size().x
+		badge.texture = offer.icon
+		item_name.text = offer.title
+		item_type.text = weapon.weapon_name + " Perk"
+		item_type.modulate = Color("#7CFF6B")
+	elif offer is Upgrade:
+		badge.scale = Vector3.ONE * 40.0 / offer.icon.get_size().x
+		animated_badge.hide()
+		badge.show()
+		badge.texture = offer.icon
+		if offer.stat == &"meter_fill_value":
+			animated_badge.show()
+			badge.hide()
+			pass
+		item_name.text = offer.title
+		item_type.text = weapon.weapon_name + " Mod"
+		item_type.modulate = Color("#FF5AD9")
 
 func show_item_description() -> void:
-	descriptor.show()
 	if d is WeaponBase:
-		descriptor.item_name.text = d.weapon_data.weapon_name
-		descriptor.item_description.text = d.weapon_data.weapon_description
-		descriptor.item_firing_type.text = d.get_weapon_type_name()
-		descriptor.item_subtext.text = d.weapon_data.weapon_subtext
+		shop_ui.current_spawner = self
+		shop_ui.show()
+		shop_ui.item_name.text = d.weapon_data.weapon_name
+		shop_ui.item_description.text = d.weapon_data.weapon_description
+		shop_ui.item_firing_type.text = d.get_weapon_type_name()
+		shop_ui.item_subtext.text = d.weapon_data.weapon_subtext
+
+func buy():
+	hide_item_description()
 
 func hide_item_description() -> void:
-	descriptor.hide()
+	shop_ui.current_spawner = null
+	shop_ui.hide()
 
 func _on_descriptor_area_body_entered(body: Node3D) -> void:
-	print(body)
 	if body is Player:
-		print("HI")
 		show_item_description()
 
 

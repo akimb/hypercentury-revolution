@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://n4egyxwi4co2"]
+
+[ext_resource type="Texture2D" uid="uid://bbriyxgmvvt8n" path="res://weapons/upgrades/meter.png" id="1_k2roj"]
+[ext_resource type="Script" uid="uid://ptmogfk63kui" path="res://weapons/upgrades/Upgrade.gd" id="1_yf45p"]
+
+[resource]
+script = ExtResource("1_yf45p")
+title = "Meter Gain Boost"
+icon = ExtResource("1_k2roj")
+stat = &"meter_fill_value"
+amount = 0.5
+description = "Adds 0.5 Meter gain on hit!"
+price = 125
+price_increase = 50
+max_stacks = 5
+metadata/_custom_type_script = "uid://ptmogfk63kui"

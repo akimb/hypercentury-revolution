@@ -1,61 +1,63 @@
-class_name Player extends CharacterBody3D
+extends CharacterBody3D
+class_name Player
 
-signal current_velocity
-signal ground_pounded(combo: int)
-const GRAVITY := 9.8
+signal current_velocity(speed:float)
+signal ground_pounded(combo:int)
+const GRAVITY:float = 9.8
 @onready var spin_combo_sound: AudioStreamPlayer3D = $SpinComboSound
 @onready var player_ui: Control = $"CameraRig/SpringArm3D/Main Camera/Player UI"
 
-@export var player_max_health := 100.0
+@export var player_max_health:float = 100.0
 
 @export var skateboard_mesh: Node3D
 @export var ray_correctors: Array[RayCast3D] = []
 
-@export var jump_velocity := 5.0
-@export var maximum_air_time := 0.25
-@export var lean_speed := 6.0
-@export var turn_rate_slow := 2.5
-@export var turn_rate_fast := 1.0
-@export var top_speed := 15.0
-@export var decelerate_speed := 25.0
-@export var bump_speed := 5.0
-@export var grip := 10.0
-@export var visual_lean_deg := 20.0
+@export var jump_velocity:float = 5.0
+@export var maximum_air_time:float = 0.25
+@export var lean_speed:float = 6.0
+@export var turn_rate_slow:float = 2.5
+@export var turn_rate_fast:float = 1.0
+@export var top_speed:float = 15.0
+@export var decelerate_speed:float = 25.0
+@export var bump_speed:float = 5.0
+@export var grip:float = 10.0
+@export var min_uphill_accel:float = 1.5
+@export var visual_lean_deg:float = 20.0
 
-@export var vert_pull := 0 
+@export var vert_pull:int = 0
 
-@export var ride_height := 0.1 
+@export var ride_height:float = 0.1
 
 @export_group("Hover")
-@export var hover_stiffness := 300.0
-@export var hover_damping := 18.0
-@export_range(0.0, 2.0) var hover_landing_impact := 0.3
-@export var hover_min_height := 0.03
-@export var hover_bob_amount := 0.008
-@export var hover_bob_speed := 1.2
+@export var hover_stiffness:float = 300.0
+@export var hover_damping:float = 18.0
+@export_range(0.0, 2.0) var hover_landing_impact:float = 0.3
+@export var hover_min_height:float = 0.03
+@export var hover_bob_amount:float = 0.008
+@export var hover_bob_speed:float = 1.2
 @export_group("")
 
-@export var stick_angle_slow := 35.0
-@export var stick_angle_fast := 8.0
+@export var stick_angle_slow:float = 35.0
+@export var stick_angle_fast:float = 8.0
 
 @export_group("Landing Assist")
-@export var landing_lookahead := 1.0
-@export var landing_steps := 10
-@export var land_align_time := 0.45
-@export var land_align_buffer := 0.05
-@export var air_level_speed := 1.5
-@export_range(0.0, 1.0) var land_min_up_dot := 0.25
-@export_flags_3d_physics var landing_mask := 1
-@export_range(45.0, 90.0) var vert_angle_deg := 85.0
-@export_range(-1.0, 1.0) var crash_min_up_dot := 0.5
-@export var vert_release_drop := 0.1
-@export_range(0.0, 1.0) var vert_exit_min_up := 0.7
+@export var landing_lookahead:float = 1.0
+@export var landing_steps:int = 10
+@export var land_align_time:float = 0.45
+@export var land_align_buffer:float = 0.05
+@export var air_level_speed:float = 1.5
+@export_range(0.0, 1.0) var land_min_up_dot:float = 0.25
+@export_flags_3d_physics var landing_mask:int = 1
+@export_range(45.0, 90.0) var vert_angle_deg:float = 85.0
+@export_range(-1.0, 1.0) var crash_min_up_dot:float = 0.5
+@export var vert_release_drop:float = 0.1
+@export_range(0.0, 1.0) var vert_exit_min_up:float = 0.7
 @export_group("")
 
 @onready var rays: Array[RayCast3D] = [
-	$RayCastBack, 
-	$RayCastFront, 
-	$RayCastBack2, 
+	$RayCastBack,
+	$RayCastFront,
+	$RayCastBack2,
 	$RayCastFront2
 ]
 @onready var forward_corrector: RayCast3D = $ForwardCorrector
@@ -67,112 +69,100 @@ const GRAVITY := 9.8
 @onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
 @onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
 
-var vert_air := false
-var vert_dir := Vector3.ZERO      
-var lean := 0.0
-var ground_normal := Vector3.UP
-var was_grounded = true
-var last_steep_normal := Vector3.ZERO
-var steep_timer := 0.0
+var vert_air:bool = false
+var vert_dir:Vector3 = Vector3.ZERO
+var lean:float = 0.0
+var ground_normal:Vector3 = Vector3.UP
+var was_grounded:bool = true
+var last_steep_normal:Vector3 = Vector3.ZERO
+var steep_timer:float = 0.0
 var not_all_rays_colliding : bool = false
-var last_raw_normal := Vector3.UP
-var jump_timer := 0.0
-var reset_basis = Basis.IDENTITY
-var mouse_vis_toggle := false
+var last_raw_normal:Vector3 = Vector3.UP
+var jump_timer:float = 0.0
+var reset_basis:Basis = Basis.IDENTITY
 var left_perspective : bool = false
 var swap_tween: Tween
 var spin_tween : Tween
 var ui_tween : Tween
-var launch_y := 0.0
-var vert_hold := false
-var hover_vel := 0.0
-var hover_time := 0.0
-var _landing_query: PhysicsRayQueryParameters3D
+var launch_y:float = 0.0
+var vert_hold:bool = false
+var hover_vel:float = 0.0
+var hover_time:float = 0.0
+var landing_query:PhysicsRayQueryParameters3D
 enum SpinState { NONE, SPINNING, POUNDING }
-var spin_state := SpinState.NONE
-var is_spinning_attack: bool:
+var spin_state:SpinState = SpinState.NONE
+var is_spinning_attack:bool:
 	get: return spin_state != SpinState.NONE
-var can_spin := true
-var pre_spin_velocity := Vector3.ZERO
-var spin_drift := Vector3.ZERO
-var spin_combo := 1
-var spin_combo_progress := 0.0
-var _spin_angle := 0.0
+var can_spin:bool = true
+var pre_spin_velocity:Vector3 = Vector3.ZERO
+var spin_drift:Vector3 = Vector3.ZERO
+var spin_combo:int = 1
+var spin_combo_progress:float = 0.0
+var spin_angle:float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	health_bar.value = 0.0
 	meter_bar.value = 0.0
-	
+
 	player_ui.show()
-	
-	_landing_query = PhysicsRayQueryParameters3D.new()
-	_landing_query.exclude = [get_rid()]
+
+	landing_query = PhysicsRayQueryParameters3D.new()
+	landing_query.exclude = [get_rid()]
 	$SpinComboTimer.one_shot = true
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		mouse_vis_toggle = !mouse_vis_toggle
-		
-		if mouse_vis_toggle:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-func _physics_process(delta):
+func _physics_process(delta:float) -> void:
 	current_velocity.emit(velocity.length())
-	_update_board_pitch(delta)
+	animate_board_spin(delta)
 
-	# no trail when riding backwards or it drags through the board, air spins are fine
-	booster_trail.emitting = not is_grounded or velocity.dot(-global_basis.z) > 0.5
-	if not is_spinning_attack and reset_orientation():
+	booster_trail.emitting = !is_grounded || velocity.dot(-global_basis.z) > 0.5
+	if !is_spinning_attack && reset_orientation():
 		return
-	
+
 	handle_front_crash()
-	
-	var sum := Vector3.ZERO
-	var hits := 0
-	var vert_launching := steep_timer > 0.0 and velocity.y > 0.0
-	
+
+	var sum:Vector3 = Vector3.ZERO
+	var hits:int = 0
+	var vert_launching:bool = steep_timer > 0.0 && velocity.y > 0.0
+
 	not_all_rays_colliding = false
 	for ray in rays:
 		if ray.is_colliding():
-			var n := ray.get_collision_normal()
-			if (vert_launching or _vert_holding()) and n.y > 0.5:
+			var n:Vector3 = ray.get_collision_normal()
+			if (vert_launching || vert_holding()) && n.y > 0.5:
 				continue
 			if n.dot(global_basis.y) > 0.4:
-				var weight = 1.0 / maxf(_ray_height(ray), 0.05)
+				var weight:float = 1.0 / max(ray_height(ray), 0.05)
 				sum += n * weight
 				hits += 1
 		else:
 			not_all_rays_colliding = true
-				
-	var forward := -global_basis.z
+
+	var forward:Vector3 = -global_basis.z
 	jump_timer -= delta
 	steep_timer -= delta
-	
-	var grounded = hits > 0 and jump_timer <= 0.0
+
+	var grounded:bool = hits > 0 && jump_timer <= 0.0
 
 	if grounded:
-		var speed := velocity.length()
+		var speed:float = velocity.length()
 		if speed > 1.0:
-			var away := velocity.dot(sum.normalized()) / speed
-			var max_bend := 3.0
+			var away:float = velocity.dot(sum.normalized()) / speed
+			var max_bend:float = 3.0
 			if was_grounded:
-				var speed_t := clampf(speed / top_speed, 0.0, 1.0)
-				max_bend = lerpf(stick_angle_slow, stick_angle_fast, speed_t)
+				max_bend = lerp(stick_angle_slow, stick_angle_fast, clamp(speed / top_speed, 0.0, 1.0))
 			if away > sin(deg_to_rad(max_bend)):
 				grounded = false
 
 	if is_spinning_attack:
-		_process_spin_attack(delta, grounded)
+		process_spin_attack(delta, grounded)
 		return
 
 	if grounded:
-		var just_landed: bool = not was_grounded
+		var just_landed:bool = !was_grounded
 		was_grounded = true
 		can_spin = true
-		var target := sum.normalized()
+		var target:Vector3 = sum.normalized()
 		last_raw_normal = target
 		if target.y < cos(deg_to_rad(vert_angle_deg)):
 			last_steep_normal = target
@@ -181,7 +171,7 @@ func _physics_process(delta):
 			ground_normal = target
 			hover_vel = velocity.dot(ground_normal) * hover_landing_impact
 		else:
-			ground_normal = ground_normal.lerp(target, 1.0 - exp(-15.0 * delta)).normalized()
+			ground_normal = ground_normal.lerp(target, delta * 15.0).normalized()
 		forward = (forward - ground_normal * forward.dot(ground_normal)).normalized()
 		global_basis = Basis.looking_at(forward, ground_normal)
 		vert_air = false
@@ -190,159 +180,161 @@ func _physics_process(delta):
 
 	elif was_grounded:
 		was_grounded = false
-		if steep_timer > 0.0 and velocity.y > 0.0:
+		if steep_timer > 0.0 && velocity.y > 0.0:
 			vert_air = true
 			vert_dir = Vector3(last_steep_normal.x, 0.0, last_steep_normal.z).normalized()
 			global_position += vert_dir * 0.01
 		vert_hold = vert_air
-	
+
 	if vert_air:
 		velocity -= vert_dir * velocity.dot(vert_dir)
-	
+
 	if grounded:
 		if Input.is_action_pressed("forward"):
 			velocity += forward * delta * 3.0
 		if Input.is_action_pressed("backward"):
 			velocity -= forward * delta * 3.0
-	
+
 	if Input.is_action_just_pressed("jump"):
 		if grounded:
-			velocity.y = maxf(velocity.y, 0.0) + jump_velocity
+			velocity.y = max(velocity.y, 0.0) + jump_velocity
 			grounded = false
 			jump_timer = maximum_air_time
 		else:
 			determine_hypercombo()
-	
-	if not grounded:
+
+	if !grounded:
 		velocity.y -= GRAVITY * delta
 	else:
 		velocity -= last_raw_normal * velocity.dot(last_raw_normal)
 
-		var g := Vector3.DOWN * GRAVITY
-		velocity += (g - last_raw_normal * g.dot(last_raw_normal)) * delta
-	
+		var g:Vector3 = Vector3.DOWN * GRAVITY
+		var slope_pull:Vector3 = g - last_raw_normal * g.dot(last_raw_normal)
+		velocity += slope_pull * delta
 
-	
+		if Input.is_action_pressed("forward") && last_raw_normal.y > 0.75:
+			var accel:float = 3.0 + slope_pull.dot(forward)
+			if accel < min_uphill_accel:
+				velocity += forward * (min_uphill_accel - accel) * delta
+
+
+
 	is_grounded = grounded
 	steer(delta, grounded)
-	if not grounded and not is_spinning_attack:
+	if !grounded && !is_spinning_attack:
 		align_for_landing(delta)
 
 	move_and_slide()
 	snap_to_ground(grounded, delta)
-	
+
 	velocity *= 1.0 - 0.1 * delta
 
 @export_group("Air Spin")
-@export var air_spin_speed_deg := 360.0
-@export var air_spin_up_time := 0.05
-@export var air_spin_stop_time := 0.04
+@export var air_spin_speed_deg:float = 360.0
+@export var air_spin_up_time:float = 0.05
+@export var air_spin_stop_time:float = 0.04
 @export_group("Skid")
-@export var skid_angle_deg := 25.0
-@export var skid_friction := 18.0
+@export var skid_angle_deg:float = 25.0
+@export var skid_friction:float = 18.0
 @export_group("Handbrake")
-@export var handbrake_turn_mult := 2.2
-@export_range(0.0, 1.0) var handbrake_follow := 0.6
-@export var handbrake_grip := 3.0
+@export var handbrake_turn_mult:float = 2.2
+@export_range(0.0, 1.0) var handbrake_follow:float = 0.6
+@export var handbrake_grip:float = 3.0
 @export_group("Spin Attack")
-@export var spin_attack_tilt_deg := 15.0
-@export var spin_attack_upright_speed := 8.0
-@export var spin_hop := 2.0
-@export_range(0.0, 1.0) var spin_drift_keep := 0.5
-@export var spin_gravity_scale := 0.15
-@export var spin_max_fall := 1.5
-@export var spin_combo_window := 0.9
-@export var spin_presses_base := 2.0
-@export var spin_presses_per_combo := 0.5
-@export var spin_max_combo := 8
-@export var spin_visual_speed_deg := 900.0
-@export var spin_visual_speed_per_combo := 180.0
-@export var pound_speed := 25.0
-@export var pound_speed_per_combo := 4.0
-@export var pound_bounce := 6.0
-@export var pound_bounce_per_combo := 1.5
-@export_range(0.0, 1.0) var pound_keep_speed := 0.25
+@export var spin_attack_tilt_deg:float = 15.0
+@export var spin_attack_upright_speed:float = 8.0
+@export var spin_hop:float = 2.0
+@export_range(0.0, 1.0) var spin_drift_keep:float = 0.5
+@export var spin_gravity_scale:float = 0.15
+@export var spin_max_fall:float = 1.5
+@export var spin_combo_window:float = 0.9
+@export var spin_presses_base:float = 2.0
+@export var spin_presses_per_combo:float = 0.5
+@export var spin_max_combo:int = 8
+@export var spin_visual_speed_deg:float = 900.0
+@export var spin_visual_speed_per_combo:float = 180.0
+@export var pound_speed:float = 25.0
+@export var pound_speed_per_combo:float = 4.0
+@export var pound_bounce:float = 6.0
+@export var pound_bounce_per_combo:float = 1.5
+@export_range(0.0, 1.0) var pound_keep_speed:float = 0.25
 @export var pound_explosion_data:ExplosionData
 @export_group("")
 
-var air_spin_vel := 0.0
-var skidding := false
-var handbraking := false
-var is_grounded := false
+var air_spin_vel:float = 0.0
+var skidding:bool = false
+var handbraking:bool = false
+var is_grounded:bool = false
 
-func steer(delta: float, grounded: bool) -> void:
+func steer(delta:float, grounded:bool) -> void:
 	if is_spinning_attack:
 		return
-		
-	var input := Input.get_axis("right", "left")
-	lean = lerpf(lean, input, 1.0 - exp(-lean_speed * delta))
+
+	var input:float = Input.get_axis("right", "left")
+	lean = lerp(lean, input, delta * lean_speed)
 
 	if grounded:
-		var forward := -global_basis.z
-		var flat_vel := velocity - ground_normal * velocity.dot(ground_normal)
-		var flat_speed := flat_vel.length()
+		var forward:Vector3 = -global_basis.z
+		var flat_vel:Vector3 = velocity - ground_normal * velocity.dot(ground_normal)
+		var flat_speed:float = flat_vel.length()
 
 		skidding = false
 		if flat_speed > 0.5:
-			var roll := absf(flat_vel.dot(forward)) / flat_speed
-			skidding = rad_to_deg(acos(clampf(roll, 0.0, 1.0))) > skid_angle_deg
+			var roll:float = abs(flat_vel.dot(forward)) / flat_speed
+			skidding = rad_to_deg(acos(clamp(roll, 0.0, 1.0))) > skid_angle_deg
 
-		var speed := flat_speed if skidding else absf(velocity.dot(forward))
-		var speed_t := clampf(speed / top_speed, 0.0, 1.0)
-		var turn_rate := lerpf(turn_rate_slow, turn_rate_fast, speed_t)
-		var can_turn := clampf(speed / 1.5, 0.0, 1.0)
-		handbraking = Input.is_action_pressed("backward") and input != 0.0
+		var speed:float = flat_speed if skidding else abs(velocity.dot(forward))
+		var turn_rate:float = lerp(turn_rate_slow, turn_rate_fast, clamp(speed / top_speed, 0.0, 1.0))
+		var can_turn:float = clamp(speed / 1.5, 0.0, 1.0)
+		handbraking = Input.is_action_pressed("backward") && input != 0.0
 		if handbraking:
 			turn_rate *= handbrake_turn_mult
-		var angle := lean * turn_rate * can_turn * delta
+		var angle:float = lean * turn_rate * can_turn * delta
 
-		var rot := Basis(ground_normal.normalized(), angle)
+		var rot:Basis = Basis(ground_normal.normalized(), angle)
 		global_basis = (rot * global_basis).orthonormalized()
 
-		var side := global_basis.x
-		var side_speed := velocity.dot(side)
+		var side:Vector3 = global_basis.x
+		var side_speed:float = velocity.dot(side)
 		if skidding:
 			velocity -= side * (side_speed - move_toward(side_speed, 0.0, skid_friction * delta))
 		else:
-			var follow := handbrake_follow if handbraking else 1.0
+			var follow:float = handbrake_follow if handbraking else 1.0
 			velocity = Basis(ground_normal.normalized(), angle * follow) * velocity
 			side_speed = velocity.dot(side)
-			var g := handbrake_grip if handbraking else grip
-			velocity -= side * side_speed * (1.0 - exp(-g * delta))
+			var g:float = handbrake_grip if handbraking else grip
+			velocity -= side * side_speed * g * delta
 		air_spin_vel = 0.0
 	else:
 		skidding = false
 		handbraking = false
-		var max_spin := deg_to_rad(air_spin_speed_deg)
-		var target_spin := input * max_spin
-		var ramp_time := air_spin_up_time if input != 0.0 else air_spin_stop_time
-		if ramp_time <= 0.0:
-			air_spin_vel = target_spin
-		else:
-			air_spin_vel = move_toward(air_spin_vel, target_spin, max_spin / ramp_time * delta)
-		var rot := Basis(global_basis.y.normalized(), air_spin_vel * delta)
+		var max_spin:float = deg_to_rad(air_spin_speed_deg)
+		var target_spin:float = input * max_spin
+		var ramp_time:float = air_spin_up_time if input != 0.0 else air_spin_stop_time
+		air_spin_vel = move_toward(air_spin_vel, target_spin, max_spin / ramp_time * delta)
+		var rot:Basis = Basis(global_basis.y.normalized(), air_spin_vel * delta)
 		global_basis = (rot * global_basis).orthonormalized()
 
 	skateboard_mesh.rotation.z = lean * deg_to_rad(visual_lean_deg)
 
 
-func snap_to_ground(grounded: bool, delta: float) -> void:
-	if not grounded:
+func snap_to_ground(grounded:bool, delta:float) -> void:
+	if !grounded:
 		hover_vel = 0.0
 		return
 	if velocity.dot(ground_normal) > 0.5:
 		return
-	if steep_timer > 0.0 and velocity.y > 0.0:
+	if steep_timer > 0.0 && velocity.y > 0.0:
 		return
 
-	var closest := INF
-	var new_normal := ground_normal
-	var reach := INF
+	var closest:float = INF
+	var new_normal:Vector3 = ground_normal
+	var reach:float = INF
 	for ray in rays:
 		ray.force_raycast_update()
-		reach = minf(reach, _ray_reach(ray))
+		reach = min(reach, -(ray.position.y + ray.target_position.y))
 		if ray.is_colliding():
-			var d := _ray_height(ray)
+			var d:float = ray_height(ray)
 			if d < closest:
 				closest = d
 				new_normal = ray.get_collision_normal()
@@ -350,129 +342,106 @@ func snap_to_ground(grounded: bool, delta: float) -> void:
 		return
 
 	hover_time += delta
-	var target_h := ride_height + sin(hover_time * hover_bob_speed * TAU) * hover_bob_amount
-	var offset := closest - target_h
+	var target_h:float = ride_height + sin(hover_time * hover_bob_speed * TAU) * hover_bob_amount
+	var offset:float = closest - target_h
 
 	if offset > 0.0:
-		var bend := rad_to_deg(ground_normal.angle_to(new_normal))
-		var speed_t := clampf(velocity.length() / top_speed, 0.0, 1.0)
-		var max_bend := lerpf(stick_angle_slow, stick_angle_fast, speed_t)
+		var bend:float = rad_to_deg(ground_normal.angle_to(new_normal))
+		var max_bend:float = lerp(stick_angle_slow, stick_angle_fast, clamp(velocity.length() / top_speed, 0.0, 1.0))
 		if bend > max_bend:
 			return
 
 	hover_vel += (-hover_stiffness * offset - hover_damping * hover_vel) * delta
 
-	var new_dist := closest + hover_vel * delta
-	var clamped := clampf(new_dist, hover_min_height, reach - 0.02)
+	var new_dist:float = closest + hover_vel * delta
+	var clamped:float = clamp(new_dist, hover_min_height, reach - 0.02)
 	if clamped != new_dist:
 		hover_vel = 0.0
 	move_and_collide(global_basis.y * (clamped - closest))
 
-func _ray_height(ray: RayCast3D) -> float:
+func ray_height(ray:RayCast3D) -> float:
 	return (global_position - ray.get_collision_point()).dot(global_basis.y)
-
-func _ray_reach(ray: RayCast3D) -> float:
-	return -(ray.position.y + ray.target_position.y)
 
 func get_current_weapon() -> WeaponBase:
 	return weapon_holder.get_active_weapon()
 
-#region Landing assist
+func align_for_landing(delta:float) -> void:
+	var hit:Dictionary = predict_landing()
 
-func align_for_landing(delta: float) -> void:
-	var hit := predict_landing()
-
-	if vert_hold or vert_air:
+	if vert_hold || vert_air:
 		if global_position.y > launch_y - vert_release_drop:
 			return
-		if hit.is_empty() or velocity.y > 0.0 or hit.normal.y < vert_exit_min_up:
+		if !hit || velocity.y > 0.0 || hit.normal.y < vert_exit_min_up:
 			return
-		var remaining_v := maxf(float(hit.time) - land_align_buffer, delta)
-		_rotate_board_toward(hit.normal, clampf(delta / remaining_v, 0.0, 1.0))
+		rotate_board_toward(hit.normal, clamp(delta / max(hit.time - land_align_buffer, delta), 0.0, 1.0))
 		return
 
-	if not hit.is_empty() and hit.normal.y < land_min_up_dot:
+	if hit && hit.normal.y < land_min_up_dot:
 		hit = {}
 
-	if hit.is_empty():
-		_rotate_board_toward(Vector3.UP, 1.0 - exp(-air_level_speed * delta))
+	if !hit || hit.time > land_align_time:
+		var up:Vector3 = hit.normal if hit else Vector3.UP
+		rotate_board_toward(up, delta * air_level_speed)
 		return
 
-	var time_to_impact: float = hit.time
-
-	if time_to_impact > land_align_time:
-		_rotate_board_toward(hit.normal, 1.0 - exp(-air_level_speed * delta))
-		return
-
-	var remaining := maxf(time_to_impact - land_align_buffer, delta)
-	_rotate_board_toward(hit.normal, clampf(delta / remaining, 0.0, 1.0))
+	rotate_board_toward(hit.normal, clamp(delta / max(hit.time - land_align_buffer, delta), 0.0, 1.0))
 
 
 func predict_landing() -> Dictionary:
-	var space := get_world_3d().direct_space_state
-	_landing_query.collision_mask = landing_mask
+	var space:PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	landing_query.collision_mask = landing_mask
 
-	var step := landing_lookahead / float(maxi(landing_steps, 1))
-	var g := Vector3.DOWN * GRAVITY
-	var from := global_position
-	var vel := velocity
+	var step:float = landing_lookahead / landing_steps
+	var gravity:Vector3 = Vector3.DOWN * GRAVITY
+	var from:Vector3 = global_position
+	var vel:Vector3 = velocity
 
-	for i in landing_steps:
-		var to := from + vel * step + 0.5 * g * step * step
-		_landing_query.from = from
-		_landing_query.to = to
-		var hit := space.intersect_ray(_landing_query)
-		if not hit.is_empty():
-			var seg_len := maxf(from.distance_to(to), 0.0001)
-			var frac := from.distance_to(hit.position) / seg_len
-			return {
-				"normal": hit.normal,
-				"position": hit.position,
-				"time": (float(i) + frac) * step,
-			}
+	for i in range(0, landing_steps):
+		var to:Vector3 = from + vel*step + 0.5*gravity*step*step
+		landing_query.from = from
+		landing_query.to = to
+		var hit:Dictionary = space.intersect_ray(landing_query)
+		if hit:
+			var frac:float = from.distance_to(hit.position) / from.distance_to(to)
+			return {"normal": hit.normal, "position": hit.position, "time": (i + frac) * step}
 		from = to
-		vel += g * step
+		vel += gravity*step
 
 	return {}
 
 
-func _vert_holding() -> bool:
-	return vert_hold and global_position.y > launch_y - vert_release_drop
+func vert_holding() -> bool:
+	return vert_hold && global_position.y > launch_y - vert_release_drop
 
 
-func _rotate_board_toward(target_up: Vector3, weight: float) -> void:
-	if weight <= 0.0:
-		return
+func rotate_board_toward(target_up:Vector3, weight:float) -> void:
 	target_up = target_up.normalized()
-	var up := global_basis.y
-	var fwd := -global_basis.z
+	var forwards:Vector3 = -global_basis.z
+	var target_forward:Vector3 = forwards - target_up * forwards.dot(target_up)
 
-	var target_fwd := fwd - target_up * fwd.dot(target_up)
-
-	if target_fwd.length() < 0.05:
-		var axis := up.cross(target_up)
+	# board is pointing straight into the target so just tip it over
+	if target_forward.length() < 0.05:
+		var axis:Vector3 = global_basis.y.cross(target_up)
 		if axis.length() < 0.001:
 			axis = global_basis.x
-		var angle := up.angle_to(target_up) * weight
+		var angle:float = global_basis.y.angle_to(target_up) * weight
 		global_basis = (Basis(axis.normalized(), angle) * global_basis).orthonormalized()
 		return
 
-	var target := Basis.looking_at(target_fwd.normalized(), target_up)
-	var q := global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), weight)
-	global_basis = Basis(q)
+	var target:Basis = Basis.looking_at(target_forward.normalized(), target_up)
+	global_basis = Basis(global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), weight))
 
-#endregion
 
-func calculate_damage(dmg):
+func calculate_damage(dmg:float) -> void:
 	return
 
 func reset_orientation() -> bool:
-	
-	if not not_all_rays_colliding or global_basis.y.dot(Vector3.UP) > 0.99:
+
+	if !not_all_rays_colliding || global_basis.y.dot(Vector3.UP) > 0.99:
 		return false
-	if _vert_holding():
+	if vert_holding():
 		return false
-	
+
 	for ray in ray_correctors:
 		ray.force_raycast_update()
 		if ray.is_colliding():
@@ -480,14 +449,14 @@ func reset_orientation() -> bool:
 				continue
 			velocity.x = move_toward(velocity.x, 0, decelerate_speed)
 			velocity.z = move_toward(velocity.z, 0, decelerate_speed)
-			
-			var flat := -global_basis.z
+
+			var flat:Vector3 = -global_basis.z
 			flat.y = 0.0
 			if flat.length() > 0.1:
 				global_basis = Basis.looking_at(flat.normalized(), Vector3.UP)
 			else:
 				global_basis = reset_basis
-			
+
 			ground_normal = Vector3.UP
 			vert_air = false
 			vert_hold = false
@@ -496,19 +465,19 @@ func reset_orientation() -> bool:
 			jump_timer = 0.0
 			lean = 0.0
 			return true
-	
+
 	return false
 
 func handle_front_crash() -> void:
 	if velocity.length() < 5.0:
 		return
-	var forward := -global_basis.z
-	
+	var forward:Vector3 = -global_basis.z
+
 	forward_corrector.force_raycast_update()
-	if not forward_corrector.is_colliding():
+	if !forward_corrector.is_colliding():
 		return
-	
-	var n := forward_corrector.get_collision_normal()
+
+	var n:Vector3 = forward_corrector.get_collision_normal()
 	if n.dot(global_basis.y) > 0.3:
 		return
 	if velocity.dot(forward) <= 0.1:
@@ -517,7 +486,7 @@ func handle_front_crash() -> void:
 	velocity = -forward * bump_speed
 
 func start_spin_trick() -> void:
-	if is_spinning_attack or not can_spin or (spin_tween and spin_tween.is_running()):
+	if is_spinning_attack || !can_spin || (spin_tween && spin_tween.is_running()):
 		return
 	can_spin = false
 	spin_combo_progress = 0.0
@@ -528,104 +497,107 @@ func start_spin_trick() -> void:
 	air_spin_vel = 0.0
 	hover_vel = 0.0
 	spin_state = SpinState.SPINNING
-	_play_combo_sound()
+	play_combo_sound()
 	$SpinComboTimer.start(spin_combo_window)
 	#spin_tween = create_tween()
 	#spin_tween.tween_property(skateboard_mesh, "rotation_degrees:y", 360.0, 0.5).from(0.0).set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_IN_OUT)
 
-func pose_spin_attack(delta: float) -> void:
-	var flat := -global_basis.z
+func pose_spin_attack(delta:float) -> void:
+	var flat:Vector3 = -global_basis.z
 	flat.y = 0.0
 	if flat.length_squared() < 0.01:
 		flat = global_basis.y
 		flat.y = 0.0
 		if flat.length_squared() < 0.01:
 			return
-	var target := Basis.looking_at(flat.normalized(), Vector3.UP)
-	var w := 1.0 - exp(-spin_attack_upright_speed * delta)
-	global_basis = Basis(global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), w))
+	var target:Basis = Basis.looking_at(flat.normalized(), Vector3.UP)
+	global_basis = Basis(global_basis.get_rotation_quaternion().slerp(target.get_rotation_quaternion(), delta * spin_attack_upright_speed))
 
-func _update_board_pitch(delta: float) -> void:
-	var target := deg_to_rad(spin_attack_tilt_deg) if spin_state == SpinState.SPINNING else 0.0
-	skateboard_mesh.rotation.x = lerpf(skateboard_mesh.rotation.x, target, 1.0 - exp(-spin_attack_upright_speed * delta))
+func animate_board_spin(delta:float) -> void:
+	var spinning:bool = spin_state == SpinState.SPINNING
 
-	var spin_speed := deg_to_rad(spin_visual_speed_deg + spin_visual_speed_per_combo * maxi(spin_combo - 1, 0))
-	if spin_state == SpinState.SPINNING:
-		_spin_angle = fmod(_spin_angle + spin_speed * delta, TAU)
-	elif _spin_angle > 0.0:
-		_spin_angle = move_toward(_spin_angle, TAU, spin_speed * delta)
-		if _spin_angle >= TAU:
-			_spin_angle = 0.0
-	skateboard_mesh.rotation.y = _spin_angle
+	var tilt:float = deg_to_rad(spin_attack_tilt_deg) if spinning else 0.0
+	skateboard_mesh.rotation.x = lerp(skateboard_mesh.rotation.x, tilt, delta * spin_attack_upright_speed)
 
-func _process_spin_attack(delta: float, grounded: bool) -> void:
+	var spin_speed:float = deg_to_rad(spin_visual_speed_deg + spin_visual_speed_per_combo * max(spin_combo - 1, 0))
+
+	if spinning:
+		spin_angle = wrapf(spin_angle + spin_speed * delta, 0.0, TAU)
+	elif spin_angle > 0.0:
+		spin_angle += spin_speed * delta
+		if spin_angle >= TAU:
+			spin_angle = 0.0
+
+	skateboard_mesh.rotation.y = spin_angle
+
+func process_spin_attack(delta:float, grounded:bool) -> void:
 	is_grounded = false
 	hover_vel = 0.0
 	if grounded:
-		_pound_impact(true)
+		pound_impact(true)
 		return
 
 	pose_spin_attack(delta)
 	if spin_state == SpinState.SPINNING:
 		if Input.is_action_just_pressed("jump"):
-			_add_spin_progress()
+			add_spin_progress()
 		velocity.x = spin_drift.x
 		velocity.z = spin_drift.z
-		velocity.y = maxf(velocity.y - GRAVITY * spin_gravity_scale * delta, -spin_max_fall)
+		velocity.y = max(velocity.y - GRAVITY * spin_gravity_scale * delta, -spin_max_fall)
 	else:
 		velocity = Vector3.DOWN * (pound_speed + pound_speed_per_combo * (spin_combo - 1))
 
 	move_and_slide()
 	for i in get_slide_collision_count():
 		if get_slide_collision(i).get_normal().y > 0.5:
-			_pound_impact(false)
+			pound_impact(false)
 			return
 
-func _add_spin_progress() -> void:
+func add_spin_progress() -> void:
 	if spin_combo >= spin_max_combo:
 		return
 	spin_combo_progress += 1.0
-	if spin_combo_progress >= roundf(spin_presses_base + spin_presses_per_combo * (spin_combo - 1)):
+	if spin_combo_progress >= round(spin_presses_base + spin_presses_per_combo * (spin_combo - 1)):
 		spin_combo_progress = 0.0
 		spin_combo += 1
 		$SpinComboTimer.start(spin_combo_window)
-		_play_combo_sound()
+		play_combo_sound()
 
-const COMBO_PITCHES: Array[float] = [1.0, 1.1225, 1.2599, 1.3348, 1.4983, 1.6818, 1.8877, 2.0]
+const COMBO_PITCHES:Array[float] = [1.0, 1.12, 1.26, 1.33, 1.5, 1.68, 1.89, 2.0]
 
-func _play_combo_sound() -> void:
-	spin_combo_sound.pitch_scale = COMBO_PITCHES[clampi(spin_combo - 1, 0, COMBO_PITCHES.size() - 1)]
+func play_combo_sound() -> void:
+	spin_combo_sound.pitch_scale = COMBO_PITCHES[min(spin_combo - 1, COMBO_PITCHES.size() - 1)]
 	spin_combo_sound.play()
 
-func _start_pound() -> void:
-	if spin_state == SpinState.SPINNING:
-		spin_state = SpinState.POUNDING
-
-func _pound_impact(snap: bool) -> void:
+func pound_impact(snap:bool) -> void:
 	if snap:
-		var closest := INF
+		var closest:float = INF
 		for ray in rays:
 			if ray.is_colliding():
-				closest = minf(closest, _ray_height(ray))
-		if closest < INF and closest > ride_height:
+				closest = min(closest, ray_height(ray))
+		if closest < INF && closest > ride_height:
 			move_and_collide(-global_basis.y * (closest - ride_height))
 
-	var combo := spin_combo
+	var combo = spin_combo
 	spin_state = SpinState.NONE
-	calculate_pound_explosion(pound_explosion_data,combo)
-	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0))
+	
+	pound_explosion_data.radius = 2 + combo * 0.75
+	pound_explosion_data.damage = pound_explosion_data.damage * combo
+	pound_explosion_data.duration = 0.2 + 0.1 * combo
+
+	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0), pound_explosion_data.damage)
 
 	$SpinComboTimer.stop()
 	spin_combo = 0
 	spin_combo_progress = 0.0
 
-	var keep := Vector3(pre_spin_velocity.x, 0.0, pre_spin_velocity.z) * pound_keep_speed
+	var keep:Vector3 = Vector3(pre_spin_velocity.x, 0.0, pre_spin_velocity.z) * pound_keep_speed
 	velocity = keep + Vector3.UP * (pound_bounce + pound_bounce_per_combo * (combo - 1))
 	jump_timer = maximum_air_time
 	was_grounded = false
 	ground_normal = Vector3.UP
 	can_spin = false
-	main_camera.shake(minf(1.5 + combo * 0.5, 5.0), 0.2 + combo * 0.03)
+	main_camera.shake(min(1.5 + combo * 0.5, 5.0), 0.2 + combo * 0.03)
 	ground_pounded.emit(combo)
 
 func determine_hypercombo() -> void:
@@ -646,28 +618,25 @@ func build_meter(meter_value: float) -> void:
 	if meter_bar.value >= 100.0:
 		return
 	meter_bar.value += meter_value
-	
+
 func _on_head_hitter_body_entered(body: Node3D) -> void:
 	if body is BaseEnemy:
 		body.switch_to(body.previous_state, body.stun)
 
 
 func _on_spin_combo_timer_timeout() -> void:
-	_start_pound()
+	if spin_state == SpinState.SPINNING:
+		spin_state = SpinState.POUNDING
 
 
-func calculate_pound_explosion(explosion_data:ExplosionData, combo:float) -> ExplosionData:
+func calculate_pound_explosion(explosion_data:ExplosionData, combo) -> ExplosionData:
 	var radius = 2 + combo * 0.75
-	var damage = explosion_data.min_damage * combo
+	var damage = explosion_data.damage * combo
 	var duration = 0.2 + 0.1 * combo
 	explosion_data.radius = radius
-	explosion_data.min_damage = damage
-	explosion_data.max_damage = damage
+	explosion_data.damage = damage
 	explosion_data.duration = duration
 	return explosion_data
 
-#region UI
 func animate_max_ammo() -> void:
 	player_ui.animate_scale(player_ui.ammo.max_ammo, 0.2, 0.4, true, Color.GOLD)
-
-#endregion
