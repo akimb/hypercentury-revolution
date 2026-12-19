@@ -1,8 +1,20 @@
 [gd_scene format=4 uid="uid://cggqt80vipekf"]
 
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_mibo4"]
+[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="2_wpr1e"]
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="2_yl34n"]
 [ext_resource type="Texture2D" uid="uid://dnqrkk37unvq5" path="res://weapons/machinegun/machinegun_machine gun_Base_color.png" id="3_wpr1e"]
+
+[sub_resource type="Resource" id="Resource_ee60p"]
+script = ExtResource("2_wpr1e")
+weapon_name = "Muscle Shack"
+weapon_description = "One person’s trash is another’s treasure. Found in a landfill, one of our scouting team members salvaged this absolute Old War beauty and now belongs in our ranks. Effective at mowing down enemies! Just try not to waste any ammo. It costs $400,000 ZargCoins to shoot this thing for 12 seconds."
+weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
+
+This gun is clip-fed, meaning that you only get what you get! Small knockback for each bullet fired."
+scene = "uid://cggqt80vipekf"
+price = 400
+metadata/_custom_type_script = "uid://cr1jig24m4jw0"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hfif4"]
 resource_name = "Material"
@@ -45,244 +57,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_517ew")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m6va2"]
-resource_name = "machine gun"
-cull_mode = 2
-albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
-roughness = 0.5
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_iauik"]
-_surfaces = [{
-"aabb": AABB(-0.03226503, -0.007395651, -0.13323763, 0.064530134, 0.1574788, 0.16083845),
-"format": 34896613377,
-"index_count": 54,
-"index_data": PackedByteArray("AAABAAIAAwABAAAAAAACAAcABQAHAAIACAADAAAACAAAAAcABgADAAgABAAHAAUACAAHAAQAAwAJAAUAAwAGAAkACQAEAAUABgAIAAoACQAGAAoACgAIAAQACQALAAQACgAEAAsACQAKAAsA"),
-"lods": [0.15414912, PackedByteArray("AAABAAIAAwABAAAAAAACAAQABQAEAAIAAwAEAAUABgAAAAQABgADAAAAAwAGAAQA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("///hpSUYAAD//3fIAAAAAAAAd8gAAAAAIs3//7PDAADcMo+mQIIAANwy//+zwwAA68MLGP//AAAAAOGlJRgAACLNj6ZAggAAEzwLGP7/AADrwwAAIqgAABM8AAAiqAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_0xrs5"]
-resource_name = "machinegun_Cube_001"
-_surfaces = [{
-"aabb": AABB(-0.03226503, -0.007395651, -0.13323763, 0.064530134, 0.1574788, 0.16083845),
-"attribute_data": PackedByteArray("YshyeGLIoXNG1KFzKLKpe267PZXq0buEgeqpey3LpaK/ytm96tHZvSq+qX9XxayRRtRyeL/Ku4R/3ql/O+E9lVLXrJEtyx2YfNEdmHzRpaI="),
-"format": 34896613399,
-"index_count": 54,
-"index_data": PackedByteArray("AAABAAIAAwABAAAACgADAAAABAADAAoABAAKAAsAAAACAAwABgAMAAIADQAAAAwADgAMAAYADwAOAAYADwAQAA4ADQAMAAUAEQANAAUAEQAFABIAEwARABIAEwAHABEACAAHABMACAATAAkA"),
-"lods": [0.15414912, PackedByteArray("AAABAAIAAwABAAAABAADAAAAAAACAAUABgAFAAIABwAAAAUACAAHAAUACAAFAAkA")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 20,
-"vertex_data": PackedByteArray("///hpSUYrN///3fIAADT5AAAd8gAANPkIs3//7PDV8HrwwsY//9ot9wyj6ZAgv//3DL//7PDV8HrwwsY//+g+SLN//+zw///3DL//7PD//8izY+mQILxwOvDAAAiqIDeAADhpSUYv98izY+mQIL//9wyj6ZAgvHAEzwLGP7/aLcTPAAAIqiA3uvDAAAiqKfqEzwAACKop+oTPAsY/v+h+ZaDZS9tiu4m7qaR9Z6WcTL+fPZJY1T+/3GyX+lVmSdq/3/Fjv9/xY7tlJoyIHOwL4qvQvxjVP7/mrIR6wg2/vxOUB/zAY2zNrK2/PIm6qjm")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_iauik")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_8qm2k"]
-_surfaces = [{
-"aabb": AABB(-0.040500954, -0.16695239, -0.21753426, 0.08100186, 0.23719226, 0.58650625),
-"format": 34896613377,
-"index_count": 132,
-"index_data": PackedByteArray("AAAHAAUAAAANAAcABQAHAA4ABwANAA8ABwAPAA4ABQAOABAAEQAAAAUAEQAFABAABAANAAAABAAPAA0ABAAAABIAEgAAABEADgAGABAABgARABAADgAIAAYADwAIAA4ABgAJABEACQAGAAgADwATAAgACQAIABMAAgATAA8ACQATAAIAAgAPAAoABAAKAA8ACQACAAsACwARAAkACgADAAIAAwALAAIACgAUAAMACgAEAAEACgABABQAEgABAAQAFQADABQAAQAVABQAAwAWAAsAFQAWAAMAAQAMABUAEgAMAAEAFQAMABIAFwALABYAFwAWABUACwAXABEAFQASABcAEgARABcA"),
-"lods": [0.17428163, PackedByteArray("AAAHAAUABQAHAAgAAAAFAAYABQAIAAYACQAGAAgABgAJAAAACQAIAAIABwAKAAgACgACAAgAAAAEAAcABwAEAAoACwAAAAkACQACAAsABAAAAAwADAAAAAsACgAEAAEADAABAAQACgADAAIAAwALAAIACgABAAMADAALAAMAAQAMAAMA"), 0.29465872, PackedByteArray("AAAEAAUABAAAAAEAAAAFAAYABQAEAAIAAgAEAAEABQACAAYAAQAAAAMAAgABAAMAAwAAAAYABgACAAMA"), 0.4419881, PackedByteArray("AAABAAIAAgABAAMAAQAAAAMAAAACAAMA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("oUWAnxqVAAAAAH/zAAAAAP7/f/PyXgAA//9/8wAAAAAAAH/z8l4AAAAAiRZX+QAA/v+JFlf5AAAAAAzIAeYAAP7/DMgB5gAAXbqAnxqVAAD/f///8l4AAP7/51uHTwAAAADnW6QDAAChRerSGpUAAP9/i9Sp7AAA/39p3xqVAAD/fwAA//8AAP9/9ogalQAAAADnW4dPAABduurSGpUAAP9///8AAAAA/3/nW6QDAAD//+dbpQMAAP9/51uHTwAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_hxpjg"]
-resource_name = "machinegun_Cube_002"
-_surfaces = [{
-"aabb": AABB(-0.040500954, -0.16695239, -0.21753426, 0.08100186, 0.23719226, 0.58650625),
-"attribute_data": PackedByteArray("kRmCZLgfUSU/LvJK8y5RJfMuUSWT/ypOS/6pps7xG05rIPJKTgAvj7gfUSVbTjCPvfBf32b/b9+KH96HcAUbKFUntUofL96HGTWDZLdHukh6/xRmj/GRg1Xym6Zm/2/f7P9O/vTvPf698F/f2iIEY1UnumJUJ4OK8wa5SFUnRiXPKwRjO0kbKJj4DWa18QZmsvgsTF7/oYN4+LKDUPgNpxL4Sd/u98D/EvhJ3w=="),
-"format": 34896613399,
-"index_count": 132,
-"index_data": PackedByteArray("AAAOAAkAAAAbAA4ADgAbABwADgAcAB0ACAAbAAAACAAcABsACAAAAB4AHgAKAAgAHgAPAAoAHAARAB0ACAAQABwAEAAIAAEAEAABAB8AEAAfAAMAEAADAAIAAgAcABAAHAAgABEAAgAgABwAEgARACAAEgAgAAIAEgALABEAEgACABMABAATAAIABAAhABMAIgAjAAcAIgAHACQABQAiACQABQAUACIAIgAUACUAJgAjACIAIgAlACYAJgAVACMAJQAnACYAFQAmACcAJQAGACcAFQAnABYAJwAGAA0ADAAWACcAJwANACgADAAnACgAKQAZABoAKQAaACoAFwApACoAFwAYACkA"),
-"lods": [0.17428163, PackedByteArray("AAAOAAkAAAAIAA4ACAAAAA8ADwAKAAgADgAIABAAEAAIAAEAEAABAAMADgAQABEAEAADAAIAEAACABEAEgARAAIAEgALABEAEgACABMABAATAAIAFAAVAAcABQAUAAcAFAAGABUAFQAGABYADAAWAAYABgANAAwAFwAYABkAFwAZABoA"), 0.29465872, PackedByteArray("AAAIAAkACAAAAAoACQAIAAIAAgAIAAEAAgABAAMACQACAAsACwACAAQABQAGAAcABwAGAAwABgANAAwA"), 0.4419881, PackedByteArray("AAABAAIAAgABAAMAAAACAAQABQAGAAcA")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 43,
-"vertex_data": PackedByteArray("oUWAnxqVGdoAAH/zAADr5P7/f/PyXgfC//9/8wAA6+T//3/zAADZ0gAAf/MAAFb5oUWAnxqVf9r//3/zAABr+QAAf/PyXgjCAACJFlf5ffsAAH/zAADZ0v7/iRZX+X37/v+JFlf51/QAAIkWV/n79AAADMgB5hLKAADnW6QDP9T/f///8l47u/7/DMgB5hLKXbqAnxqVGNr+/+dbh09f0QAA51ukA/P//v/nW4dPc/1duoCfGpVG2gAAiRZX+WLzAAAMyAHmef7+/wzIAebQ/v7/iRZX+RPzoUXq0hqVKMX/f2nfGpVGuf9/i9Sp7PS9AADnW4dPYNH/f///AADH3V266tIalSjF///nW6UDP9T/f+dbpAP3////51ulA+b//3///wAA9P8AAOdbh08B/v9/51uHT+L//3/2iBqV4P//fwAA///v//9/i9Sp7NP//38AAP//2f+Iz3jeWfDKlE697Fwz61lwG6k3Uhd9fd3zzzLeQl0xA+zcr8Jby3TdN9Lj1omiW0s9m4VEq8SX5OTdQsEA1P7V/v/9f7y+5F2FoYhPuqc8Ut5/rybSf0dEpKG4T8P22w/pa3SMXwwkFOePLYm12SLI/v/+f/7//n880kPY/v/+f9u3tVn/qQBU7H+hJrl/ySYcgGnYX8Sh/+N/J0Tbf7s94394MAeAlY4FgMqM")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_8qm2k")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_g0pgw"]
-_surfaces = [{
-"aabb": AABB(-0.16982253, -0.08680588, -0.07196953, 0.33964506, 0.13058925, 0.14393906),
-"format": 34896613377,
-"index_count": 60,
-"index_data": PackedByteArray("CAAJAAoACAAKAAsACgAJAAEAAAAJAAgACQAAAAEACAAEAAAACAALAAQAAwABAAAAAgALAAoACgABAAIACwACAAQABwAEAAIAAAAEAAYABwAGAAQAAAAGAAMAAgAFAAcAAgABAAUABgAHAAUAAwAFAAEABgAFAAMA"),
-"lods": [0.23153292, PackedByteArray("AAABAAIAAwABAAAAAAACAAQAAwAFAAEAAgABAAUAAAAGAAMAAAAEAAYABgAFAAMABwAEAAIABwAGAAQAAgAFAAcABgAHAAUA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("/v9vw///AAAAAG/D/v8AAAAAb8MAAAAA/v8AAP//AAD//2/DAAAAAAAAAAD+/wAA//8AAAAAAAAAAAAAAAAAAK6l///+/wAAUFr///7/AABQWv//AAAAAK6l//8AAAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_wd6kh"]
-resource_name = "machinegun_Cube_007"
-_surfaces = [{
-"aabb": AABB(-0.16982253, -0.08680588, -0.07196953, 0.33964506, 0.13058925, 0.14393906),
-"attribute_data": PackedByteArray("EnKMMAqxjDCpseRRsnLkUVjMX2SpsV9kWMzkUQNY5FGycl9kA1hfZLJyX2SpsV9kqbEOf7JyDn+ycg5/qbEOf6mxipGycoqRqbFfZLJyX2SycuRRqbHkUeyJLzZrmts1z5lBTKmx5FFRiZVMEnKMMAqxjDCycuRRUYmVTM+ZQUw="),
-"format": 34896613399,
-"index_count": 60,
-"index_data": PackedByteArray("FgAXABgAGAAXAAEAGAABABkAFgAYABoAFgAaAAMAFgADABsAAAAXABYAFwAAABwACgALAAwACgAMAA0ABwAdAAgABwAIAAkADgAPABAADgAQABEAAgAGAAQAAgAEAAUAFQAeAB8AHgAVABQAEgAUABUAEgATABQA"),
-"lods": [0.23153292, PackedByteArray("AAABAAIAAAACAAMAAgAEAAUAAgAGAAQABwADAAgABwAIAAkACgALAAwACgAMAA0ADgAPABAADgAQABEAEgATABQAEgAUABUA")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 32,
-"vertex_data": PackedByteArray("/v9vw///1/8AAG/D/v/g5wAAb8MAAEXE//9vwwAAjOQAAAAA/v//vwAAAAAAAP+/AABvw/7/RsT+/2/D//9FxP//AAAAAP+//v8AAP///7///wAAAAD//wAAAAAAAP//AAAAAP7////+/wAA//////7/AAD/////AAAAAP7///8AAG/D/v////7/b8P/////AAAAAAAA/////wAAAAD/////b8MAAP//AABvwwAA//+upf///v+6+1Ba///+/83+UFr//wAAJ/0AAG/DAACw366l//8AAMf3/v9vw///8OwAAG/D/v//////b8MAAEbErqX//wAA//9QWv//AAD///////+NZQOy/5n/y9I06hf/f/7//3/+//+Z/8v+s/8Z/38AAP9/AAD/f/8//3//P/9//z//f/8//3//f/9//3//f/9//3//f/9/////f////3////J/8v8UJqIC2Xt6pUJ7k70ebE65NcAQAQsuBB7/f/9//7P/GfR/9P/ufu3+")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_g0pgw")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_7qy7e"]
-_surfaces = [{
-"aabb": AABB(-0.063029975, -0.09845619, -0.06480023, 0.15472443, 0.19691238, 0.12960047),
-"format": 34896613377,
-"index_count": 60,
-"index_data": PackedByteArray("CQAEAAMABAAJAAYACQADAAoAAAAJAAoAAAAKAAMAAAAGAAkABQADAAQABAAGAAUAAAADAAEABQABAAMAAAABAAsABwABAAUABwALAAEABwAFAAYAAAALAAIAAgALAAcAAgAGAAAABwAGAAgAAgAIAAYAAgAHAAgA"),
-"lods": [0.15402912, PackedByteArray("AAABAAIAAAADAAEAAAAEAAMABQABAAMABQADAAQAAAAGAAQABAAGAAUAAgAGAAAABwABAAUABwACAAEABwAFAAYAAgAIAAYABwAGAAgAAgAHAAgA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("wzIzmv//AABnBiyt//8AAP//Be3+/wAAAAD5Ev//AAAAAPkSAAAAAGcGLK0AAAAAwzIzmgAAAACi0///AAAAAP7/Be0AAAAAXCwAAAAAAABcLAAA//8AAKLT///+/wAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_euv0w"]
-resource_name = "machinegun_Cube_008"
-_surfaces = [{
-"aabb": AABB(-0.063029975, -0.09845619, -0.06480023, 0.15472443, 0.19691238, 0.12960047),
-"attribute_data": PackedByteArray("ZvVfJsDwiSlm9a0M39jXD8DwNwrf2DcKONRfJjjUrQzf2IkpwPBnP8f1ECzf2Gc/2NMQLMDw5Vrf2OVawPCXdN/Yl3Tf2AdF2NPuQcDwB0XH9e5BwPDXDw=="),
-"format": 34896613399,
-"index_count": 60,
-"index_data": PackedByteArray("EQALAAkACwASAAwACwAMAAgACAAJAAsAEQAJABMADQARABMADQAOABEADwAOAA0ADwAQAA4ACgAUAAkACgAJAAEACAABAAkAAwABAAgAAwAIAAYAAwAGAAcAAwAVAAEAAAABABUAAAAVAAIABAAVAAMABAADAAUA"),
-"lods": [0.15402912, PackedByteArray("AAABAAIAAwACAAEABAADAAUAAwAGAAcAAwAIAAYAAwABAAgACAABAAkACgAJAAEACAAJAAsACwAMAAgADQALAAkADQAOAAsADwAOAA0ADwAQAA4A")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 22,
-"vertex_data": PackedByteArray("wzIzmv//o7RnBiyt//9mq///Be3+/57AotP//wAAYOj//wXt/v+P//7/Be0AAMP/wzIzmgAAsej+/wXtAAA14GcGLK0AAD/cAAD5Ev//SqjDMjOa//9hlwAA+RIAANXcwzIzmgAArezDMjOa///16cMyM5oAAJb5//8F7f7/j//+/wXtAADD/1wsAAAAAJLsXCwAAAAAEPBcLAAA//+j2lwsAAD//56ootP///7/7cIDgf1TyJMpxCmeP1d9r+u1RQBe038AC610TOsyPzv6LOCZVdlmSbvmuEhtMOde6e58ghUU6Qe05G4XMa9FAF7TfwALrR0jbsOrhyYvfRXv2i8jtU2yo/md")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_7qy7e")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ujyvu"]
-_surfaces = [{
-"aabb": AABB(-0.01997172, -0.023061385, -0.25696343, 0.03994344, 0.046122774, 0.51392686),
-"format": 34896613377,
-"index_count": 48,
-"index_data": PackedByteArray("CAAJAAIACQADAAIACAACAAUACQABAAMACAABAAkAAQAEAAMACgAIAAUACgAFAAcAAQALAAQACwAGAAQAAAABAAgAAQAAAAsAAAAIAAoACwAAAAYAAAAKAAcAAAAHAAYA"),
-"lods": [0.2227963, PackedByteArray("AAABAAIAAQADAAIAAQAEAAMAAQAAAAQAAAACAAUAAAAGAAQAAAAFAAcAAAAHAAYA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("AAD/vwAAAAD/fwAAAAAAAP///z///wAA/38AAP//AAAAAP8///8AAP///7///wAAAAD/v///AAD/f/7///8AAP///78AAAAA////PwAAAAD/f///AAAAAAAA/z8AAAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_s45hw"]
-resource_name = "machinegun_Cylinder_007"
-_surfaces = [{
-"aabb": AABB(-0.01997172, -0.023061385, -0.25696343, 0.03994344, 0.046122774, 0.51392686),
-"attribute_data": PackedByteArray("cHKeJ3BynhYj0d4aI9GeFiPRHh8j0V4jI9GdJyPR3Stwch0wI9EdMHByHh9wct4acHJeI3By3St0CO7GxgROzRgB7sYYAS7LdAguy8YEzsQ="),
-"format": 34896613399,
-"index_count": 48,
-"index_data": PackedByteArray("CgALAAIACwADAAIACwABAAMACgACAAQADAAKAAQADAAEAAUAAAAMAAUAAAAFAAYADQAAAAYADQAGAAcACAANAAcACAAHAAkADgAPABAAEAAPABEADwAOABIADgAQABMA"),
-"lods": [0.2227963, PackedByteArray("AAABAAIAAQADAAIAAAACAAQAAAAEAAUAAAAFAAYAAAAGAAcACAAAAAcACAAHAAkA")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 20,
-"vertex_data": PackedByteArray("AAD/vwAAusL/fwAAAABU1f///z/////w/38AAP//VNX///+/////8P9//v///1TVAAD/v///usIAAP8///+6wv9/AAAAAFTV/38AAP//VNX///+/AAD/8P///z8AAP/w/3///wAAVNUAAP8/AAC6wgAA/78AAP///38AAAAA//////+/AAD//////z8AAP//AAD/PwAA////f///AAD//1SWVdOqKlTVHw+Ox6oqVNVvuB6PqaqqqlSWVdNWU6rpqipU1aoqVNVvuB6PHw+Ox6mqqqpWU6rp/3/+//9//v//f/7//3////9//v//f/7/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ujyvu")
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_1t3tu"]
-_surfaces = [{
-"aabb": AABB(-0.01997172, -0.023061385, -0.25696343, 0.03994344, 0.046122774, 0.51392686),
-"format": 34896613377,
-"index_count": 48,
-"index_data": PackedByteArray("CAAJAAIACQADAAIACAACAAUACQABAAMACAABAAkAAQAEAAMAAAAIAAUAAAAFAAcAAQAKAAQACgAGAAQACwABAAgAAQALAAoACwAIAAAACgALAAYACwAAAAcACwAHAAYA"),
-"lods": [0.17792217, PackedByteArray("AAABAAIAAQADAAIAAQAEAAMAAQAAAAQAAAACAAUAAAAGAAQAAAAFAAcAAAAHAAYA")],
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 12,
-"vertex_data": PackedByteArray("/3///wAAAAD/fwAAAAAAAP///z///wAA/38AAP//AAAAAP8///8AAP///7///wAAAAD/v///AAD/f/7///8AAP///78AAAAA////PwAAAAAAAP8/AAAAAAAA/78AAAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_0rrxc"]
-resource_name = "machinegun_Cylinder_010"
-_surfaces = [{
-"aabb": AABB(-0.01997172, -0.023061385, -0.25696343, 0.03994344, 0.046122774, 0.51392686),
-"attribute_data": PackedByteArray("kQBHJJEAhxdEX8cbRF8HIERfRyREX4cXRF9HE5EAyApEXwcPRF/ICpEAByCRAMcbkQBHE5EABw/pEF7GOw29zI0JXsaNCZ3K6RCdyjsNPsQ="),
-"format": 34896613399,
-"index_count": 48,
-"index_data": PackedByteArray("CgALAAIACwAFAAIACgACAAMAAAAKAAMAAAADAAQACwABAAUAAQAGAAUAAQAMAAYADAAIAAYADAANAAgADQAJAAgADQAHAAkADgAPABAAEAAPABEADwAOABIADgAQABMA"),
-"lods": [0.17792217, PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAQAFAAIAAQAGAAUAAQAHAAYABwAIAAYABwAJAAgA")],
-"material": SubResource("StandardMaterial3D_m6va2"),
-"name": "machine gun",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 20,
-"vertex_data": PackedByteArray("/3///wAAVNX/fwAAAABU1f///z/////w////v/////D/f/7///9U1f9/AAD//1TVAAD/P///usL/f///AABU1QAA/7///7rC/3/+////VNX///+/AAD/8P///z8AAP/wAAD/PwAAusIAAP+/AAC6wgAA/78AAP///38AAAAA//////+/AAD//////z8AAP//AAD/PwAA////f///AAD//6mqqqqqKlTVHw+Ox2+4Ho+pqqqqqipU1VZTqumpqqqqVJZV06mqqqpvuB6PHw+Ox1ZTqulUllXT/3////9/////f////3////9/////f///")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_1t3tu")
-
-[node name="Machine Gun" unique_id=1448404196 instance=ExtResource("1_mibo4")]
+[node name="Machine Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_mibo4")]
+weapon_data = SubResource("Resource_ee60p")
+weapon_mesh = NodePath("machinegun")
 
 [node name="machinegun" type="Node3D" parent="." index="3" unique_id=1309093443]
 
 [node name="Cube_009" type="MeshInstance3D" parent="machinegun" index="0" unique_id=1330923702]
 material_overlay = ExtResource("2_yl34n")
 mesh = SubResource("ArrayMesh_54w6i")
-
-[node name="Cube" type="MeshInstance3D" parent="machinegun/Cube_009" index="0" unique_id=709098758]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_0xrs5")
-
-[node name="Cube_006" type="MeshInstance3D" parent="machinegun/Cube_009" index="1" unique_id=125682983]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_hxpjg")
-
-[node name="Cube_007" type="MeshInstance3D" parent="machinegun/Cube_009" index="2" unique_id=1713121354]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_wd6kh")
-
-[node name="Cube_008" type="MeshInstance3D" parent="machinegun/Cube_009" index="3" unique_id=378346398]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_euv0w")
-
-[node name="Cylinder" type="MeshInstance3D" parent="machinegun/Cube_009" index="4" unique_id=216525032]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_s45hw")
-
-[node name="Cylinder_001" type="MeshInstance3D" parent="machinegun/Cube_009" index="5" unique_id=569316844]
-material_overlay = ExtResource("2_yl34n")
-mesh = SubResource("ArrayMesh_0rrxc")
