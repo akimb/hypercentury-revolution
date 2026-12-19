@@ -100,6 +100,7 @@ func show_item_description() -> void:
 func buy():
 	item_name.hide()
 	$ItemAnchor.hide()
+	$ItemPrice.hide()
 	item_type.modulate = Color("fff700ff")
 	item_type.text = "SOLD!"
 	hide_item_description()

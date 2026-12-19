@@ -43,7 +43,7 @@ materials/extract_path=""
 _subresources={
 "animations": {
 "DEATH": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/enemy_assets/enemy_robot_animations/DEATH.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ba6pdiunbk1g3",
@@ -2099,7 +2099,7 @@ _subresources={
 "slices/amount": 0
 },
 "running": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/enemy_assets/enemy_robot_animations/running.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://djeo4n45ne0ao",
@@ -4155,7 +4155,7 @@ _subresources={
 "slices/amount": 0
 },
 "shoot": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/enemy_assets/enemy_robot_animations/shoot.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dgkxe2b4rfaed",
@@ -6211,7 +6211,7 @@ _subresources={
 "slices/amount": 0
 },
 "walk_to_shoot": {
-"save_to_file/enabled": true,
+"save_to_file/enabled": false,
 "save_to_file/fallback_path": "res://assets/enemy_assets/enemy_robot_animations/walk_to_shoot.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://6j5bnx8ynulp",

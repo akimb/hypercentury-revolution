@@ -18,6 +18,8 @@ const GRAVITY:float = 9.8
 @export var turn_rate_slow:float = 2.5
 @export var turn_rate_fast:float = 1.0
 @export var top_speed:float = 15.0
+@export var start_accel:float = 12.0
+@export var cruise_accel:float = 3.0
 @export var decelerate_speed:float = 25.0
 @export var bump_speed:float = 5.0
 @export var grip:float = 10.0
@@ -189,9 +191,13 @@ func _physics_process(delta:float) -> void:
 	if vert_air:
 		velocity -= vert_dir * velocity.dot(vert_dir)
 
+	# strong push from a stop, drops to cruise_accel as you get near top speed
+	var push_t:float = clamp(max(velocity.dot(forward), 0.0) / top_speed, 0.0, 1.0)
+	var push:float = lerp(start_accel, cruise_accel, push_t)
+
 	if grounded:
 		if Input.is_action_pressed("forward"):
-			velocity += forward * delta * 3.0
+			velocity += forward * delta * push
 		if Input.is_action_pressed("backward"):
 			velocity -= forward * delta * 3.0
 
@@ -213,7 +219,7 @@ func _physics_process(delta:float) -> void:
 		velocity += slope_pull * delta
 
 		if Input.is_action_pressed("forward") && last_raw_normal.y > 0.75:
-			var accel:float = 3.0 + slope_pull.dot(forward)
+			var accel:float = push + slope_pull.dot(forward)
 			if accel < min_uphill_accel:
 				velocity += forward * (min_uphill_accel - accel) * delta
 

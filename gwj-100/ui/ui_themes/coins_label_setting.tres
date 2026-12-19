@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bni6xejkaqd1d"]
+
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="1_c2itt"]
+
+[resource]
+font = ExtResource("1_c2itt")
+font_size = 32
+font_color = Color(1, 0.8156863, 0.2509804, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)

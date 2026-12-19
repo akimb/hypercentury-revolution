@@ -10,6 +10,7 @@
 [ext_resource type="Shader" uid="uid://hdcc6jy7wlvq" path="res://vfx/shaders/fire.gdshader" id="6_g0o1p"]
 [ext_resource type="StyleBox" uid="uid://dtv1rn4efgabk" path="res://ui/meter_fill_flat.tres" id="7_l5euh"]
 [ext_resource type="Script" uid="uid://dovw0kwgrvjhd" path="res://player/ammo_counter.gd" id="8_a1bc3"]
+[ext_resource type="LabelSettings" uid="uid://bni6xejkaqd1d" path="res://ui/ui_themes/coins_label_setting.tres" id="11_ggnpw"]
 [ext_resource type="Script" uid="uid://b7pt03u6nvh8" path="res://player/weapon_wheel.gd" id="20_wwheel"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
@@ -98,13 +99,6 @@ corner_radius_bottom_right = 10
 corner_detail = 1
 shadow_size = 2
 shadow_offset = Vector2(4, 4)
-
-[sub_resource type="LabelSettings" id="LabelSettings_8523m"]
-font = ExtResource("4_l1xbc")
-font_size = 32
-font_color = Color(1, 0.8156863, 0.2509804, 1)
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ylms7"]
 font = ExtResource("4_l1xbc")
@@ -328,7 +322,7 @@ offset_right = -71.0
 offset_bottom = 95.0
 grow_horizontal = 0
 text = "zc"
-label_settings = SubResource("LabelSettings_8523m")
+label_settings = ExtResource("11_ggnpw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -343,7 +337,7 @@ offset_right = -128.0
 offset_bottom = 98.0
 grow_horizontal = 0
 text = "999999999"
-label_settings = SubResource("LabelSettings_8523m")
+label_settings = ExtResource("11_ggnpw")
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -13,12 +13,9 @@ class_name Base_Explosion
 @export var radius := 3.0
 @export var color := Color("#FF6A2A")
 
-var bullet_damage := 1.0
-
 var damage := 1.0
 
 func _ready() -> void:
-	damage = bullet_damage * damage_bullet_ratio
 	collision_shape_3d.shape.radius = radius
 	play_visuals()
 	await get_tree().process_frame

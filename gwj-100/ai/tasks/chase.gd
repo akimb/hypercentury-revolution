@@ -29,10 +29,6 @@ func _update(_delta: float) -> void:
 		agent.velocity.x = move_toward(agent.velocity.x, 0, agent.enemy_speed)
 		agent.velocity.z = move_toward(agent.velocity.z, 0, agent.enemy_speed)
 
-func _exit() -> void:
-	agent.anim_player.stop()
-
-
 func _on_path_update_delay_timeout() -> void:
 	random_strafe_vector = Vector3(
 		randf_range(min_strafe_factor, max_strafe_factor), 
