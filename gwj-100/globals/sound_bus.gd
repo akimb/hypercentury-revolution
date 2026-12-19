@@ -27,6 +27,7 @@ extends Node
 @onready var accept_button: AudioStreamPlayer = $"UI SFX/Accept Button"
 @onready var focus_button: AudioStreamPlayer = $"UI SFX/Focus Button"
 @onready var clicking: AudioStreamPlayer = $"UI SFX/Clicking"
+@onready var close_button: AudioStreamPlayer = $"UI SFX/Close Button"
 
 #region Misc
 

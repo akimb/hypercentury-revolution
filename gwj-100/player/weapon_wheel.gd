@@ -1,6 +1,6 @@
 extends Control
 
-@onready var stack: VBoxContainer = $Stack
+@onready var stack: VBoxContainer = $Background/Stack
 @onready var background: Control = $Background
 @onready var stack_bottom := stack.offset_bottom
 @onready var gap := stack.get_theme_constant("separation")

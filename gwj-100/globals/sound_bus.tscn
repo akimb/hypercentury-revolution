@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://cmpdvslamt6yb" path="res://sounds/music/LAWSONS.ogg" id="11_fwwys"]
 [ext_resource type="AudioStream" uid="uid://dd40rsn2aqcfn" path="res://sounds/sfx/pickup_sfx.ogg" id="11_peomd"]
 [ext_resource type="AudioStream" uid="uid://bxg5dno0e5u0" path="res://sounds/ui/menu_futuristic_clicking.ogg" id="12_bmvmn"]
+[ext_resource type="AudioStream" uid="uid://dmije4kwdulh0" path="res://sounds/ui/ui_close.ogg" id="17_85hhq"]
 
 [node name="SoundBus" type="Node" unique_id=966433901]
 script = ExtResource("1_4k06p")
@@ -112,6 +113,11 @@ playback_type = 1
 [node name="Clicking" type="AudioStreamPlayer" parent="UI SFX" unique_id=848406082]
 stream = ExtResource("12_bmvmn")
 pitch_scale = 3.0
+bus = &"UI SFX"
+playback_type = 1
+
+[node name="Close Button" type="AudioStreamPlayer" parent="UI SFX" unique_id=264790655]
+stream = ExtResource("17_85hhq")
 bus = &"UI SFX"
 playback_type = 1
 
