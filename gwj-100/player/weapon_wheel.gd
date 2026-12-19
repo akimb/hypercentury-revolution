@@ -63,6 +63,8 @@ func _layout() -> void:
 		var weapon_index := bottom_weapon + i
 		var layer := weapon_index - scroll
 		var weapon := weapons[posmod(weapon_index, weapons.size())]
+		if not is_instance_valid(weapon):
+			continue
 		var layer_scale := lerpf(1.0, 0.75, clampf(layer / maxf(shown - 1, 1), 0.0, 1.0))
 		slots[i].show_weapon(weapon.weapon_data, layer_scale)
 		if layer < 0.0:

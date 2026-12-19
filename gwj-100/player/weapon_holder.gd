@@ -2,6 +2,7 @@ extends Marker3D
 
 signal weapon_changed(weapon: WeaponBase)
 signal weapon_scrolled(step: int)
+signal unlocked_changed
 
 var unlocked: Array[WeaponBase] = []
 var current_weapon: WeaponBase
@@ -21,8 +22,9 @@ func refresh_unlocked() -> void:
 	for child in get_children():
 		if child is WeaponBase and GameManager.owns(child.weapon_data):
 			unlocked.append(child)
-	if current_weapon not in unlocked:
+	if not is_instance_valid(current_weapon) or current_weapon not in unlocked:
 		set_active_weapon(null if unlocked.is_empty() else unlocked[0])
+	unlocked_changed.emit()
 
 func set_active_weapon(weapon: WeaponBase) -> void:
 	current_weapon = weapon
@@ -43,3 +45,13 @@ func cycle_weapon(step: int) -> void:
 
 func get_active_weapon() -> WeaponBase:
 	return current_weapon
+
+func clear_weapons() -> void:
+	for child in get_children():
+		if child is WeaponBase:
+			remove_child(child)  # leaves the tree immediately, so get_children() is clean
+			child.queue_free()
+	unlocked.clear()
+	current_weapon = null
+	weapon_changed.emit(null)
+	unlocked_changed.emit()
