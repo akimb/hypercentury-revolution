@@ -1,20 +1,11 @@
 [gd_scene format=4 uid="uid://cggqt80vipekf"]
 
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_mibo4"]
-[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="2_wpr1e"]
+[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="2_0ujam"]
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="2_yl34n"]
+[ext_resource type="Texture2D" uid="uid://dgonfpeyoacsp" path="res://ui/crosshairs/crosshair060.png" id="3_0ujam"]
 [ext_resource type="Texture2D" uid="uid://dnqrkk37unvq5" path="res://weapons/machinegun/machinegun_machine gun_Base_color.png" id="3_wpr1e"]
-
-[sub_resource type="Resource" id="Resource_ee60p"]
-script = ExtResource("2_wpr1e")
-weapon_name = "Muscle Shack"
-weapon_description = "One person’s trash is another’s treasure. Found in a landfill, one of our scouting team members salvaged this absolute Old War beauty and now belongs in our ranks. Effective at mowing down enemies! Just try not to waste any ammo. It costs $400,000 ZargCoins to shoot this thing for 12 seconds."
-weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
-
-This gun is clip-fed, meaning that you only get what you get! Small knockback for each bullet fired."
-scene = "uid://cggqt80vipekf"
-price = 400
-metadata/_custom_type_script = "uid://cr1jig24m4jw0"
+[ext_resource type="PackedScene" uid="uid://bkxh5dfin23uo" path="res://weapons/machinegun/machine_gun_muzzle_flash.tscn" id="6_an0lx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hfif4"]
 resource_name = "Material"
@@ -57,12 +48,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_517ew")
 
-[node name="Machine Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh") instance=ExtResource("1_mibo4")]
-weapon_data = SubResource("Resource_ee60p")
+[node name="Machine Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_mibo4")]
+weapon_data = ExtResource("2_0ujam")
 weapon_mesh = NodePath("machinegun")
+muzzle_flash = [NodePath("Machine Gun Muzzle Flash")]
+weapon_type = 1
+crosshair_type = ExtResource("3_0ujam")
+meter_fill_value = 2.0
+min_damage = 14.0
+max_damage = 20.0
+knockback = 2.0
+magazine_size = 500
+ammo_capacity = 0
+reload_time = 0.0
+recoil_knockback = 2.0
+shake_intensity = 0.4
 
 [node name="machinegun" type="Node3D" parent="." index="3" unique_id=1309093443]
 
 [node name="Cube_009" type="MeshInstance3D" parent="machinegun" index="0" unique_id=1330923702]
 material_overlay = ExtResource("2_yl34n")
 mesh = SubResource("ArrayMesh_54w6i")
+
+[node name="Machine Gun Muzzle Flash" parent="." index="4" unique_id=1441817659 instance=ExtResource("6_an0lx")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, -0.89156705)

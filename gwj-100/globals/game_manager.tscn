@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://dk8jlt4clvump" path="res://weapons/shotgun/Shotgun.tres" id="5_cy0l5"]
 [ext_resource type="Resource" uid="uid://debofhycjbg7l" path="res://weapons/laser/Lasergun.tres" id="6_bwul2"]
 [ext_resource type="Script" uid="uid://ptmogfk63kui" path="res://weapons/upgrades/Upgrade.gd" id="7_aaxrh"]
+[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="7_wpr0k"]
 [ext_resource type="Resource" uid="uid://n4egyxwi4co2" path="res://weapons/upgrades/MeterUpgrade.tres" id="8_xo2a5"]
 [ext_resource type="Resource" uid="uid://6pfo7oh67f7p" path="res://weapons/upgrades/DamageUpgrade.tres" id="9_elunc"]
 [ext_resource type="Resource" uid="uid://erqaahcvlr8k" path="res://weapons/upgrades/perks/RegeneratingMag.tres" id="10_xo2a5"]
@@ -22,14 +23,15 @@
 [ext_resource type="PackedScene" uid="uid://c3sq43ir4da1j" path="res://weapons/rpg/rpg_non_lethal_bullet.tscn" id="18_ym6jx"]
 [ext_resource type="PackedScene" uid="uid://ccit7omj6agry" path="res://pickups/pickup.tscn" id="19_wfsat"]
 [ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="20_o5cta"]
+[ext_resource type="PackedScene" uid="uid://bkxh5dfin23uo" path="res://weapons/machinegun/machine_gun_muzzle_flash.tscn" id="24_bbcbu"]
 
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
-all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2")])
+all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2"), ExtResource("7_wpr0k")])
 starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("5_cy0l5")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
 perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("14_cb81y"), ExtResource("13_iwrrc")])
-keep_instantiated_scenes = Array[PackedScene]([ExtResource("13_bcegt"), ExtResource("14_1flef"), ExtResource("15_nux4v"), ExtResource("16_wpr0k"), ExtResource("17_bbcbu"), ExtResource("18_ym6jx"), ExtResource("19_wfsat"), ExtResource("20_o5cta")])
+keep_instantiated_scenes = Array[PackedScene]([ExtResource("13_bcegt"), ExtResource("14_1flef"), ExtResource("15_nux4v"), ExtResource("16_wpr0k"), ExtResource("17_bbcbu"), ExtResource("18_ym6jx"), ExtResource("19_wfsat"), ExtResource("20_o5cta"), ExtResource("24_bbcbu")])
 
 [node name="Prespawn Scenes" type="Node3D" parent="." unique_id=477664567]
 

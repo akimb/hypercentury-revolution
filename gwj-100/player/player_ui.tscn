@@ -159,6 +159,26 @@ shadow_size = 25
 shadow_color = Color(0, 0, 0, 0.972549)
 shadow_offset = Vector2(4.7, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_8523m"]
+font = ExtResource("15_hdq56")
+font_size = 80
+font_color = Color(1, 0.6745098, 1, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 25
+shadow_color = Color(0, 0, 0, 0.972549)
+shadow_offset = Vector2(4.7, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hdq56"]
+font = ExtResource("15_hdq56")
+font_size = 80
+font_color = Color(1, 0, 0, 1)
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 25
+shadow_color = Color(0, 0, 0, 0.972549)
+shadow_offset = Vector2(4.7, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_combobg"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
@@ -528,6 +548,46 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "8x"
 label_settings = SubResource("LabelSettings_g0o1p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HyperComboLabel" type="Label" parent="." unique_id=480536984]
+material = SubResource("ShaderMaterial_l5euh")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.88
+anchor_right = 0.45
+anchor_bottom = 0.88
+offset_left = -148.39996
+offset_top = -19.23999
+offset_right = 241.60004
+offset_bottom = 110.76001
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.2617994
+text = "hypercombo!!!"
+label_settings = SubResource("LabelSettings_8523m")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExtremeHyperComboLabel" type="Label" parent="." unique_id=876095140]
+material = SubResource("ShaderMaterial_l5euh")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_top = 0.88
+anchor_right = 0.45
+anchor_bottom = 0.88
+offset_left = -148.39996
+offset_top = -19.23999
+offset_right = 241.60004
+offset_bottom = 110.76001
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.2617994
+text = "extreme hypercombo!!!"
+label_settings = SubResource("LabelSettings_hdq56")
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -742,4 +742,4 @@ func get_player_vision_cone_point(
 	var actual_distance := (max_cone_z + max_cone_x) - (min_cone_z + min_cone_x)
 	var random_distance := actual_distance * randf_range(0.0, 1.0)
 	
-	return min_cone_z + random_distance
+	return (min_cone_z + random_distance).normalized()

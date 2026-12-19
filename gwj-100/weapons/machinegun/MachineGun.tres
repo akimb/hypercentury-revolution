@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://xh1e36vqjq6c"]
+
+[ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="1_kery6"]
+[ext_resource type="Texture2D" uid="uid://cnvvbmpdeco1u" path="res://ui/inputs/mouse_move.png" id="1_l6igm"]
+
+[resource]
+script = ExtResource("1_kery6")
+weapon_name = "Muscle Shack"
+weapon_description = "One person’s trash is another’s treasure. Found in a landfill, one of our scouting team members salvaged this absolute Old War beauty and now belongs in our ranks. Effective at mowing down enemies! Just try not to waste any ammo. It costs $400,000 ZargCoins to shoot this thing for 12 seconds."
+weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
+
+This gun is clip-fed, meaning that you only get what you get!"
+icon = ExtResource("1_l6igm")
+scene = "uid://cggqt80vipekf"
+price = 400
+metadata/_custom_type_script = "uid://cr1jig24m4jw0"
