@@ -30,7 +30,11 @@ func _ready() -> void:
 		damage = shooter.damage
 		damage_rand_ratio = shooter.damage_rand_ratio
 		shooter = shooter.player
-		
+	else:
+		# enemy shots don't come from a WeaponBase, so use the projectile's own range
+		damage = min_damage
+		damage_rand_ratio = max_damage / min_damage if min_damage > 0.0 else 1.0
+
 	if shooter:
 		shape_cast.add_exception(shooter)
 		add_collision_exception_with(shooter)
@@ -41,9 +45,9 @@ func _ready() -> void:
 
 func on_object_hit(body:Node, collision_point:Vector3 = global_position) -> void:
 
-	if body.has_method("calculate_damage"):
-		if not explosion_on_hit:
-			on_hit_damage = floorf(randf_range(damage, damage*damage_rand_ratio))
+	on_hit_damage = floorf(randf_range(damage, damage*damage_rand_ratio))
+	# explosive projectiles deal their damage through the explosion instead of the direct hit
+	if body.has_method("calculate_damage") and not explosion_on_hit:
 		body.calculate_damage(on_hit_damage)
 	if spawn_on_hit != null:
 		var n_on_hit := spawn_on_hit.instantiate() as Node3D

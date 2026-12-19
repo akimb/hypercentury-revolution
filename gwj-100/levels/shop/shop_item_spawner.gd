@@ -10,6 +10,7 @@ class_name ShopItemSpawner extends Marker3D
 @onready var shop_ui: Control = %"Shop UI"
 @onready var animated_badge: AnimatedSprite3D = $ItemAnchor/BadgeAnchor/AnimatedBadge
 @onready var badge: Sprite3D = $ItemAnchor/BadgeAnchor/Badge
+@onready var item_price: Label3D = $ItemPrice
 
 var player : Player
 var bob_height := 0.1
@@ -63,7 +64,7 @@ func set_display() -> void:
 	display_mesh.show()
 	item_anchor.add_child(display_mesh)
 	item_name.text = weapon.weapon_name
-
+	item_price.text = str(offer.cost(GameManager.stacks(offer, weapon))) + " zc"
 	if offer is WeaponData:
 		badge_anchor.visible = false
 		item_type.modulate = Color("#4DD0FF")
@@ -89,13 +90,32 @@ func set_display() -> void:
 		item_type.modulate = Color("#FF5AD9")
 
 func show_item_description() -> void:
-	if d is WeaponBase:
-		shop_ui.current_spawner = self
-		shop_ui.show()
+	shop_ui.current_spawner = self
+	shop_ui.show()
+	if offer is WeaponData:
+		
+
 		shop_ui.item_name.text = d.weapon_data.weapon_name
 		shop_ui.item_description.text = d.weapon_data.weapon_description
 		shop_ui.item_firing_type.text = d.get_weapon_type_name()
 		shop_ui.item_subtext.text = d.weapon_data.weapon_subtext
+		shop_ui.set_buy_text(GameManager.total_money >= offer.cost(GameManager.stacks(offer,weapon)))
+		shop_ui.item_description_card.show()
+		
+	elif offer is Perk:
+		shop_ui.item_name.text = offer.title
+		shop_ui.item_subtext.text = offer.description
+		shop_ui.item_firing_type.text = ""
+		shop_ui.set_buy_text(GameManager.total_money >= offer.cost(GameManager.stacks(offer,weapon)))
+		shop_ui.item_description_card.hide()
+	elif offer is Upgrade:
+		shop_ui.item_name.text = offer.title
+		shop_ui.item_subtext.text = offer.description
+		shop_ui.item_firing_type.text = ""
+		shop_ui.set_buy_text(GameManager.total_money >= offer.cost(GameManager.stacks(offer,weapon)))
+		shop_ui.item_description_card.hide()
+
+
 
 func buy():
 	item_name.hide()
@@ -110,7 +130,7 @@ func hide_item_description() -> void:
 	shop_ui.hide()
 
 func _on_descriptor_area_body_entered(body: Node3D) -> void:
-	if body is Player:
+	if body is Player && item_type.text != "SOLD!":
 		show_item_description()
 
 

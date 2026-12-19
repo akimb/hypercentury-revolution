@@ -92,6 +92,12 @@ display_item = ExtResource("6_8yb8m")
 
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("2_yfwmk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.528789, 1, 2.4899745)
+top_speed = 4.0
+start_accel = 8.0
+decelerate_speed = 50.0
+grip = 15.0
+coast_friction = 8.0
+skid_friction = 50.0
 
 [node name="Lighting" type="Node3D" parent="." unique_id=1888577939]
 

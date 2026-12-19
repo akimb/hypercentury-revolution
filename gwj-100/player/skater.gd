@@ -7,6 +7,10 @@ signal ground_pounded(combo:int)
 signal spin_combo_changed(combo:int, window:float)
 # 0 to 1 towards the next combo
 signal spin_progress_changed(progress:float)
+signal died
+
+const DAMAGE_NUMBER_COLOR := Color(1.0, 0.15, 0.15)
+var dead:bool = false
 const GRAVITY:float = 9.8
 @onready var spin_combo_sound: AudioStreamPlayer3D = $SpinComboSound
 @onready var player_ui: Control = $"CameraRig/SpringArm3D/Main Camera/Player UI"
@@ -27,6 +31,8 @@ const GRAVITY:float = 9.8
 @export var decelerate_speed:float = 25.0
 @export var bump_speed:float = 5.0
 @export var grip:float = 10.0
+## extra braking (m/s per second) when grounded and not holding forward/backward. 0 = normal coasting
+@export var coast_friction:float = 0.0
 @export var min_uphill_accel:float = 1.5
 @export var visual_lean_deg:float = 20.0
 
@@ -55,6 +61,8 @@ const GRAVITY:float = 9.8
 @export_range(0.0, 1.0) var land_min_up_dot:float = 0.25
 @export_flags_3d_physics var landing_mask:int = 1
 @export_range(45.0, 90.0) var vert_angle_deg:float = 85.0
+## steepest surface you can attach to when landing from regular air (vert air ignores this)
+@export_range(0.0, 90.0) var land_max_angle_deg:float = 85.0
 @export_range(-1.0, 1.0) var crash_min_up_dot:float = 0.5
 @export var vert_release_drop:float = 0.1
 @export_range(0.0, 1.0) var vert_exit_min_up:float = 0.7
@@ -114,7 +122,8 @@ const BIG_AIR_MONEY_PER_SEC:int = 20
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	health_bar.value = 0.0
+	health_bar.max_value = player_max_health
+	health_bar.value = player_max_health
 	meter_bar.value = 0.0
 
 	player_ui.show()
@@ -136,12 +145,17 @@ func _physics_process(delta:float) -> void:
 	var sum:Vector3 = Vector3.ZERO
 	var hits:int = 0
 	var vert_launching:bool = steep_timer > 0.0 && velocity.y > 0.0
+	# landing from normal air: don't stick to walls (vert air is allowed back onto the ramp)
+	var block_walls:bool = !was_grounded && !vert_hold && !vert_air
+	var min_land_up:float = cos(deg_to_rad(land_max_angle_deg))
 
 	not_all_rays_colliding = false
 	for ray in rays:
 		if ray.is_colliding():
 			var n:Vector3 = ray.get_collision_normal()
 			if (vert_launching || vert_holding()) && n.y > 0.5:
+				continue
+			if block_walls && n.y < min_land_up:
 				continue
 			if n.dot(global_basis.y) > 0.4:
 				var weight:float = 1.0 / max(ray_height(ray), 0.05)
@@ -236,6 +250,9 @@ func _physics_process(delta:float) -> void:
 			if accel < min_uphill_accel:
 				velocity += forward * (min_uphill_accel - accel) * delta
 
+		if coast_friction > 0.0 && !Input.is_action_pressed("forward") && !Input.is_action_pressed("backward"):
+			velocity = velocity.move_toward(Vector3.ZERO, coast_friction * delta)
+
 
 
 	is_grounded = grounded
@@ -282,6 +299,8 @@ func _physics_process(delta:float) -> void:
 @export var pound_explosion_data:ExplosionData
 @export var pound_damage:float = 20.0
 @export_group("")
+
+
 
 var air_spin_vel:float = 0.0
 var skidding:bool = false
@@ -455,7 +474,18 @@ func rotate_board_toward(target_up:Vector3, weight:float) -> void:
 
 
 func calculate_damage(dmg:float) -> void:
-	return
+	if dead or dmg <= 0.0:
+		return
+	health_bar.value = max(health_bar.value - dmg, 0.0)
+	spawn_damage_number(dmg)
+	if health_bar.value <= 0.0:
+		dead = true
+		died.emit()
+
+func spawn_damage_number(dmg:float) -> void:
+	var number := BaseEnemy._get_damage_number()
+	get_tree().current_scene.add_child(number)
+	number.set_values_and_animate(str(roundi(dmg)), global_position + Vector3.UP * 1.2, 1.0, 1.0, Color.RED)
 
 func reset_orientation() -> bool:
 

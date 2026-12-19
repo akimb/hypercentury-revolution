@@ -57,7 +57,7 @@ func _input(event: InputEvent) -> void:
 		var current_spawner:ShopItemSpawner = shop_ui.current_spawner
 		if current_spawner:
 			
-			if GameManager.total_money >= current_spawner.offer.price:
+			if GameManager.total_money >= current_spawner.offer.cost(GameManager.stacks(current_spawner.offer,current_spawner.weapon)):
 				print("Bought ", current_spawner.offer, " for ", current_spawner.weapon)
 				GameManager.remove_money(current_spawner.offer.price)
 				GameManager.purchased_buyable(current_spawner.offer, current_spawner.weapon)
