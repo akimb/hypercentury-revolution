@@ -92,7 +92,7 @@ func owns(w: WeaponData) -> bool:
 func _process(_delta: float) -> void:
 	pass
 
-# debug keys, tap ~ 5 times fast to unlock, f5 shop f6 level 1 f7 money f8 enemy 9 timer to 6s
+# debug keys, tap ~ 5 times fast to unlock, f5 shop f6 level 1 f7 money f8 enemy 7 die 8 all guns 9 timer to 6s
 var debug := false
 var taps := 0
 var last_tap := 0
@@ -116,6 +116,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			add_money(1000)
 		elif event.keycode == KEY_F8:
 			spawn_enemy_in_front()
+		elif event.keycode == KEY_7:
+			var p := get_tree().get_first_node_in_group("player") as Player
+			if p and not p.dead:
+				p.calculate_damage(99999.0)
+				p.calculate_damage(99999.0)
+		elif event.keycode == KEY_8:
+			for w in unowned():
+				owned.append(w)
+			weapons_changed.emit()
 		elif event.keycode == KEY_9:
 			var level := get_tree().current_scene as LevelHandler
 			if level and not level.level_timer.is_stopped():

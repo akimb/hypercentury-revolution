@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://hqiqa5tomcww" path="res://sounds/sfx/power_punch_sfx.ogg" id="12_7suan"]
 [ext_resource type="AudioStream" uid="uid://bxg5dno0e5u0" path="res://sounds/ui/menu_futuristic_clicking.ogg" id="12_bmvmn"]
 [ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="13_nd1oj"]
-[ext_resource type="AudioStream" uid="uid://csvk5f4imn7pd" path="res://sounds/music/Lawson.ogg" id="14_nd1oj"]
+[ext_resource type="AudioStream" uid="uid://csvk5f4imn7pd" path="res://sounds/music/LAWSON.ogg" id="14_nd1oj"]
 [ext_resource type="AudioStream" uid="uid://cld10vgf7dch3" path="res://sounds/music/Digboy!.ogg" id="15_3y1tf"]
 [ext_resource type="AudioStream" uid="uid://bmmn4ugsho15b" path="res://sounds/sfx/portal.ogg" id="15_u15it"]
 [ext_resource type="AudioStream" uid="uid://dqfgtgo07pme5" path="res://sounds/sfx/kaching.ogg" id="16_0gc8l"]

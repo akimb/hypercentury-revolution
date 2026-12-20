@@ -16,8 +16,8 @@ weapon_mesh = NodePath("shotgun2")
 muzzle_flash = [NodePath("Shotgun Muzzle Flash"), NodePath("Shotgun Muzzle Flash2")]
 crosshair_type = ExtResource("3_f42wg")
 meter_fill_value = 10.0
-min_damage = 3.0
-max_damage = 4.0
+min_damage = 6.0
+max_damage = 8.0
 weapon_range = 15.0
 magazine_size = 2
 ammo_capacity = 50
@@ -26,7 +26,7 @@ reload_time = 1.5
 recoil_knockback = 5.0
 shake_intensity = 0.5
 spread_shot = true
-spread_radius = 6.0
+spread_radius = 5.0
 tracer_color = Color(1, 0.06666667, 0, 1)
 
 [node name="shotgun2" parent="." index="0" unique_id=620456523 instance=ExtResource("5_f42wg")]

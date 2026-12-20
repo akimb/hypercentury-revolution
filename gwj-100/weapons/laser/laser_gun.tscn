@@ -10,9 +10,9 @@
 [node name="Laser Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_ttshv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068300664, -0.103158884)
 script = ExtResource("2_qmq5g")
-min_cooldown = 0.2
-cooldown_step = 0.05
-damage_growth = 2.0
+min_cooldown = 0.1
+cooldown_step = 0.025
+damage_growth = 1.0373
 max_meter_multiplier = 1.5
 max_damage_multiplier = 3.0
 weapon_data = ExtResource("3_l2jly")
@@ -21,14 +21,14 @@ muzzle_flash = [NodePath("Laser Muzzle Flash")]
 weapon_type = 3
 crosshair_type = ExtResource("2_w5coy")
 meter_fill_value = 0.5
-min_damage = 5.0
-max_damage = 6.0
+min_damage = 2.5
+max_damage = 3.0
 weapon_range = 1000.0
 magazine_size = 60
 ammo_capacity = 300
 ammo_per_shot = 2
 charge_time = 1.0
-rate_of_fire = 2.0
+rate_of_fire = 4.0
 reload_time = 0.5
 shake_intensity = 0.0
 

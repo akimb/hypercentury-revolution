@@ -497,9 +497,10 @@ func calculate_damage(dmg:float) -> void:
 		died.emit()
 
 func spawn_damage_number(dmg:float) -> void:
-	var number := BaseEnemy._get_damage_number()
-	get_tree().current_scene.add_child(number)
-	number.set_values_and_animate(str(roundi(dmg)), global_position + Vector3.UP * 1.2, 1.0, 1.0, Color.RED)
+	if is_inside_tree():
+		var number := BaseEnemy._get_damage_number()
+		get_tree().current_scene.add_child(number)
+		number.set_values_and_animate(str(roundi(dmg)), global_position + Vector3.UP * 1.2, 1.0, 1.0, Color.RED)
 
 func reset_orientation() -> bool:
 
