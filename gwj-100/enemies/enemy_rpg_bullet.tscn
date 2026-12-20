@@ -8,6 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("3_rlvh0")
 hit_mask = 3
+damage_bullet_ratio = 5.0
 radius = 1.0
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
@@ -44,8 +45,8 @@ max_contacts_reported = 4
 initial_velocity = Vector3(0, 0, -50)
 projectile_lifetime = 0.0
 explosion_on_hit = SubResource("Resource_wiw7v")
-min_damage = 90.0
-max_damage = 110.0
+min_damage = 2.0
+max_damage = 2.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=792717264]
 mesh = SubResource("SphereMesh_3ciqn")

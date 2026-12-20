@@ -10,7 +10,8 @@ resource_local_to_scene = true
 script = ExtResource("3_xntnb")
 hit_self = true
 hit_mask = 7
-damage_bullet_ratio = 1.0
+damage_bullet_ratio = 0.2
+radius = 5.0
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb7sg"]

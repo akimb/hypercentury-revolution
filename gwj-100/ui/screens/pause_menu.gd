@@ -2,8 +2,13 @@ extends CanvasLayer
 
 const MAIN_MENU := "uid://bkj2d523r3wva"
 
+const SETTINGS_MENU := preload("res://ui/screens/settings_menu.tscn")
+
 @onready var menu: Control = $Menu
 @onready var resume: Button = $Menu/Buttons/Resume
+@onready var title: Control = $Menu/Title
+@onready var buttons: Control = $Menu/Buttons
+@onready var settings_button: Button = $Menu/Buttons/Settings
 
 func _ready() -> void:
 	menu.hide()
@@ -27,7 +32,14 @@ func _on_resume_pressed() -> void:
 	set_paused(false)
 
 func _on_settings_pressed() -> void:
-	pass
+	var s := SETTINGS_MENU.instantiate() as SettingsMenu
+	menu.add_child(s)
+	title.hide()
+	buttons.hide()
+	s.closed.connect(func() -> void:
+		title.show()
+		buttons.show()
+		settings_button.grab_focus())
 
 func _on_main_menu_pressed() -> void:
 	set_paused(false)

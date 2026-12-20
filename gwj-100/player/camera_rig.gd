@@ -13,6 +13,11 @@ extends Node3D
 @export var max_follow_pitch_deg := 60.0
 @export var shoulder_offset := 0.6
 @export var swap_time := 0.5
+@export var fov_boost := 10.0
+
+const FOV_MIN_SPD := 6.0
+const FOV_MAX_SPD := 22.0
+const FOV_EASE := 4.0
 @onready var main_camera: Camera3D = $"SpringArm3D/Main Camera"
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
@@ -26,7 +31,9 @@ var shoulder := 0.0
 var left_perspective := false
 var aiming := false
 var tween : Tween
- 
+var aim_fov := 0.0
+var spd_fov := 0.0
+
  
 func _ready() -> void:
 	main_camera.fov = Settings.fov
@@ -43,10 +50,11 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 	
-		yaw -= event.relative.x * mouse_sensitivity
-		
+		var sens := mouse_sensitivity * Settings.sens
+		yaw -= event.relative.x * sens
+
 		pitch = clampf(
-			pitch - event.relative.y * mouse_sensitivity,
+			pitch - event.relative.y * sens,
 			deg_to_rad(min_pitch_deg),
 			deg_to_rad(max_pitch_deg)
 		)
@@ -64,9 +72,13 @@ func aim_tweener(adjustment: float = 0.0) -> void:
 		tween.kill()
 	
 	tween = create_tween()
-	tween.tween_property(main_camera, "fov", Settings.fov + adjustment, 0.2)
+	tween.tween_property(self, "aim_fov", adjustment, 0.2)
 
 func _process(delta: float) -> void:
+	var fov_goal := 0.0 if Settings.no_speed_fov else fov_boost * smoothstep(FOV_MIN_SPD, FOV_MAX_SPD, target.velocity.length())
+	spd_fov = lerpf(spd_fov, fov_goal, 1.0 - exp(-FOV_EASE * delta))
+	main_camera.fov = Settings.fov + aim_fov + spd_fov
+
 	var t := target.get_global_transform_interpolated()
 	var goal := t.origin + Vector3.UP * height
 	pivot = pivot.lerp(goal, 1.0 - exp(-follow_speed * delta))
@@ -79,6 +91,7 @@ func _process(delta: float) -> void:
 		var turned := wrapf(new_heading - heading, -PI, PI)
 		heading = new_heading
 		if follow_ground_turns \
+				and not Settings.no_cam_follow \
 				and target.is_grounded \
 				and not target.skidding \
 				and flat_len > cos(deg_to_rad(max_follow_pitch_deg)) \

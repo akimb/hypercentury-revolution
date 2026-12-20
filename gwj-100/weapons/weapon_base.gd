@@ -10,6 +10,7 @@ enum WEAPON_TYPE {
 	CHARGE_FULL_AUTO,
 }
 
+
 #@export var weapon_name : String
 @export var weapon_data:WeaponData
 #@export_multiline("Weapon Description") var weapon_description : String
@@ -54,6 +55,10 @@ var damage_rand_ratio := 1.0
 @export var spread_radius := 5.0
 @export_group("")
 
+@export var tracer_color := Color(1.0, 0.85, 0.5)
+
+
+@onready var tracer_scene: PackedScene = preload("uid://4ecqlg8hoytw")
 @onready var cooldown_timer: Timer = $"Cooldown Timer"
 @onready var projectile_spawn_point: Marker3D = $"Projectile Spawn Point"
 @onready var charge_ready_particle: MeshInstance3D = $"Charge Ready Particle"
@@ -65,6 +70,7 @@ var can_shoot := true
 var charge := 0.0
 var reloading := false
 var trigger_locked := false
+var spun := false
 var player : Player
 var max_ammo_capacity := 0
 
@@ -75,6 +81,15 @@ var current_ammo: int = magazine_size:
 	set(value):
 		current_ammo = value
 		ammo_changed.emit()
+
+
+func _spawn_tracer(to: Vector3) -> void:
+
+	if not tracer_scene || projectile_weapon:
+		return
+	var t: Tracer = tracer_scene.instantiate()
+	get_tree().current_scene.add_child(t) 
+	t.fire(projectile_spawn_point.global_position, to, tracer_color)
 
 func _ready() -> void:
 	
@@ -91,6 +106,17 @@ func _ready() -> void:
 	apply_upgrades()
 
 func _physics_process(delta: float) -> void:
+	if player and player.is_spinning_attack:
+		if not spun:
+			spun = true
+			charge = 0.0
+			charge_ready_particle.hide()
+			SoundBus.charge_ready.stop()
+			_stop_charge_full_auto_sfx()
+		shooting = false
+		return
+	spun = false
+
 	if trigger_locked:
 		shooting = false
 		trigger_locked = Input.is_action_pressed("shoot")
@@ -300,11 +326,13 @@ func _get_hit_collision() -> void:
 		var dir := aim + camera.global_basis.x * cos(a) * r + camera.global_basis.y * sin(a) * r
 		query.to = from + dir.normalized() * weapon_range
 		var hit := space.intersect_ray(query)
+		_spawn_tracer(hit.position if hit else query.to)
 		#if hit:
 		#	draw_debug_sphere(hit)
 		if hit and hit.collider is EnemyHitbox:
 			var enemy: BaseEnemy = hit.collider.enemy
 			hits[enemy] = hits.get(enemy, 0) + 1
+			enemy.hit_fx(hit.position, hit.normal)
 
 	for enemy in hits:
 		on_hit_enemy(enemy, hits[enemy])
@@ -316,7 +344,20 @@ func get_bullet_scene() -> PackedScene:
 func _spawn_projectile() -> void:
 	var b := get_bullet_scene().instantiate()
 	b.shooter = self
-	b.global_transform = projectile_spawn_point.global_transform
+	var cam := get_viewport().get_camera_3d()
+	var mid := get_viewport().get_visible_rect().size / 2.0
+	var from := cam.project_ray_origin(mid)
+	var to := from + cam.project_ray_normal(mid) * weapon_range
+	var q := PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF & ~(1 << 4))
+	q.exclude = [cam.owner.get_rid()] if cam.owner is CollisionObject3D else []
+	q.collide_with_areas = true
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+
+	var xf := projectile_spawn_point.global_transform
+	var dir := xf.origin.direction_to(hit.position if hit else to)
+	if dir.dot(-xf.basis.z) > 0.0:
+		xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
+	b.global_transform = xf
 	get_tree().current_scene.add_child(b)
 
 func get_weapon_type_name() -> String:

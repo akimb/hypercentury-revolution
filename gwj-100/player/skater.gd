@@ -23,14 +23,15 @@ const GRAVITY:float = 9.8
 @export var jump_velocity:float = 5.0
 @export var maximum_air_time:float = 0.25
 @export var lean_speed:float = 6.0
-@export var turn_rate_slow:float = 2.5
+@export var turn_rate_slow:float = 3.0
 @export var turn_rate_fast:float = 1.0
 @export var top_speed:float = 15.0
 @export var start_accel:float = 12.0
 @export var cruise_accel:float = 3.0
 @export var decelerate_speed:float = 25.0
+var brake:float = 5.0
 @export var bump_speed:float = 5.0
-@export var grip:float = 10.0
+@export var grip:float = 12.0
 ## extra braking (m/s per second) when grounded and not holding forward/backward. 0 = normal coasting
 @export var coast_friction:float = 0.0
 @export var min_uphill_accel:float = 1.5
@@ -228,7 +229,7 @@ func _physics_process(delta:float) -> void:
 		if Input.is_action_pressed("forward"):
 			velocity += forward * delta * push
 		if Input.is_action_pressed("backward"):
-			velocity -= forward * delta * 3.0
+			velocity -= forward * delta * brake
 
 	if Input.is_action_just_pressed("jump"):
 		if grounded:
@@ -301,6 +302,10 @@ func _physics_process(delta:float) -> void:
 @export var pound_explosion_data:ExplosionData
 @export var pound_damage:float = 20.0
 @export_group("")
+
+const SPIN_DMG:float = 0.1
+const MASH_RATE:float = 10.0
+var mash_t:float = 0.0
 
 
 
@@ -477,6 +482,8 @@ func rotate_board_toward(target_up:Vector3, weight:float) -> void:
 func calculate_damage(dmg:float) -> void:
 	if dead or dmg <= 0.0:
 		return
+	if is_spinning_attack:
+		dmg *= SPIN_DMG
 	health_bar.value = max(health_bar.value - dmg, 0.0)
 	spawn_damage_number(dmg)
 	if health_bar.value <= 0.0:
@@ -600,7 +607,15 @@ func process_spin_attack(delta:float, grounded:bool) -> void:
 
 	pose_spin_attack(delta)
 	if spin_state == SpinState.SPINNING:
-		if Input.is_action_just_pressed("jump"):
+		var mash := Input.is_action_just_pressed("jump")
+		if mash:
+			mash_t = 1.0 / MASH_RATE
+		elif Settings.auto_mash and Input.is_action_pressed("jump"):
+			mash_t -= delta
+			if mash_t <= 0.0:
+				mash_t += 1.0 / MASH_RATE
+				mash = true
+		if mash:
 			add_spin_progress()
 		velocity.x = spin_drift.x
 		velocity.z = spin_drift.z

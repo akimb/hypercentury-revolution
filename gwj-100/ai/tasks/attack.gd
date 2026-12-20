@@ -24,7 +24,20 @@ func shoot_at_player() -> void:
 		return
 	agent.anim_player.play("shoot", 0.5)
 	var b := agent.enemy_projectile.instantiate() as Node3D
-	b.global_transform = agent.bullet_spawner.global_transform
+	var xf: Transform3D = agent.bullet_spawner.global_transform
+	var aim: Vector3 = agent.player.global_position
+	if b is Projectile and b.initial_velocity != Vector3.ZERO:
+		var spd: float = b.initial_velocity.length()
+		var grav: Vector3 = agent.get_gravity() * b.gravity_scale
+		var t := xf.origin.distance_to(aim) / spd
+		for i in 2:
+			aim = agent.predict(t * agent.conf)
+			t = xf.origin.distance_to(aim) / spd
+		aim -= 0.5 * grav * t * t
+	var dir := xf.origin.direction_to(aim)
+	if not dir.is_zero_approx():
+		xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
+	b.global_transform = xf
 	b.shooter = agent
 	agent.get_tree().current_scene.add_child(b)
 	shoot_once = false

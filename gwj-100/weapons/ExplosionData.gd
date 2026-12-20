@@ -25,7 +25,8 @@ func spawn(parent: Node, pos: Vector3, bd:float) -> void:
 	if color:
 		
 		node.set_color(color)
+	node.position = parent.to_local(pos) if parent is Node3D else pos
 	parent.add_child(node)
+	node.reset_physics_interpolation()
 
 	node.damage_area.collision_mask = hit_mask
-	node.global_position = pos

@@ -1,0 +1,194 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/screens/settings_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/ui_themes/settings_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://c4mpx2q7ilxsc" path="res://ui/fonts/08 Underground.ttf" id="3_title"]
+
+[node name="Settings Menu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3882353, 0.5411765, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 72
+text = "settings"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="MouseSensitivityLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+text = "Mouse Sensitivity"
+
+[node name="MouseSensitivity" type="HSlider" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="MouseSensitivityValue" type="Label" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "1.00x"
+
+[node name="FOVLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+text = "Field of View"
+
+[node name="FOV" type="HSlider" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 60.0
+max_value = 110.0
+value = 80.0
+
+[node name="FOVValue" type="Label" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "80"
+
+[node name="MasterVolumeLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterVolume" type="HSlider" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+size_flags_vertical = 4
+step = 1.0
+value = 100.0
+
+[node name="MasterVolumeValue" type="Label" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "100%"
+
+[node name="MusicVolumeLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicVolume" type="HSlider" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+size_flags_vertical = 4
+step = 1.0
+value = 100.0
+
+[node name="MusicVolumeValue" type="Label" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "100%"
+
+[node name="SFXVolumeLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SFXVolume" type="HSlider" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 32)
+layout_mode = 2
+size_flags_vertical = 4
+step = 1.0
+value = 100.0
+
+[node name="SFXVolumeValue" type="Label" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "100%"
+
+[node name="AutoMashLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+tooltip_text = "Hold jump during a spin trick to mash it automatically"
+mouse_filter = 1
+text = "Auto Mash Space"
+
+[node name="AutoMash" type="CheckButton" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="AutoMashSpacer" type="Control" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+
+[node name="CameraNeverFollowsLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+tooltip_text = "The camera stays where you aim it instead of swinging around with your turns"
+mouse_filter = 1
+text = "Camera Never Follows Turns"
+
+[node name="CameraNeverFollows" type="CheckButton" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="CameraNeverFollowsSpacer" type="Control" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+
+[node name="NoSpeedFOVLabel" type="Label" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+tooltip_text = "Keep the field of view the same at any speed"
+mouse_filter = 1
+text = "No Speed FOV"
+
+[node name="NoSpeedFOV" type="CheckButton" parent="Panel/Margin/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="NoSpeedFOVSpacer" type="Control" parent="Panel/Margin/VBox/Grid"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

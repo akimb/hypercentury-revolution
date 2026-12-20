@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://hi8w800w1g8h"]
+
+[ext_resource type="Resource" uid="uid://ue8y672qcx42" path="res://weapons/rpg/RPG.tres" id="1_b73e0"]
+[ext_resource type="Texture2D" uid="uid://mjdvd2imklx2" path="res://weapons/upgrades/perks/TripleWarheads.png" id="2_7o5jh"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="3_ljhiv"]
+
+[resource]
+script = ExtResource("3_ljhiv")
+for_weapon = ExtResource("1_b73e0")
+title = "Triple Warheads"
+icon = ExtResource("2_7o5jh")
+stat = &"triple_warheads"
+amount = 1.0
+description = "We broke space to fit 3 tims the amount of warheads in your rpg! Now go and cause mayhem!"
+price = 500
+metadata/_custom_type_script = "uid://cag25s246uo3t"

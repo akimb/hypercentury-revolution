@@ -9,6 +9,8 @@ class_name BaseEnemy extends CharacterBody3D
 @export var stun_time := 1.0
 @export var anim_player : AnimationPlayer
 
+@export var lag := 0.4
+
 @onready var damage_number_spawnpoint: Marker3D = $"Damage Number Spawnpoint"
 @onready var attack_range: Area3D = $"Attack Range"
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
@@ -26,6 +28,7 @@ class_name BaseEnemy extends CharacterBody3D
 @onready var death: LimboState = $"State Machine/Death"
 @onready var target_tracker: Marker3D = $"Target Tracker"
 @onready var look_at_modifier_3d: LookAtModifier3D = $enemy_robot2/Armature/Skeleton3D/LookAtModifier3D
+@onready var on_hit_sound: AudioStreamPlayer3D = $OnHitSound
 
 var knockback := Vector3.ZERO
 const KNOCKBACK_DECAY := 30.0
@@ -40,7 +43,25 @@ var scaling_wall := false
 var player_in_range := false
 
 var previous_state : LimboState
+
+const LEAD_TIME := 1.5
+const TOL := 0.3
+const JUKE := 0.5
+const STEP := 0.2
+const MIN_SPD := 1.0
+
+var conf := 0.0
+var spd := 0.0
+var head := 0.0
+var raw_head := 0.0
+var has_head := false
+var yaw := 0.0
+var vy := 0.0
+var guess := Vector3.ZERO
+var guess_t := 0.0
+
 const DAMAGE_NUMBER := preload("uid://c830anl422bor")
+const HIT_FX := preload("res://vfx/particles/electric_hit.tscn")
 var no_turning_states : Array[LimboState]
 var current_health : float = max_health:
 	set(value):
@@ -72,6 +93,33 @@ func _physics_process(delta: float) -> void:
 	if player:
 		target_tracker.global_position = player.global_position
 	look_at_player()
+
+	var vel := player.velocity
+	var flat := Vector2(vel.x, vel.z).length()
+	var k := 1.0 - exp(-delta / lag)
+	if flat > MIN_SPD:
+		var raw := atan2(vel.z, vel.x)
+		if not has_head:
+			has_head = true
+			raw_head = raw
+			head = raw
+		var d := wrapf(raw - raw_head, -PI, PI)
+		raw_head += d
+		head = lerpf(head, raw_head, k)
+		yaw = lerpf(yaw, d / delta, k)
+	spd = lerpf(spd, flat, k)
+	vy = lerpf(vy, 0.0 if player.is_on_floor() else vel.y, k)
+
+	guess_t -= delta
+	if guess_t <= 0.0:
+		guess_t += STEP
+		var moved := vel.length() * STEP
+		if moved > 1.0:
+			if player.global_position.distance_to(guess) < moved * TOL:
+				conf = minf(conf + STEP / LEAD_TIME, 1.0)
+			else:
+				conf = maxf(conf - JUKE, 0.0)
+		guess = predict(STEP)
 	
 	
 	velocity += knockback
@@ -95,6 +143,17 @@ func check_wall_slam() -> void:
 		if impact > WALL_SLAM_MIN_SPEED:
 			calculate_damage((impact - WALL_SLAM_MIN_SPEED) * WALL_SLAM_DAMAGE)
 
+func predict(t: float) -> Vector3:
+	var pos := player.global_position
+	if not has_head or t <= 0.0:
+		return pos
+	var h := head + yaw * lag
+	var off := Vector3(cos(h), 0.0, sin(h)) * spd * t
+	if absf(yaw) > 0.05:
+		off = Vector3(sin(h + yaw * t) - sin(h), 0.0, cos(h) - cos(h + yaw * t)) * spd / yaw
+	off.y = vy * t
+	return pos + off
+
 func look_at_player() -> void:
 	if not player:
 		return
@@ -108,9 +167,11 @@ func look_at_player() -> void:
 		look_at(target, Vector3.UP, true)
 
 func calculate_damage(damage : float, show_number := true) -> void:
+	
 	if state_machine.get_active_state() == death:
 		return
 
+	on_hit_sound.play(0)
 	current_health -= damage
 	if show_number:
 		spawn_damage_number(damage)
@@ -128,6 +189,18 @@ func calculate_damage(damage : float, show_number := true) -> void:
 		previous_state = current
 	
 	state_machine.change_active_state(hurt)
+
+func hit_fx(pos: Vector3, n := Vector3.ZERO) -> void:
+	if n.is_zero_approx():
+		n = (pos - global_position.lerp(damage_number_spawnpoint.global_position, 0.5)).normalized()
+		if n.is_zero_approx():
+			n = Vector3.UP
+	var side := Vector3.RIGHT if absf(n.dot(Vector3.RIGHT)) < 0.99 else Vector3.FORWARD
+	var x := side.cross(n).normalized()
+	var fx := HIT_FX.instantiate() as Node3D
+	fx.transform = Transform3D(Basis(x, n, x.cross(n)), pos)
+	get_tree().current_scene.add_child(fx)
+	fx.reset_physics_interpolation()
 
 func spawn_damage_number(damage_value : float) -> void:
 	var number := _get_damage_number()

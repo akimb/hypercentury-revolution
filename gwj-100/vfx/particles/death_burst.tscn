@@ -1,0 +1,146 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://vfx/particles/death_burst.gd" id="1_death"]
+[ext_resource type="PackedScene" path="res://vfx/particles/electric_hit.tscn" id="2_ehit"]
+[ext_resource type="Texture2D" uid="uid://dpeb1ur8x6c34" path="res://vfx/textures/smoke_01.png" id="3_smoke"]
+[ext_resource type="Texture2D" uid="uid://636wx8bfytnu" path="res://vfx/textures/Ring01.png" id="4_burst"]
+[ext_resource type="Texture2D" uid="uid://kksvqtnw5tw0" path="res://vfx/textures/Ring02.png" id="5_ring"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blast"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.55, 0.85, 1, 1)
+albedo_texture = ExtResource("4_burst")
+disable_receive_shadows = true
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_blast"]
+material = SubResource("StandardMaterial3D_blast")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shockwave"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.35, 0.75, 1, 1)
+albedo_texture = ExtResource("5_ring")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_shockwave"]
+material = SubResource("StandardMaterial3D_shockwave")
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_debris"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_debris"]
+material = SubResource("StandardMaterial3D_debris")
+size = Vector3(0.1, 0.06, 0.08)
+
+[sub_resource type="Curve" id="Curve_debris_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smoke"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_smoke")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_smoke"]
+material = SubResource("StandardMaterial3D_smoke")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="Curve" id="Curve_smoke_scale"]
+_data = [Vector2(0, 0.4), 0.0, 1.5, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.35, 0.35, 0.38, 0, 0.3, 0.3, 0.33, 0.75, 0.22, 0.22, 0.25, 0.45, 0.2, 0.2, 0.22, 0)
+
+[node name="Death Burst" type="Node3D"]
+script = ExtResource("1_death")
+
+[node name="Electric Burst" parent="." instance=ExtResource("2_ehit")]
+flash_on = true
+arcs_on = true
+big = true
+
+[node name="Sparks" parent="Electric Burst"]
+amount = 40
+lifetime = 0.6
+spread = 100.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+
+[node name="Flash" parent="Electric Burst"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="Blast Flash" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_blast")
+
+[node name="Shockwave" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_shockwave")
+
+[node name="Debris" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 10
+lifetime = 1.2
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_debris")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 65.0
+gravity = Vector3(0, -15, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+angular_velocity_min = -540.0
+angular_velocity_max = 540.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+scale_amount_curve = SubResource("Curve_debris_scale")
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 24
+lifetime = 2.0
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 0.8, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+damping_min = 0.4
+damping_max = 0.8
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 1.0
+scale_amount_max = 1.8
+scale_amount_curve = SubResource("Curve_smoke_scale")
+color_ramp = SubResource("Gradient_smoke")

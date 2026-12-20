@@ -1,11 +1,17 @@
 extends LimboState
 
+const DEATH_FX := preload("res://vfx/particles/death_burst.tscn")
+
 var free_time := 10.0
 
 func _enter() -> void:
 	agent.velocity = Vector3.ZERO
 	agent.player.build_meter(agent.death_meter_value)
 	agent.anim_player.play("DEATH")
+	var fx := DEATH_FX.instantiate() as Node3D
+	fx.position = agent.global_position.lerp(agent.damage_number_spawnpoint.global_position, 0.5)
+	agent.get_tree().current_scene.add_child(fx)
+	fx.reset_physics_interpolation()
 	agent.set_collision_mask_value(2, false)
 	agent.set_collision_layer_value(3, false)
 	agent.look_at_modifier_3d.active = false

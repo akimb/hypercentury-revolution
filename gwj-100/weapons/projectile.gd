@@ -43,12 +43,14 @@ func _ready() -> void:
 	if projectile_lifetime > 0.0:
 		lifetimer.start(projectile_lifetime)
 
-func on_object_hit(body:Node, collision_point:Vector3 = global_position) -> void:
+func on_object_hit(body:Node, collision_point:Vector3 = global_position, n := Vector3.ZERO) -> void:
 
 	on_hit_damage = floorf(randf_range(damage, damage*damage_rand_ratio))
-	# explosive projectiles deal their damage through the explosion instead of the direct hit
-	if body.has_method("calculate_damage") and not explosion_on_hit:
-		body.calculate_damage(on_hit_damage)
+	var target: Node = body.enemy if body is EnemyHitbox else body
+	if target and target.has_method("calculate_damage"):
+		target.calculate_damage(on_hit_damage)
+	if target is BaseEnemy:
+		target.hit_fx(collision_point, n)
 	if spawn_on_hit != null:
 		var n_on_hit := spawn_on_hit.instantiate() as Node3D
 		get_parent().add_child(n_on_hit)
@@ -68,7 +70,7 @@ func _physics_process(delta: float) -> void:
 	shape_cast.force_shapecast_update()
 
 	if shape_cast.is_colliding():
-		on_object_hit(shape_cast.get_collider(0), shape_cast.get_collision_point(0))
+		on_object_hit(shape_cast.get_collider(0), shape_cast.get_collision_point(0), shape_cast.get_collision_normal(0))
 
 func _on_body_entered(body: Node) -> void:
 	explosion_sfx.play()

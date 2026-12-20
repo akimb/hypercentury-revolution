@@ -1,5 +1,7 @@
 class_name MainMenuScreen extends Control
 
+const SETTINGS_MENU := preload("res://ui/screens/settings_menu.tscn")
+
 @onready var title_screen: Control = $"Title Screen"
 @onready var main_menu: Control = $"Main Menu"
 @onready var exit_menu: Control = $"Exit Menu"
@@ -39,7 +41,14 @@ func _on_play_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	pass # Replace with function body.
+	var s := SETTINGS_MENU.instantiate() as SettingsMenu
+	add_child(s)
+	var prev := current_screen
+	prev.hide()
+	s.closed.connect(func() -> void:
+		prev.show()
+		if prev == main_menu:
+			main_menu.settings.grab_focus())
 
 
 func _on_tutorial_pressed() -> void:

@@ -3,6 +3,10 @@ extends WeaponBase
 
 @export var non_lethal : bool = false
 
+var triple_warheads := 0
+var friendly_explosions := 0
+
+
 func _ready() -> void:
 	super()
 

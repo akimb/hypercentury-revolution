@@ -15,6 +15,8 @@ func set_values_and_animate(
 	) -> void:
 
 	label_3d.text = value
+	label_container.global_position = start_pos
+	label_container.reset_physics_interpolation()
 	var anim_name := _tinted_animation(tint)
 	animation_player.play(anim_name)
 

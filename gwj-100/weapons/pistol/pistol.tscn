@@ -19,6 +19,7 @@ crosshair_type = ExtResource("3_ie44i")
 weapon_range = 20.0
 bullet = Array[PackedScene]([ExtResource("5_hip5h")])
 infinite_ammo = true
+tracer_color = Color(0.5176471, 0.8509804, 1, 1)
 
 [node name="pistol2" parent="." index="1" unique_id=429073958 instance=ExtResource("4_ie44i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05223334, 0)
