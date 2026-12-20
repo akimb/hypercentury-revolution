@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bkewet0m8kmv"]
+
+[ext_resource type="Resource" uid="uid://debofhycjbg7l" path="res://weapons/laser/Lasergun.tres" id="1_3i7y8"]
+[ext_resource type="Texture2D" uid="uid://bl5ivkxks52ea" path="res://weapons/upgrades/perks/ammo.png" id="2_e65ub"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="3_6llw6"]
+
+[resource]
+script = ExtResource("3_6llw6")
+for_weapon = ExtResource("1_3i7y8")
+title = "Bigger Batteries"
+icon = ExtResource("2_e65ub")
+stat = &"extra_ammo_laser"
+amount = 1.0
+description = "A bigger battery means you can shoot your laser even longer. Since your lasers last longer, they gain more damage multiplier the longer you shoot!
+
++25% Ammo
++50% Magazine size
++0.5 Max damage mult"
+price = 350
+metadata/_custom_type_script = "uid://cag25s246uo3t"

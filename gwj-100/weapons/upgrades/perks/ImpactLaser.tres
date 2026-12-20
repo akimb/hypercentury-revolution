@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bcokqe3s8etol"]
+
+[ext_resource type="Resource" uid="uid://debofhycjbg7l" path="res://weapons/laser/Lasergun.tres" id="1_jvjn4"]
+[ext_resource type="Texture2D" uid="uid://bwwfq0xr8tb2g" path="res://weapons/upgrades/perks/Knockback.png" id="2_7llcx"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="3_w6ngi"]
+
+[resource]
+script = ExtResource("3_w6ngi")
+for_weapon = ExtResource("1_jvjn4")
+title = "Impact Laser"
+icon = ExtResource("2_7llcx")
+stat = &"knockback"
+amount = 10.0
+description = "By formulating the laser through an hyptonuized prism, the laser now physically packs a punch! Slam against walls to do extra damage!
+
++5 Knockback"
+price = 250
+metadata/_custom_type_script = "uid://cag25s246uo3t"

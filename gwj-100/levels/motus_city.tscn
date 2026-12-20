@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://c7e3bh86jb21d"]
 
 [ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="1_v7mal"]
+[ext_resource type="Script" path="res://levels/sky_fix.gd" id="1_skyfix"]
 [ext_resource type="Texture2D" uid="uid://dskocrmke483l" path="res://environment/hdris/sky_linekotsi_01_HDRI.hdr" id="1_wqctn"]
 [ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="2_1ycdq"]
 [ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="3_kh64r"]
@@ -200,6 +201,7 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1892389550]
 environment = SubResource("Environment_ftkv4")
+script = ExtResource("1_skyfix")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1258810567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 203, 0, 47)

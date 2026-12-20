@@ -7,18 +7,38 @@ class_name LaserGun extends WeaponBase
 @export var max_damage_multiplier := 3.0
 
 var current_cooldown := 0.0
-var base_min_damage := 0.0
-var base_max_damage := 0.0
+var base_dmg := 0.0
 var base_meter_fill := 0.0
 var damage_multiplier := 1.0
 var meter_multiplier := 0.2
 
+var extra_ammo_laser := 0
+var base_cap := 0
+var base_mult := 0.0
+
 func _ready() -> void:
 	super()
-	base_min_damage = min_damage
-	base_max_damage = max_damage
-	base_meter_fill = meter_fill_value
 	_reset_ramp()
+
+func on_gun_modified() -> void:
+	super()
+	if base_cap == 0:
+		base_cap = max_ammo_capacity
+		base_mult = max_damage_multiplier
+
+	var old_cap := max_ammo_capacity
+	max_ammo_capacity = base_cap
+	max_damage_multiplier = base_mult
+	if extra_ammo_laser >= 1:
+		max_ammo_capacity = int(base_cap * 1.25)
+		magazine_size = int(magazine_size * 1.5)
+		current_ammo = magazine_size
+		max_damage_multiplier = base_mult + 0.5
+	ammo_capacity = maxi(ammo_capacity + max_ammo_capacity - old_cap, 0)
+
+	base_dmg = damage
+	base_meter_fill = meter_fill_value
+	damage = base_dmg * damage_multiplier
 
 func get_cooldown() -> float:
 	return current_cooldown
@@ -52,13 +72,12 @@ func shoot() -> void:
 	current_cooldown = maxf(current_cooldown - cooldown_step, min_cooldown)
 	damage_multiplier = minf(damage_multiplier * damage_growth, max_damage_multiplier)
 	meter_multiplier = minf(meter_multiplier * damage_growth, max_meter_multiplier)
-	min_damage = base_min_damage * damage_multiplier
-	max_damage = base_max_damage * damage_multiplier
+	damage = base_dmg * damage_multiplier
 	meter_fill_value = base_meter_fill * meter_multiplier
 
 func _reset_ramp() -> void:
 	current_cooldown = 1.0 / rate_of_fire
 	damage_multiplier = 1.0
-	min_damage = base_min_damage
-	max_damage = base_max_damage
+	meter_multiplier = 0.2
+	damage = base_dmg
 	meter_fill_value = base_meter_fill
