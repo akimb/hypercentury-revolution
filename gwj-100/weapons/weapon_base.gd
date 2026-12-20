@@ -160,9 +160,11 @@ func apply_upgrades() -> void:
 func on_gun_modified():
 	if rapid_bullets_machinegun >= 1:
 		rate_of_fire = rate_of_fire * 1.5
+		
 		pass
 	if extra_ammo_machinegun >= 1:
 		magazine_size = int(magazine_size * 1.5)
+		current_ammo = magazine_size
 		pass
 	
 	if spread_shot:
