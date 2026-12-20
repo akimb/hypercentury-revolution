@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cb2lapoi1a1s2"]
+
+[ext_resource type="Script" uid="uid://cpl0arp8oekar" path="res://globals/transition.gd" id="1_7smdf"]
+[ext_resource type="Shader" uid="uid://bplfr21getil7" path="res://vfx/shaders/transition.gdshader" id="1_etubv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_63mou"]
+shader = ExtResource("1_etubv")
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/progress = 0.0
+shader_parameter/diamondPixelSize = 10.0
+
+[node name="Transition" type="CanvasLayer" unique_id=1789310548]
+layer = 100
+script = ExtResource("1_7smdf")
+
+[node name="Control" type="Control" parent="." unique_id=583664860]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1180612241]
+material = SubResource("ShaderMaterial_63mou")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

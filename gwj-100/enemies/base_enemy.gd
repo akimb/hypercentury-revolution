@@ -29,7 +29,6 @@ signal died
 @onready var stun: LimboState = $"State Machine/Stun"
 @onready var death: LimboState = $"State Machine/Death"
 @onready var target_tracker: Marker3D = $"Target Tracker"
-@onready var look_at_modifier_3d: LookAtModifier3D = $enemy_robot2/Armature/Skeleton3D/LookAtModifier3D
 @onready var on_hit_sound: AudioStreamPlayer3D = $OnHitSound
 
 var knockback := Vector3.ZERO
@@ -76,14 +75,9 @@ func _ready() -> void:
 	no_turning_states = [climb, death]
 	original_layer = collision_layer
 	original_mask = collision_mask
-	
-	#previous_state = chase
 	state_machine.initial_state = chase
 	
 	state_machine.initialize(self)
-	#state_machine.set_active(true)
-	
-	#current_health = max_health
 	reset()
 
 func reset() -> void:
@@ -97,7 +91,6 @@ func reset() -> void:
 	
 	collision_layer = original_layer
 	collision_mask = original_mask
-	#look_at_modifier_3d.active = true
 	get_node("Hitbox/CollisionShape3D").set_deferred("disabled", false)
 	
 	conf = 0.0

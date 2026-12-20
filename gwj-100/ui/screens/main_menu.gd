@@ -18,4 +18,5 @@ func _play_main_game() -> void:
 		animation_player.play("male_character_anims/idle-thumbs-up")
 		await animation_player.animation_finished
 		SoundBus.jettisoned_set_radium_futuristic.stop()
+		await Transition.play_transition_change_to_scene()
 		get_tree().change_scene_to_packed(NEXT_LEVEL)

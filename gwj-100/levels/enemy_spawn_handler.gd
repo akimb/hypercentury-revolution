@@ -1,4 +1,4 @@
-extends Node3D
+class_name EnemySpawnHandler extends Node3D
 
 @export var spawn_time := 2.0
 @export var max_enemies_spawned := 24
@@ -56,9 +56,3 @@ func release_enemy(e: BaseEnemy) -> void:
 func enemy_exit_tree() -> void:
 	for e in enemy_pool:
 		e.queue_free()
-
-#func max_enemies() -> bool:
-#	if get_child_count() >= max_enemies_spawned:
-#		return false
-#	
-#	return true

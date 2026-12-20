@@ -11,13 +11,15 @@ var level_timer : Timer
 var last_second_left := -1
 
 func _ready() -> void:
-	SoundBus.play_song(song_name)
 	var env: Environment = $WorldEnvironment.environment
 	env.sky = env.sky.duplicate()
 	level_timer = Timer.new()
 	level_timer.one_shot = true
 	level_timer.timeout.connect(_on_level_timer_timeout)
 	add_child(level_timer)
+	
+	await Transition.play_transition_change_from_scene()
+	SoundBus.play_song(song_name)
 	level_timer.start(level_time)
 
 func _process(_delta: float) -> void:

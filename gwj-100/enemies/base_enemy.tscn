@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bp1nh24ofgc42" path="res://enemies/base_enemy.gd" id="1_j7qyq"]
 [ext_resource type="PackedScene" uid="uid://cswgdwdhbl032" path="res://enemies/enemy_rpg_bullet.tscn" id="2_7on22"]
-[ext_resource type="PackedScene" uid="uid://cacljbmv34g0j" path="res://assets/enemy_assets/enemy_robot.glb" id="2_bfj6p"]
 [ext_resource type="Script" uid="uid://2t4w0tt7n8ut" path="res://enemies/enemy_hurtbox.gd" id="4_xens1"]
 [ext_resource type="Script" uid="uid://dmqq6rvd38u2u" path="res://ai/tasks/chase.gd" id="8_315q6"]
 [ext_resource type="Script" uid="uid://pmse3kq4khxw" path="res://ai/tasks/climb.gd" id="9_j2d0b"]
@@ -11,13 +10,6 @@
 [ext_resource type="Script" uid="uid://6u0c5xr0oup" path="res://ai/tasks/stun.gd" id="13_katke"]
 [ext_resource type="Script" uid="uid://dbfa7irrflow6" path="res://ai/tasks/death.gd" id="14_qcwwv"]
 [ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="18_r0yif"]
-
-[sub_resource type="Curve" id="Curve_uh23o"]
-_data = [Vector2(0, 0.62500006), 0.0, 0.0, 0, 0, Vector2(0.31034482, 0.5588236), 0.0, 0.0, 0, 0, Vector2(0.5488506, 0.4338236), 0.0, 0.0, 0, 0, Vector2(0.77586204, 0.24264711), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
-point_count = 5
-
-[sub_resource type="Gradient" id="Gradient_r0yif"]
-colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ksxm"]
 radius = 0.35498047
@@ -31,14 +23,18 @@ radius = 1.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_a33f8"]
 radius = 12.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qcwwv"]
-albedo_color = Color(1, 0, 1, 1)
-
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pt4kg"]
 random_pitch = 1.122462
 random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("18_r0yif")
+
+[sub_resource type="Curve" id="Curve_uh23o"]
+_data = [Vector2(0, 0.62500006), 0.0, 0.0, 0, 0, Vector2(0.31034482, 0.5588236), 0.0, 0.0, 0, 0, Vector2(0.5488506, 0.4338236), 0.0, 0.0, 0, 0, Vector2(0.77586204, 0.24264711), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_r0yif"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 1)
 
 [node name="BaseEnemy" type="CharacterBody3D" unique_id=1342956148 node_paths=PackedStringArray("anim_player", "top_checker") groups=["entity"]]
 collision_layer = 4
@@ -46,24 +42,9 @@ collision_mask = 3
 script = ExtResource("1_j7qyq")
 enemy_speed = 10.0
 enemy_projectile = ExtResource("2_7on22")
-anim_player = NodePath("enemy_robot2/AnimationPlayer")
+shooting_delay_time = 5.0
+anim_player = NodePath("")
 top_checker = NodePath("Top Checker")
-
-[node name="enemy_robot2" parent="." unique_id=1625498306 instance=ExtResource("2_bfj6p")]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, -1, 0)
-
-[node name="Trail3D" type="Trail3D" parent="enemy_robot2" unique_id=375777888]
-transform = Transform3D(0.83333313, -1.258298e-07, -1.258298e-07, 1.258298e-07, -3.6426147e-08, 0.83333313, -1.258298e-07, -0.83333313, -3.642613e-08, -5.2721642e-08, 0.37772197, 0.20943649)
-custom_aabb = AABB(-0.28, -0.28, -0.28, 0.56, 0.56, 0.56)
-width = 0.28
-width_curve = SubResource("Curve_uh23o")
-color_gradient = SubResource("Gradient_r0yif")
-
-[node name="enemy_robot2_Armature_Skeleton3D#LookAtModifier3D" type="LookAtModifier3D" parent="." unique_id=859503660]
-target_node = NodePath("../../../../Target Tracker")
-bone_name = "torso"
-bone = 13
-forward_axis = 0
 
 [node name="Enemy Collision" type="CollisionShape3D" parent="." unique_id=1517924104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
@@ -122,6 +103,7 @@ shape = SubResource("SphereShape3D_a33f8")
 target_desired_distance = 2.0
 path_max_distance = 10.01
 avoidance_enabled = true
+radius = 50.0
 debug_use_custom = true
 debug_path_custom_color = Color(0, 1, 0, 1)
 
@@ -129,12 +111,7 @@ debug_path_custom_color = Color(0, 1, 0, 1)
 transform = Transform3D(-1.0000002, 0, -8.7422784e-08, 0, 0.99999994, 0, 8.74228e-08, 0, -1.0000001, 0, 0, 0.7067566)
 
 [node name="Target Tracker" type="Marker3D" parent="." unique_id=2106006480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5709887, 1.0204028)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="Target Tracker" unique_id=190340200]
-visible = false
-radius = 0.1
-material = SubResource("StandardMaterial3D_qcwwv")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5709887, 3.1468048)
 
 [node name="Path Update Delay" type="Timer" parent="." unique_id=324552341]
 process_callback = 0
@@ -146,8 +123,13 @@ volume_db = 2.0
 max_polyphony = 50
 bus = &"SFX"
 
+[node name="Trail3D" type="Trail3D" parent="." unique_id=375777888]
+transform = Transform3D(-0.83333313, 0, 1.258298e-07, 1.258298e-07, -3.6426147e-08, 0.83333313, 0, 0.83333313, 3.6426147e-08, 8.434567e-08, -0.62227803, -0.20943649)
+custom_aabb = AABB(-0.28, -0.28, -0.28, 0.56, 0.56, 0.56)
+width = 0.28
+width_curve = SubResource("Curve_uh23o")
+color_gradient = SubResource("Gradient_r0yif")
+
 [connection signal="body_entered" from="Attack Range" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="Attack Range" to="." method="_on_attack_range_body_exited"]
 [connection signal="timeout" from="Path Update Delay" to="State Machine/Chase" method="_on_path_update_delay_timeout"]
-
-[editable path="enemy_robot2"]

@@ -29,6 +29,7 @@ func _ready() -> void:
 	
 	shop_ui.hide()
 	roll_shop()
+	await Transition.play_transition_change_from_scene()
 
 func roll_shop() -> void:
 	var guns: Array[Dictionary] = []

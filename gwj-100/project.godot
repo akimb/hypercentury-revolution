@@ -28,6 +28,7 @@ Settings="*uid://c7451jwsmba06"
 DebugPanels="*res://addons/debug_panels/debug_panels.tscn"
 Preloader="*uid://cxbbnv4fbax4h"
 PauseMenu="*res://ui/screens/pause_menu.tscn"
+Transition="*uid://cb2lapoi1a1s2"
 
 [display]
 

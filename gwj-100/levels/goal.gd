@@ -23,6 +23,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if player_inside and not activated and Input.is_action_just_pressed("interact"):
 		activated = true
+		await Transition.play_transition_change_to_scene()
 		get_tree().change_scene_to_packed(SHOP)
 
 func _display_end_goal() -> void:

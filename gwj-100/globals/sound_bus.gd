@@ -1,5 +1,11 @@
 extends Node
 
+@onready var sfx: Node = $SFX
+@onready var music: Node = $Music
+@onready var ui_sfx: Node = $"UI SFX"
+@onready var misc: Node = $Misc
+
+
 #region SFX
 @onready var twirl: AudioStreamPlayer = $"SFX/Twirl"
 @onready var explosion: AudioStreamPlayer = $SFX/Explosion
@@ -40,15 +46,45 @@ extends Node
 #endregion
 
 var current_song : AudioStreamPlayer
+var _fade_tween : Tween
 
-func play_song(song_id: String) -> void:
+func stop_all_music() -> void:
+	for sound in music.get_children():
+		if sound is AudioStreamPlayer:
+			sound.stop()
+
+func play_song(song_id: String, fade_in := 0.0) -> void:
 	var song_player := get(song_id) as AudioStreamPlayer
 	if song_player == null:
-		push_error("SoundBus has no song called '%s'" % song_id)
+		push_warning("SoundBus has no song called '%s'" % song_id)
 		return
-	
+
+	if _fade_tween:
+		_fade_tween.kill()
+
 	if current_song and current_song != song_player:
 		current_song.stop()
-	
+
 	current_song = song_player
+	song_player.volume_db = -80.0 if fade_in > 0.0 else 0.0
 	song_player.play()
+
+	if fade_in > 0.0:
+		_fade_tween = create_tween()
+		_fade_tween.tween_property(song_player, "volume_db", 0.0, fade_in)
+
+func fade_out_song(duration := 1.0) -> void:
+	if current_song == null:
+		return
+
+	if _fade_tween:
+		_fade_tween.kill()
+
+	var song_player := current_song
+	current_song = null
+
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(song_player, "volume_db", -80.0, duration)
+	await _fade_tween.finished
+	song_player.stop()
+	song_player.volume_db = 0.0

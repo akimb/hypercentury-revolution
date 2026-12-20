@@ -9,7 +9,7 @@ func _enter() -> void:
 	shoot_once = true
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0
-	agent.anim_player.play("walk_to_shoot", 0.5)
+	#agent.anim_player.play("walk_to_shoot", 0.5)
 	shoot_time = agent.shooting_delay_time
 
 func _update(delta: float) -> void:

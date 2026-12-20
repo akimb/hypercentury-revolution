@@ -1,0 +1,40 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dmbammsoijqng"]
+
+[ext_resource type="Shader" uid="uid://e8eku78wm8dc" path="res://vfx/shaders/cartoon_shader_spatial.gdshader" id="1_74gs3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_govgu"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_315q6"]
+next_pass = SubResource("StandardMaterial3D_govgu")
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+stencil_mode = 1
+stencil_flags = 2
+
+[resource]
+render_priority = 0
+next_pass = SubResource("StandardMaterial3D_315q6")
+shader = ExtResource("1_74gs3")
+shader_parameter/albedo = Color(0.32722187, 0.0005308341, 0.44705266, 1)
+shader_parameter/greyscale = 0.0
+shader_parameter/shadow_color = Color(0.12616313, 0.12564868, 0.15520525, 1)
+shader_parameter/shadow_threshold = 0.5
+shader_parameter/edge_softness = 0.01
+shader_parameter/pattern = 1
+shader_parameter/pattern_color = Color(0, 0, 0, 1)
+shader_parameter/pattern_size = 6.0
+shader_parameter/pattern_angle = 45.0
+shader_parameter/pattern_reach = 0.6
+shader_parameter/pattern_strength = 0.9
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_size = 0.02
