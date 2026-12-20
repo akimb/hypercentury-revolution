@@ -6,7 +6,7 @@ class_name Goal extends Node3D
 @onready var end_area: Area3D = $"End Area"
 @onready var hint_label: Label3D = $"Hint Label"
 
-const SHOP = preload("uid://c7lhygkoai1ih")
+const SHOP = "uid://c7lhygkoai1ih"
 
 var hold_time := 1.0
 var hold_progress := 0.0
@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 	if player_inside and not activated and Input.is_action_just_pressed("interact"):
 		activated = true
 		await Transition.play_transition_change_to_scene()
-		get_tree().change_scene_to_packed(SHOP)
+		get_tree().change_scene_to_file(SHOP)
 
 func _display_end_goal() -> void:
 	disabled_portal.hide()

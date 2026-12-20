@@ -3,7 +3,7 @@ extends Node3D
 @onready var marker_3d: Marker3D = $Marker3D
 @onready var camera_3d: Camera3D = $Camera3D
 
-const GAME_SCREEN = preload("uid://bkj2d523r3wva")
+const GAME_SCREEN = "uid://bkj2d523r3wva"
 
 func _ready() -> void:
 	camera_3d.global_position = marker_3d.global_position
@@ -13,7 +13,8 @@ func _ready() -> void:
 
 func _on_try_again_pressed() -> void:
 	await Transition.play_transition_change_to_scene()
-	get_tree().change_scene_to_packed(GAME_SCREEN)
+	camera_3d.current = false
+	get_tree().change_scene_to_file(GAME_SCREEN)
 
 
 func _on_quit_pressed() -> void:

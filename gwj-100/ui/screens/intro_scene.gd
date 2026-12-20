@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCREEN := preload("uid://bkj2d523r3wva")
+const GAME_SCREEN := "uid://bkj2d523r3wva"
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 
 func _ready() -> void:
@@ -15,11 +15,11 @@ func _ready() -> void:
 		await read_lines(label, 2.0)
 	
 	await get_tree().create_timer(1.0).timeout
-	get_tree().change_scene_to_packed(GAME_SCREEN)
+	get_tree().change_scene_to_file(GAME_SCREEN)
 
 func _process(_delta: float) -> void:
 	if Input.is_anything_pressed():
-		get_tree().change_scene_to_packed(GAME_SCREEN)
+		get_tree().change_scene_to_file(GAME_SCREEN)
 
 func read_lines(text: RichTextLabel, reading_speed: float) -> void:
 	var total := text.get_total_character_count()

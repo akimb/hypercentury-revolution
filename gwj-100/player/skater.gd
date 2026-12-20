@@ -79,11 +79,11 @@ var brake:float = 5.0
 @onready var booster_trail: Trail3D = $skateboard/Trail3D
 @onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
 @onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
-@onready var weapon_holder: Marker3D = $"character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
+@onready var weapon_holder: Marker3D = $"character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
 
 @onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
 @onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
-@onready var animation_player: AnimationPlayer = $character/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $character2/AnimationPlayer
 
 var vert_air:bool = false
 var vert_dir:Vector3 = Vector3.ZERO
@@ -122,7 +122,7 @@ var air_spin_total:float = 0.0
 const SPIN_TRICK_MONEY:int = 25
 const BIG_AIR_TIME:float = 1.0
 const BIG_AIR_MONEY_PER_SEC:int = 20
-const DEATH_SCREEN = preload("uid://vj1lrybcu3")
+const DEATH_SCREEN = "uid://vj1lrybcu3"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -481,7 +481,7 @@ func rotate_board_toward(target_up:Vector3, weight:float) -> void:
 func calculate_damage(dmg:float) -> void:
 	if dead or dmg <= 0.0:
 		await Transition.play_transition_change_to_scene()
-		get_tree().change_scene_to_packed(DEATH_SCREEN)
+		get_tree().change_scene_to_file(DEATH_SCREEN)
 	if is_spinning_attack:
 		dmg *= SPIN_DMG
 	health_bar.value = max(health_bar.value - dmg, 0.0)

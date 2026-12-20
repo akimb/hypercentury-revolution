@@ -8,7 +8,7 @@ extends Control
 @onready var exit: Button = $"Button Container/Exit"
 @onready var animation_player: AnimationPlayer = $"../character/AnimationPlayer"
 
-const NEXT_LEVEL := preload("uid://c7e3bh86jb21d")
+const NEXT_LEVEL := "uid://c7e3bh86jb21d"
 
 func _ready() -> void:
 	play_button.grab_focus()
@@ -19,4 +19,4 @@ func _play_main_game() -> void:
 		await animation_player.animation_finished
 		SoundBus.jettisoned_set_radium_futuristic.stop()
 		await Transition.play_transition_change_to_scene()
-		get_tree().change_scene_to_packed(NEXT_LEVEL)
+		get_tree().change_scene_to_file(NEXT_LEVEL)
