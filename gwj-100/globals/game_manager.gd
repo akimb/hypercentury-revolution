@@ -22,7 +22,7 @@ var difficulty := 0.0
 var warming := true
 var bought := true
 var newbie := true
-
+var played_tutorial := false
 var owned: Array[WeaponData] = []
 
 func _ready() -> void:
