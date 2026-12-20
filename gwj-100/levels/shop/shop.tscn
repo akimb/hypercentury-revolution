@@ -520,7 +520,7 @@ mesh = SubResource("ArrayMesh_yw3mn")
 mesh = SubResource("ArrayMesh_ij3ee")
 
 [node name="Goal" parent="." unique_id=1861164953 instance=ExtResource("17_do1m6")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 1, 9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0.46327567, 9)
 in_shop = true
 
 [editable path="crate"]

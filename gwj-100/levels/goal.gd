@@ -1,6 +1,6 @@
 class_name Goal extends Node3D
 
-enum Destination { SHOP, LEVEL_1, MOTUS_CITY }
+enum Destination { SHOP, TITLE, LEVEL_1, MOTUS_CITY }
 @export var destination := Destination.SHOP
 @export var in_shop := false
 
@@ -11,9 +11,10 @@ enum Destination { SHOP, LEVEL_1, MOTUS_CITY }
 @onready var hint_label: Label3D = $"Hint Label"
 
 const SCENES := {
-	Destination.SHOP: "uid://c7lhygkoai1ih",
-	Destination.LEVEL_1: "uid://bphoe6pcd33mq",
-	Destination.MOTUS_CITY: "uid://c7e3bh86jb21d",
+	Destination.SHOP: preload("uid://c7lhygkoai1ih"),
+	Destination.TITLE: preload("uid://bkj2d523r3wva"),
+	Destination.LEVEL_1: preload("uid://bphoe6pcd33mq"),
+	Destination.MOTUS_CITY: preload("uid://c7e3bh86jb21d"),
 }
 
 var activated := false
@@ -32,6 +33,19 @@ func _ready() -> void:
 		var levels := Destination.values()
 		levels.erase(Destination.SHOP)
 		next_destination = levels.pick_random()
+
+func _process(_delta: float) -> void:
+	if player_inside and not activated and Input.is_action_just_pressed("interact"):
+		activated = true
+		GameManager.round_won()
+		await Transition.play_transition_change_to_scene()
+		SoundBus.stop_all_music()
+		get_tree().change_scene_to_packed(SCENES[get_target()])
+
+func get_target() -> Destination:
+	if destination == Destination.TITLE:
+		return Destination.TITLE
+	return next_destination if in_shop else Destination.SHOP
 
 func _display_end_goal() -> void:
 	SoundBus.portal.play()

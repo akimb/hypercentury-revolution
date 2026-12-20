@@ -1,6 +1,7 @@
 class_name MainMenuScreen extends Control
 
 const SETTINGS_MENU := preload("res://ui/screens/settings_menu.tscn")
+const TUTORIAL = "uid://bcqr116wbl4mj"
 
 @onready var title_screen: Control = $"Title Screen"
 @onready var main_menu: Control = $"Main Menu"
@@ -13,6 +14,7 @@ var current_screen : Control
 var previous_screen : Control
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	SoundBus.jettisoned_set_radium_futuristic.play()
 	
 	for child in get_children():
@@ -52,8 +54,7 @@ func _on_settings_pressed() -> void:
 
 
 func _on_tutorial_pressed() -> void:
-	#get_tree().change_scene_to_packed()
-	pass
+	get_tree().change_scene_to_file(TUTORIAL)
 
 
 func _on_credits_pressed() -> void:

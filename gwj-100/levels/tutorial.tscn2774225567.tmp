@@ -1,0 +1,603 @@
+[gd_scene format=3 uid="uid://bcqr116wbl4mj"]
+
+[ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="1_khcq3"]
+[ext_resource type="Script" uid="uid://evsi5xdq34lb" path="res://levels/tutorial.gd" id="1_ok11k"]
+[ext_resource type="Script" uid="uid://cjdjrfvwwbgy2" path="res://levels/tutorial_door.gd" id="2_jehdt"]
+[ext_resource type="FontFile" uid="uid://bq4f5txb71gl0" path="res://ui/fonts/Xolonium-Regular.ttf" id="4_rbh7r"]
+[ext_resource type="Script" uid="uid://cd8tvxj15cgvc" path="res://ui/screens/tutorial_screen.gd" id="4_vvqp3"]
+[ext_resource type="Texture2D" uid="uid://ctqmwbqbritbv" path="res://ui/inputs/keyboard_arrows_up.png" id="6_bp3yb"]
+[ext_resource type="Texture2D" uid="uid://cr8sms3wsonte" path="res://ui/inputs/keyboard_arrows_right.png" id="7_jfmsd"]
+[ext_resource type="Texture2D" uid="uid://ceaeyqne7hc7m" path="res://ui/inputs/keyboard_arrows_down.png" id="8_d2yhp"]
+[ext_resource type="Texture2D" uid="uid://b8nrkp65fwwga" path="res://ui/inputs/keyboard_arrows_left.png" id="9_5h72f"]
+[ext_resource type="Texture2D" uid="uid://cnvvbmpdeco1u" path="res://ui/inputs/mouse_move.png" id="10_bp3yb"]
+[ext_resource type="Texture2D" uid="uid://bghti2u724a0l" path="res://ui/inputs/keyboard_space.png" id="11_jfmsd"]
+[ext_resource type="Texture2D" uid="uid://c6knhxojrn1h" path="res://ui/inputs/mouse_left.png" id="12_d2yhp"]
+[ext_resource type="Texture2D" uid="uid://lvtdtjsyiv82" path="res://ui/inputs/mouse_right.png" id="13_5h72f"]
+
+[sub_resource type="Environment" id="Environment_6slfq"]
+background_mode = 1
+background_color = Color(0.82606, 0.82606006, 0.82606, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp3yb"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2yhp"]
+next_pass = SubResource("StandardMaterial3D_bp3yb")
+albedo_color = Color(0, 1, 0, 1)
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
+[sub_resource type="BoxMesh" id="BoxMesh_khcq3"]
+size = Vector3(1, 7, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0fvvq"]
+size = Vector3(1, 7, 49)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp3yb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_ok11k"]
+font = ExtResource("4_rbh7r")
+font_size = 40
+font_color = Color(0, 1, 1, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_0fvvq"]
+frames = 4
+frame_0/texture = ExtResource("6_bp3yb")
+frame_1/texture = ExtResource("7_jfmsd")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("8_d2yhp")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("9_5h72f")
+frame_3/duration = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yuyga"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d54jn"]
+material = SubResource("StandardMaterial3D_yuyga")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aaho8"]
+size = Vector3(50, 0.001, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvtyd"]
+stencil_flags = 2
+stencil_outline_thickness = 0.02
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jehdt"]
+size = Vector3(1, 7, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ok11k"]
+size = Vector3(1, 7, 49)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfmsd"]
+size = Vector3(1, 29, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bp3yb"]
+size = Vector3(1, 29, 49)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2yhp"]
+size = Vector3(1, 29, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jfmsd"]
+size = Vector3(1, 29, 49)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5h72f"]
+size = Vector3(1, 34, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d2yhp"]
+size = Vector3(1, 34, 49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rbh7r"]
+size = Vector3(1, 7, 49)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bp3yb"]
+size = Vector3(1, 13, 49)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lwca"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o146j"]
+size = Vector3(32, 13, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ud5cb"]
+size = Vector3(32, 13, 11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ud5cb"]
+size = Vector3(32, 13, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obw5j"]
+size = Vector3(32, 13, 25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fkhgs"]
+size = Vector3(32, 13, 61)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fkhgs"]
+size = Vector3(32, 8, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qvtyd"]
+size = Vector3(32, 8, 14)
+
+[node name="Tutorial" type="Node3D" unique_id=1528474412]
+script = ExtResource("1_ok11k")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=577056617]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1561483988]
+environment = SubResource("Environment_6slfq")
+
+[node name="Skater" parent="." unique_id=260090058 instance=ExtResource("1_khcq3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Player UI" parent="Skater/CameraRig/SpringArm3D/Main Camera" parent_id_path=PackedInt32Array(260090058, 561666921) index="0" unique_id=230833992]
+visible = false
+
+[node name="Door1" type="MeshInstance3D" parent="." unique_id=1721647886]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, -24)
+material_overlay = SubResource("StandardMaterial3D_d2yhp")
+mesh = SubResource("BoxMesh_khcq3")
+script = ExtResource("2_jehdt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Door1" unique_id=954968663]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door1/StaticBody3D" unique_id=2143318686]
+shape = SubResource("BoxShape3D_0fvvq")
+
+[node name="Tutorial Screen" type="Control" parent="." unique_id=613860628]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_vvqp3")
+
+[node name="Tut1" type="Control" parent="Tutorial Screen" unique_id=1656424512]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Tutorial Screen/Tut1" unique_id=245358807]
+custom_minimum_size = Vector2(600, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = 82.0
+offset_right = 323.0
+offset_bottom = 332.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp3yb")
+
+[node name="Label" type="Label" parent="Tutorial Screen/Tut1" unique_id=1370156471]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -446.5
+offset_top = 32.0
+offset_right = 446.5
+offset_bottom = 80.33333
+grow_horizontal = 2
+text = "Welcome to HYPERCENTURY: Revolution!"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="Label2" type="Label" parent="Tutorial Screen/Tut1" unique_id=1410584727]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 454.0
+offset_right = 257.0
+offset_bottom = 502.33334
+grow_horizontal = 2
+text = "to move around"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="Label3" type="Label" parent="Tutorial Screen/Tut1" unique_id=861192877]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.0
+offset_top = 559.0
+offset_right = 257.0
+offset_bottom = 607.3334
+grow_horizontal = 2
+text = "to look around"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial Screen/Tut1" unique_id=1795495837]
+layout_mode = 0
+offset_left = 347.0
+offset_top = 415.0
+offset_right = 477.0
+offset_bottom = 545.0
+texture = SubResource("AnimatedTexture_0fvvq")
+
+[node name="TextureRect2" type="TextureRect" parent="Tutorial Screen/Tut1" unique_id=679686095]
+layout_mode = 0
+offset_left = 347.0
+offset_top = 518.0
+offset_right = 477.0
+offset_bottom = 648.0
+texture = ExtResource("10_bp3yb")
+
+[node name="Tut2" type="Control" parent="Tutorial Screen" unique_id=1048218398]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Tutorial Screen/Tut2" unique_id=36195986]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = 235.0
+offset_right = 323.0
+offset_bottom = 332.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp3yb")
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial Screen/Tut2" unique_id=773773460]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 0
+offset_left = 438.0
+offset_top = 536.0
+offset_right = 568.0
+offset_bottom = 666.0
+texture = ExtResource("11_jfmsd")
+
+[node name="Label2" type="Label" parent="Tutorial Screen/Tut2" unique_id=54516630]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 6.0
+offset_top = 579.0
+offset_right = 348.0
+offset_bottom = 678.6667
+grow_horizontal = 2
+text = "to jump
+"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="Tut3" type="Control" parent="Tutorial Screen" unique_id=241466662]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Tutorial Screen/Tut3" unique_id=1332220830]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = 227.0
+offset_right = 323.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp3yb")
+
+[node name="Label" type="Label" parent="Tutorial Screen/Tut3" unique_id=2009002855]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 579.0
+offset_right = 560.0
+offset_bottom = 627.3333
+text = "to fire"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial Screen/Tut3" unique_id=557918622]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 0
+offset_left = 313.0
+offset_top = 536.0
+offset_right = 443.0
+offset_bottom = 666.0
+texture = ExtResource("12_d2yhp")
+
+[node name="Label2" type="Label" parent="Tutorial Screen/Tut3" unique_id=1929632869]
+layout_mode = 0
+offset_left = 723.0
+offset_top = 579.0
+offset_right = 848.0
+offset_bottom = 627.3333
+text = "to aim"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="TextureRect2" type="TextureRect" parent="Tutorial Screen/Tut3" unique_id=217544701]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 0
+offset_left = 601.0
+offset_top = 536.0
+offset_right = 731.0
+offset_bottom = 666.0
+texture = ExtResource("13_5h72f")
+
+[node name="Tut4" type="Control" parent="Tutorial Screen" unique_id=330979464]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Tutorial Screen/Tut4" unique_id=1993424517]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -427.0
+offset_top = 114.0
+offset_right = 473.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp3yb")
+
+[node name="Label" type="Label" parent="Tutorial Screen/Tut4" unique_id=511240034]
+layout_mode = 0
+offset_left = 663.0
+offset_top = 559.0
+offset_right = 788.0
+offset_bottom = 607.3333
+text = "to fire"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="Label3" type="Label" parent="Tutorial Screen/Tut4" unique_id=1830119900]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 471.0
+offset_right = 974.0
+offset_bottom = 519.3333
+text = "some weapons require charge-up."
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="Label2" type="Label" parent="Tutorial Screen/Tut4" unique_id=1885298007]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 559.0
+offset_right = 563.0
+offset_bottom = 607.3333
+text = "hold"
+label_settings = SubResource("LabelSettings_ok11k")
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial Screen/Tut4" unique_id=1273251165]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 0
+offset_left = 533.0
+offset_top = 523.0
+offset_right = 663.0
+offset_bottom = 653.0
+texture = ExtResource("12_d2yhp")
+
+[node name="Tut5" type="Control" parent="Tutorial Screen" unique_id=83794598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Tutorial Screen/Tut5" unique_id=248946576]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -427.0
+offset_top = 178.0
+offset_right = 473.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp3yb")
+
+[node name="Label3" type="Label" parent="Tutorial Screen/Tut5" unique_id=1511934618]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 509.0
+offset_right = 1040.0
+offset_bottom = 608.6667
+text = "some weapons give knockback!
+try pointing backwards, jumping, and fire!"
+label_settings = SubResource("LabelSettings_ok11k")
+horizontal_alignment = 1
+
+[node name="Level Geo" type="Node3D" parent="." unique_id=107884430]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level Geo" unique_id=1226581536]
+mesh = SubResource("PlaneMesh_d54jn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D" unique_id=1906512133]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D/StaticBody3D" unique_id=1954848146]
+shape = SubResource("BoxShape3D_aaho8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Level Geo" unique_id=210796784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, -50)
+mesh = SubResource("PlaneMesh_d54jn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D5" unique_id=1683439890]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D5/StaticBody3D" unique_id=880746527]
+shape = SubResource("BoxShape3D_aaho8")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Level Geo" unique_id=1205593473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3, 0)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_khcq3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D2" unique_id=1467789861]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D2/StaticBody3D" unique_id=1054776420]
+shape = SubResource("BoxShape3D_jehdt")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Level Geo" unique_id=544537007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, 0)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_khcq3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D3" unique_id=1849981279]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D3/StaticBody3D" unique_id=852149156]
+shape = SubResource("BoxShape3D_ok11k")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Level Geo/MeshInstance3D3/StaticBody3D" unique_id=578083961]
+shape = SubResource("BoxShape3D_ok11k")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Level Geo" unique_id=741441825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 2, -49)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_jfmsd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D8" unique_id=910788250]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D8/StaticBody3D" unique_id=1563566315]
+shape = SubResource("BoxShape3D_bp3yb")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Level Geo" unique_id=1449531439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2, -49)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_d2yhp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D9" unique_id=1251885297]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D9/StaticBody3D" unique_id=1412806591]
+shape = SubResource("BoxShape3D_jfmsd")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Level Geo" unique_id=1742057441]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.5, 17, -49)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_5h72f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D10" unique_id=481410858]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D10/StaticBody3D" unique_id=638737976]
+shape = SubResource("BoxShape3D_d2yhp")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Level Geo" unique_id=130049205]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 3, 25)
+material_overlay = SubResource("StandardMaterial3D_qvtyd")
+mesh = SubResource("BoxMesh_khcq3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D4" unique_id=1084940860]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D4/StaticBody3D" unique_id=1175823103]
+shape = SubResource("BoxShape3D_rbh7r")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Level Geo" unique_id=955274364]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -6.5146275, -24.633154)
+mesh = SubResource("BoxMesh_bp3yb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D6" unique_id=1317749209]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D6/StaticBody3D" unique_id=1277509428]
+shape = SubResource("BoxShape3D_rbh7r")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Level Geo" unique_id=568169764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -7, -30)
+material_override = SubResource("StandardMaterial3D_2lwca")
+mesh = SubResource("BoxMesh_o146j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D7" unique_id=1472727626]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D7/StaticBody3D" unique_id=1916342286]
+shape = SubResource("BoxShape3D_ud5cb")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Level Geo" unique_id=1382726709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -7, -61)
+material_override = SubResource("StandardMaterial3D_2lwca")
+mesh = SubResource("BoxMesh_ud5cb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D11" unique_id=432548541]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D11/StaticBody3D" unique_id=2067281941]
+shape = SubResource("BoxShape3D_obw5j")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Level Geo" unique_id=353695732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -7, -104)
+material_override = SubResource("StandardMaterial3D_2lwca")
+mesh = SubResource("BoxMesh_fkhgs")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level Geo/MeshInstance3D12" unique_id=1883101663]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level Geo/MeshInstance3D12/StaticBody3D" unique_id=471506069]
+shape = SubResource("BoxShape3D_obw5j")
+
+[node name="Tut2SpawnPoint" type="Marker3D" parent="." unique_id=1367749535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -27)
+
+[node name="Tut2Fail" type="Area3D" parent="." unique_id=999555437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -37)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tut2Fail" unique_id=242123351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -9.5, -5.5)
+shape = SubResource("BoxShape3D_fkhgs")
+debug_color = Color(0.99215686, 0, 0.28235295, 1)
+
+[node name="Tut2Succeed" type="Area3D" parent="." unique_id=1244413693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, -50)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tut2Succeed" unique_id=76832316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -9.5, -5.5)
+shape = SubResource("BoxShape3D_qvtyd")
+debug_color = Color(0.23137255, 1, 0, 1)
+
+[connection signal="body_entered" from="Tut2Fail" to="Tutorial Screen" method="_on_tut_2_fail_body_entered"]
+[connection signal="body_entered" from="Tut2Succeed" to="Tutorial Screen" method="_on_tut_2_succeed_body_entered"]
+
+[editable path="Skater"]
+[editable path="Skater/character"]
+[editable path="Skater/skateboard"]
