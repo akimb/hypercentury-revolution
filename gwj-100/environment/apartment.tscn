@@ -163,6 +163,7 @@ size = Vector3(4.013672, 20, 3.9327393)
 size = Vector3(14, 20, 14)
 
 [node name="Apartment" type="StaticBody3D" unique_id=1142937387]
+collision_mask = 15
 
 [node name="apartment" type="MeshInstance3D" parent="." unique_id=1459419711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
