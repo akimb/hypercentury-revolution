@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cob3ih0wpthwf" path="res://addons/road-generator/procgen/intersection_ngon.gd" id="5_opib5"]
 [ext_resource type="PackedScene" uid="uid://cx6g3u6o2nri3" path="res://environment/big_office.tscn" id="6_rxwrm"]
 [ext_resource type="PackedScene" uid="uid://beji3lrm5qxty" path="res://environment/walkway.tscn" id="7_p2edk"]
+[ext_resource type="Material" uid="uid://dpashsuk5lr4x" path="res://addons/road-generator/resources/road_texture.material" id="7_x1pxs"]
 [ext_resource type="PackedScene" uid="uid://76hkouvs4v1y" path="res://environment/corner_office.tscn" id="8_mpil7"]
 [ext_resource type="PackedScene" uid="uid://caldnfqf4ru71" path="res://environment/small_office.tscn" id="9_hr4qs"]
 [ext_resource type="PackedScene" uid="uid://gyf3rham6urr" path="res://environment/giant_building.tscn" id="12_6r86l"]
@@ -272,6 +273,37 @@ albedo_texture = ExtResource("44_30rao")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_30rao"]
 data = PackedVector3Array(182.1146, 0, -284.01788, 142.5206, 0, -300.3748, 202.6099, 0, -300.5639, 182.1146, 0, -284.01788, 202.6099, 0, -300.5639, 297.7963, 0, -312.4061, 142.5206, 0, -300.3748, 182.1146, 0, -284.01788, 48.201797, 0, -284.01788, 142.5206, 0, -300.3748, 48.201797, 0, -284.01788, 82.4312, 0, -316.3535, 82.4312, 0, -316.3535, 48.201797, 0, -284.01788, -14.5011, 0, -298.8148, -14.5011, 0, -298.8148, 48.201797, 0, -284.01788, -76.8865, 0, -282.9148, -14.5011, 0, -298.8148, -76.8865, 0, -282.9148, -79.4365, 0, -303.6367, -79.4365, 0, -303.6367, -76.8865, 0, -282.9148, -101.4132, 0, -274.47638, -79.4365, 0, -303.6367, -101.4132, 0, -274.47638, -123.5274, 0, -286.33438, -123.5274, 0, -286.33438, -101.4132, 0, -274.47638, -122.92429, 0, -257.434, -123.5274, 0, -286.33438, -122.92429, 0, -257.434, -146.7526, 0, -255.7163, -122.92429, 0, -257.434, -139.7798, 0, -231.43309, -146.7526, 0, -255.7163, -146.7526, 0, -255.7163, -139.7798, 0, -231.43309, -152.8579, 0, -222.5692, -146.7526, 0, -255.7163, -152.8579, 0, -222.5692, -175.607, 0, -233.48169, -152.8579, 0, -222.5692, -185.2251, 0, -217.7472, -175.607, 0, -233.48169, -185.2251, 0, -217.7472, -218.5445, 0, -225.5317, -175.607, 0, -233.48169, -218.5445, 0, -225.5317, -185.2251, 0, -217.7472, -262.19098, 0, -217.50299, -218.5445, 0, -225.5317, -262.19098, 0, -217.50299, -260.1278, 0, -227.72209, -260.1278, 0, -227.72209, -262.19098, 0, -217.50299, -290.1248, 0, -206.8584, -260.1278, 0, -227.72209, -290.1248, 0, -206.8584, -308.5569, 0, -224.49959, -308.5569, 0, -224.49959, -290.1248, 0, -206.8584, -308.7685, 0, -179.3684, -308.5569, 0, -224.49959, -308.7685, 0, -179.3684, -355.2084, 0, -196.41069, -355.2084, 0, -196.41069, -308.7685, 0, -179.3684, -308.7685, 0, -132.0941, -294.1244, 0, -108.8194, -355.2084, 0, -196.41069, -308.7685, 0, -132.0941, -294.1244, 0, -108.8194, -355.2084, 0, 200, -355.2084, 0, -196.41069, -268.12698, 0, -98.411095, -355.2084, 0, 200, -294.1244, 0, -108.8194, 182.1146, 0, -98.0329, -355.2084, 0, 200, -268.12698, 0, -98.411095, 182.1146, 0, -98.0329, 338.2156, 0, 200, -355.2084, 0, 200, 338.2156, 0, -307.14288, 338.2156, 0, 200, 182.1146, 0, -98.0329, 182.1146, 0, -98.0329, 297.7963, 0, -312.4061, 338.2156, 0, -307.14288, 182.1146, 0, -284.01788, 297.7963, 0, -312.4061, 182.1146, 0, -98.0329, -355.2084, -4.3206997, -233.7437, -322.5767, -4.3206997, -248.5672, -308.5569, 0, -224.4988, -355.2084, -4.3206997, -233.7437, -308.5569, 0, -224.4988, -355.2084, 0, -196.4045, -260.9848, -4.3206997, -257.6242, -308.5569, 0, -224.4988, -322.5767, -4.3206997, -248.5672, -260.9848, -4.3206997, -257.6242, -260.1278, 0, -227.719, -308.5569, 0, -224.4988, -219.4545, -4.3206997, -253.64769, -260.1278, 0, -227.719, -260.9848, -4.3206997, -257.6242, -219.4545, -4.3206997, -253.64769, -218.5445, 0, -225.53229, -260.1278, 0, -227.719, -187.7645, -4.3206997, -257.7393, -218.5445, 0, -225.53229, -219.4545, -4.3206997, -253.64769, -187.7645, -4.3206997, -257.7393, -175.607, 0, -233.47829, -218.5445, 0, -225.53229, -187.7645, -4.3206997, -257.7393, -146.7526, 0, -255.7123, -175.607, 0, -233.47829, -168.40129, -4.3206997, -302.5431, -146.7526, 0, -255.7123, -187.7645, -4.3206997, -257.7393, -168.40129, -4.3206997, -302.5431, -123.5274, 0, -286.3292, -146.7526, 0, -255.7123, -104.196, -4.3206997, -337.7284, -123.5274, 0, -286.3292, -168.40129, -4.3206997, -302.5431, -104.196, -4.3206997, -337.7284, -79.4365, 0, -303.63528, -123.5274, 0, -286.3292, -16.5326, -4.3206997, -332.57278, -79.4365, 0, -303.63528, -104.196, -4.3206997, -337.7284, -16.5326, -4.3206997, -332.57278, -14.5011, 0, -298.8108, -79.4365, 0, -303.63528, -16.5326, -4.3206997, -332.57278, 82.4312, 0, -316.3541, -14.5011, 0, -298.8108, -16.5326, -4.3206997, -332.57278, 81.605896, -4.3206997, -350.3345, 82.4312, 0, -316.3541, 142.1714, -4.3206997, -342.3791, 82.4312, 0, -316.3541, 81.605896, -4.3206997, -350.3345, 142.1714, -4.3206997, -342.3791, 142.5206, 0, -300.3751, 82.4312, 0, -316.3541, 202.72629, -4.3206997, -334.4213, 142.5206, 0, -300.3751, 142.1714, -4.3206997, -342.3791, 202.72629, -4.3206997, -334.4213, 202.6099, 0, -300.5654, 142.5206, 0, -300.3751, 202.72629, -4.3206997, -334.4213, 297.7963, 0, -312.40808, 202.6099, 0, -300.5654, 202.72629, -4.3206997, -334.4213, 297.89148, -4.3206997, -346.2617, 297.7963, 0, -312.40808, 338.2156, -4.3206997, -341.0121, 297.7963, 0, -312.40808, 297.89148, -4.3206997, -346.2617, 338.2156, -4.3206997, -341.0121, 338.2156, 0, -307.14438, 297.7963, 0, -312.40808, -152.8568, 0, -222.5656, -268.12628, 0, -98.4047, -185.2228, 0, -217.74109, -185.2228, 0, -217.74109, -268.12628, 0, -98.4047, -262.19388, 0, -217.5027, -268.12628, 0, -98.4047, -152.8568, 0, -222.5656, 182.12039, 0, -98.0329, 182.12039, 0, -98.0329, -152.8568, 0, -222.5656, -139.7786, 0, -231.43109, -308.7616, 0, -179.36989, -262.19388, 0, -217.5027, -268.12628, 0, -98.4047, -290.11798, 0, -206.855, -262.19388, 0, -217.5027, -308.7616, 0, -179.36989, -308.7616, 0, -179.36989, -268.12628, 0, -98.4047, -308.7616, 0, -132.0905, -308.7616, 0, -132.0905, -268.12628, 0, -98.4047, -294.1254, 0, -108.81699, 182.12039, 0, -98.0329, -139.7786, 0, -231.43109, 48.199898, 0, -284.0145, 182.12039, 0, -98.0329, 48.199898, 0, -284.0145, 182.12039, 0, -284.0145, -139.7786, 0, -231.43109, -76.8819, 0, -282.9134, 48.199898, 0, -284.0145, -76.8819, 0, -282.9134, -139.7786, 0, -231.43109, -122.9253, 0, -257.432, -76.8819, 0, -282.9134, -122.9253, 0, -257.432, -101.412895, 0, -274.47638)
 
+[sub_resource type="GDScript" id="GDScript_yapdl"]
+script/source = "extends Node
+
+var songs: Array[AudioStreamPlayer] = []
+var current_index := -1
+
+func _ready() -> void:
+	if not SoundBus.is_node_ready():
+		await SoundBus.ready
+
+	songs = [
+		SoundBus.lawsons,
+		SoundBus.digboy_,
+		SoundBus.go_go_go,
+		SoundBus.hit_it_,
+		SoundBus.robot_gyration,
+		SoundBus.through_the_hyperspace,
+	]
+
+	for song in songs:
+		song.finished.connect(_play_next)
+
+	songs.shuffle()
+	_play_next()
+
+
+func _play_next() -> void:
+	current_index = (current_index + 1) % songs.size()
+	songs[current_index].play()
+"
+
 [node name="Motus City" type="Node3D" unique_id=975689461 node_paths=PackedStringArray("gate_body")]
 script = ExtResource("1_dn0it")
 gate_body = NodePath("Goal")
@@ -332,6 +364,7 @@ metadata/_custom_type_script = "uid://bxp3i4cnonh8y"
 [node name="Road_001" type="Node3D" parent="NavigationRegion3D/RoadManager" unique_id=1863088516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.792, 28, -80.273)
 script = ExtResource("2_1ycdq")
+material_resource = ExtResource("7_x1pxs")
 edge_containers = Array[NodePath]([NodePath(""), NodePath(""), NodePath(""), NodePath("")])
 edge_rp_targets = Array[NodePath]([NodePath(""), NodePath(""), NodePath(""), NodePath("")])
 edge_rp_target_dirs = Array[int]([-1, -1, -1, -1])
@@ -543,6 +576,7 @@ metadata/_custom_type_script = "uid://bxp3i4cnonh8y"
 [node name="Road_001" type="Node3D" parent="NavigationRegion3D/RoadManager2" unique_id=1853644233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.17186, 0.00049972534, -41.574535)
 script = ExtResource("2_1ycdq")
+material_resource = ExtResource("7_x1pxs")
 edge_containers = Array[NodePath]([NodePath(""), NodePath(""), NodePath("")])
 edge_rp_targets = Array[NodePath]([NodePath(""), NodePath(""), NodePath("")])
 edge_rp_target_dirs = Array[int]([-1, -1, -1])
@@ -1461,13 +1495,13 @@ transform = Transform3D(-8.742278e-07, 0, 20, 0, 20, 0, -20, 0, -8.742278e-07, 2
 [node name="hills" parent="Background" unique_id=491185346 instance=ExtResource("29_cp4dc")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 128, -16.087486, 61)
 
-[node name="MountainBack" parent="Background/hills" index="0" unique_id=1429645387]
+[node name="MountainBack" parent="Background/hills" index="0" unique_id=72491831]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
-[node name="MountainBack_001" parent="Background/hills" index="1" unique_id=465931220]
+[node name="MountainBack_001" parent="Background/hills" index="1" unique_id=1419532562]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
-[node name="MountainBack_002" parent="Background/hills" index="2" unique_id=134534549]
+[node name="MountainBack_002" parent="Background/hills" index="2" unique_id=1593356662]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
 [node name="MountainBack2" type="MeshInstance3D" parent="Background/hills" unique_id=2044769436]
@@ -1546,7 +1580,7 @@ mesh = SubResource("PlaneMesh_1vmvs")
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("22_v6w7x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.4843, 4.2576323, -42.99523)
 
-[node name="Skeleton3D" parent="Skater/character/rig" parent_id_path=PackedInt32Array(260090058, 219212362, 206414712) index="0" unique_id=1182319110]
+[node name="Skeleton3D" parent="Skater/character/rig" parent_id_path=PackedInt32Array(260090058, 219212362, 695268806) index="0" unique_id=1299248259]
 bones/25/position = Vector3(-1.9431887e-09, 8.865013e-10, 5.3926614e-09)
 bones/25/rotation = Quaternion(-0.27507716, 0.228373, -0.71375716, 0.60226995)
 bones/28/position = Vector3(1.9431887e-09, 8.865013e-10, 5.3926614e-09)
@@ -1890,7 +1924,7 @@ mesh = SubResource("QuadMesh_236am")
 
 [node name="terrain" parent="." unique_id=1049463630 instance=ExtResource("41_30rao")]
 
-[node name="MeshInstance3D_002" parent="terrain" index="0" unique_id=207811307]
+[node name="MeshInstance3D_002" parent="terrain" index="0" unique_id=1627348728]
 surface_material_override/0 = SubResource("StandardMaterial3D_u1asl")
 surface_material_override/1 = SubResource("StandardMaterial3D_xdrg5")
 surface_material_override/2 = SubResource("StandardMaterial3D_7emmw")
@@ -1901,6 +1935,9 @@ surface_material_override/2 = SubResource("StandardMaterial3D_7emmw")
 shape = SubResource("ConcavePolygonShape3D_30rao")
 
 [node name="EnemySpawnHandler" parent="." unique_id=845696355 instance=ExtResource("48_0uvd6")]
+
+[node name="Music Player" type="Node" parent="." unique_id=1546747149]
+script = SubResource("GDScript_yapdl")
 
 [editable path="Background/hills"]
 [editable path="Skater"]
