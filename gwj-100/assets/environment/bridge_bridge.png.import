@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg6ltk8hmytc3"
-path.bptc="res://.godot/imported/sky_linekotsi_03_HDRI.hdr-d92208e2afb831508107200ca4041948.bptc.ctex"
+uid="uid://dnfs4c4llxv10"
+path.s3tc="res://.godot/imported/bridge_bridge.png-b9f147828ba051398692b9906b0bf4d2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "51927431df58ed6fe7995bcec772e961"
+}
 
 [deps]
 
-source_file="res://environment/hdris/sky_linekotsi_03_HDRI.hdr"
-dest_files=["res://.godot/imported/sky_linekotsi_03_HDRI.hdr-d92208e2afb831508107200ca4041948.bptc.ctex"]
+source_file="res://assets/environment/bridge_bridge.png"
+dest_files=["res://.godot/imported/bridge_bridge.png-b9f147828ba051398692b9906b0bf4d2.s3tc.ctex"]
 
 [params]
 

@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqjmlqhk4vlkr"
-path.bptc="res://.godot/imported/sky_linekotsi_06_HDRI.hdr-372c1c20d4dcf5ba10b3ccfc4673f58c.bptc.ctex"
+uid="uid://c0ecmnxa70sju"
+path.s3tc="res://.godot/imported/tree_tree.png-6a5e80b4bf61ec06e0fdd0374a433ad8.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "f1080736cb46c4c335bd973305914bb7"
+}
 
 [deps]
 
-source_file="res://environment/hdris/sky_linekotsi_06_HDRI.hdr"
-dest_files=["res://.godot/imported/sky_linekotsi_06_HDRI.hdr-372c1c20d4dcf5ba10b3ccfc4673f58c.bptc.ctex"]
+source_file="res://assets/environment/tree_tree.png"
+dest_files=["res://.godot/imported/tree_tree.png-6a5e80b4bf61ec06e0fdd0374a433ad8.s3tc.ctex"]
 
 [params]
 

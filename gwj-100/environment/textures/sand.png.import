@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brbxsx5ma4p6c"
-path.bptc="res://.godot/imported/sky_linekotsi_05_c_HDRI.hdr-c14a9731cbc118dd06cb66815a30c394.bptc.ctex"
+uid="uid://bq7ohpesoukpd"
+path.s3tc="res://.godot/imported/sand.png-eb3685c48dcef102029e85c875a94b82.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://environment/hdris/sky_linekotsi_05_c_HDRI.hdr"
-dest_files=["res://.godot/imported/sky_linekotsi_05_c_HDRI.hdr-c14a9731cbc118dd06cb66815a30c394.bptc.ctex"]
+source_file="res://environment/textures/sand.png"
+dest_files=["res://.godot/imported/sand.png-eb3685c48dcef102029e85c875a94b82.s3tc.ctex"]
 
 [params]
 

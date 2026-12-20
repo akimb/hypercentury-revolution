@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btfnxlldr060n"
-path.bptc="res://.godot/imported/sky_linekotsi_04_HDRI.hdr-207ec678f94993a9906075adb656302b.bptc.ctex"
+uid="uid://dheaon6avo0bh"
+path.s3tc="res://.godot/imported/fountain_big_office_2.png-36aec6e8ab00760923ed7c8fd2434a1e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "cdd2d552d29235e075d03feedc3d4ada"
+}
 
 [deps]
 
-source_file="res://environment/hdris/sky_linekotsi_04_HDRI.hdr"
-dest_files=["res://.godot/imported/sky_linekotsi_04_HDRI.hdr-207ec678f94993a9906075adb656302b.bptc.ctex"]
+source_file="res://assets/environment/fountain_big_office_2.png"
+dest_files=["res://.godot/imported/fountain_big_office_2.png-36aec6e8ab00760923ed7c8fd2434a1e.s3tc.ctex"]
 
 [params]
 
