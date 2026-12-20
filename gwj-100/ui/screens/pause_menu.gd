@@ -10,19 +10,44 @@ const SETTINGS_MENU := preload("res://ui/screens/settings_menu.tscn")
 @onready var buttons: Control = $Menu/Buttons
 @onready var settings_button: Button = $Menu/Buttons/Settings
 
+var was_captured := false
+var paused_at := 0
+
 func _ready() -> void:
 	menu.hide()
+
+func _process(_delta: float) -> void:
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if was_captured and not captured and can_pause():
+		set_paused(true)
+	was_captured = captured
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and can_pause():
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and can_pause():
+		set_paused(true)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# only in scenes with a player, so not on the main menu
 	if event.is_action_pressed("pause") and get_tree().get_first_node_in_group("player"):
-		set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()
+		if get_tree().paused and Time.get_ticks_msec() - paused_at < 300:
+			return
+		set_paused(not get_tree().paused)
+
+func can_pause() -> bool:
+	var p := get_tree().get_first_node_in_group("player")
+	return p != null and not p.dead and not get_tree().paused
 
 func set_paused(p: bool) -> void:
 	get_tree().paused = p
 	menu.visible = p
 	if p:
+		paused_at = Time.get_ticks_msec()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		resume.grab_focus()
 	else:

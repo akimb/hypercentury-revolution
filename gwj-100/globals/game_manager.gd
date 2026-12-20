@@ -119,8 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_7:
 			var p := get_tree().get_first_node_in_group("player") as Player
 			if p and not p.dead:
-				p.calculate_damage(99999.0)
-				p.calculate_damage(99999.0)
+				p.die()
 		elif event.keycode == KEY_8:
 			for w in unowned():
 				owned.append(w)
