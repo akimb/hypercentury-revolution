@@ -7,4 +7,4 @@ class_name Upgrade extends Buyable
 @export var percent := false
 
 
-@export var description:String = ""
+@export_multiline() var description:String = ""

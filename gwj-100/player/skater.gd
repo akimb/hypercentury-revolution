@@ -700,9 +700,9 @@ func pound_impact(snap:bool) -> void:
 
 func determine_hypercombo() -> void:
 	if meter_bar.value >= 100.0:
-		start_hypercombo()
-	else:
 		start_spin_trick()
+	else:
+		pass
 
 func start_hypercombo() -> void:
 	pass

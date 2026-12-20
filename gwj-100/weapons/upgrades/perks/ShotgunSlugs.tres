@@ -11,6 +11,10 @@ title = "Slug Rounds"
 icon = ExtResource("2_ctt6r")
 stat = &"slug_upgrade"
 amount = 1.0
-description = "Swap out your puny buckshot rounds for some heavy hitting slug rounds. Does TONS of damage, but requires you to aim well!"
+description = "Swap out your puny buckshot rounds for some heavy hitting slug rounds. Does TONS of damage, but requires you to aim well!
+
+-7 Projectiles
+x12 Damage per projectile
+100% Accuracy"
 price = 400
 metadata/_custom_type_script = "uid://cag25s246uo3t"

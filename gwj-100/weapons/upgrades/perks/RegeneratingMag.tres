@@ -7,10 +7,12 @@
 [resource]
 script = ExtResource("1_rke10")
 for_weapon = ExtResource("1_nb3rg")
-title = "REG-MAGZ Nanobots"
+title = "Regenerating Mags"
 icon = ExtResource("2_ijlm0")
 stat = &"ammo_on_hit"
 amount = 1.0
-description = "Developed for soldiers during the old war, this nanobot technology rewards proper aim control by automatically reloading a bullet into your magazine on a successful hit! Blast away more, but be accurate!"
+description = "Developed for soldiers during the old war, this nanobot technology rewards proper aim control by automatically reloading a bullet into your magazine on a successful hit! Blast away more, but be accurate!
+
++1 Ammo reloaded into mag per enemy hit"
 price = 300
 metadata/_custom_type_script = "uid://cag25s246uo3t"

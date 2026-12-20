@@ -552,6 +552,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HyperComboLabel" type="Label" parent="." unique_id=480536984]
+visible = false
 material = SubResource("ShaderMaterial_l5euh")
 layout_mode = 1
 anchors_preset = -1
@@ -572,6 +573,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ExtremeHyperComboLabel" type="Label" parent="." unique_id=876095140]
+visible = false
 material = SubResource("ShaderMaterial_l5euh")
 layout_mode = 1
 anchors_preset = -1

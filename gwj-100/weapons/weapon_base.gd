@@ -341,7 +341,7 @@ func _get_hit_collision() -> void:
 func get_bullet_scene() -> PackedScene:
 	return bullet[0]
 
-func _spawn_projectile() -> void:
+func _spawn_projectile(offset := Vector3.ZERO, angle := 0.0) -> void:
 	var b := get_bullet_scene().instantiate()
 	b.shooter = self
 	var cam := get_viewport().get_camera_3d()
@@ -357,6 +357,11 @@ func _spawn_projectile() -> void:
 	var dir := xf.origin.direction_to(hit.position if hit else to)
 	if dir.dot(-xf.basis.z) > 0.0:
 		xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
+	if offset != Vector3.ZERO:
+		var out := xf.basis * offset.normalized()
+		xf.origin += xf.basis * offset
+		if angle != 0.0:
+			xf.basis = Basis((-xf.basis.z).cross(out).normalized(), deg_to_rad(angle)) * xf.basis
 	b.global_transform = xf
 	get_tree().current_scene.add_child(b)
 

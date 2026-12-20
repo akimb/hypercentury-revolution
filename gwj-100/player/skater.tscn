@@ -445,7 +445,7 @@ bones/412/position = Vector3(-0.52738273, -0.15292042, 1.5079379)
 bones/412/rotation = Quaternion(0.41883716, -0.42192018, 0.010757684, 0.8040169)
 bones/412/scale = Vector3(1, 19.540693, 1)
 
-[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=1432381182]
+[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=1754575473]
 material_override = SubResource("StandardMaterial3D_gsljx")
 material_overlay = SubResource("StandardMaterial3D_ae65a")
 
@@ -481,13 +481,13 @@ recoil_knockback = 0.0
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="character/rig/Skeleton3D" index="2" unique_id=1703076258]
 target_node = NodePath("../../../../CameraRig")
 
-[node name="AnimationPlayer" parent="character" index="135" unique_id=978923648]
+[node name="AnimationPlayer" parent="character" index="135" unique_id=1227890792]
 libraries/ = ExtResource("5_ylms7")
 
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="Trail3D" type="Trail3D" parent="skateboard" unique_id=785755302]

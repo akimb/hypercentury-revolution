@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bmap8jor512eq"]
+
+[ext_resource type="Resource" uid="uid://ue8y672qcx42" path="res://weapons/rpg/RPG.tres" id="1_1fs46"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_wcnky"]
+[ext_resource type="Texture2D" uid="uid://dhn4a4k4yfybt" path="res://weapons/upgrades/perks/FriendlyRounds.png" id="2_6rbix"]
+
+[resource]
+script = ExtResource("1_wcnky")
+for_weapon = ExtResource("1_1fs46")
+title = "Friendly Rounds"
+icon = ExtResource("2_6rbix")
+metadata/_custom_type_script = "uid://cag25s246uo3t"

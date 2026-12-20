@@ -11,6 +11,9 @@ title = "Triple Warheads"
 icon = ExtResource("2_7o5jh")
 stat = &"triple_warheads"
 amount = 1.0
-description = "We broke space to fit 3 tims the amount of warheads in your rpg! Now go and cause mayhem!"
+description = "We broke space-time to fit 3 tims the amount of warheads in your rpg! Now go and cause mayhem!
+
++2 Projectiles per shot
+-1 Ammo per reload"
 price = 500
 metadata/_custom_type_script = "uid://cag25s246uo3t"

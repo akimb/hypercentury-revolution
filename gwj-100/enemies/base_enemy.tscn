@@ -814,7 +814,7 @@ material_overlay = SubResource("StandardMaterial3D_8w3p2")
 
 [node name="Cylinder_012" parent="enemy_robot2/Armature/Skeleton3D/eye_top" parent_id_path=PackedInt32Array(1625498306, 782011991) index="0" unique_id=1020779561]
 transform = Transform3D(4.3711378e-08, -7.733104e-08, 1, -1.509958e-07, -1, -7.733103e-08, 1, -1.509958e-07, -4.371139e-08, -0.0028623343, 0.039018635, 6.6222206e-08)
-material_overlay = SubResource("StandardMaterial3D_8w3p2")
+material_override = SubResource("StandardMaterial3D_8w3p2")
 
 [node name="Cylinder_006" parent="enemy_robot2/Armature/Skeleton3D/barrel_bottom" parent_id_path=PackedInt32Array(1625498306, 412125150) index="0" unique_id=691833505]
 material_overlay = ExtResource("4_jtyv1")
@@ -833,7 +833,7 @@ material_overlay = ExtResource("4_jtyv1")
 
 [node name="Cylinder_007" parent="enemy_robot2/Armature/Skeleton3D/elbow_l" parent_id_path=PackedInt32Array(1625498306, 1943166305) index="3" unique_id=781174857]
 transform = Transform3D(1, 2.9802322e-08, -4.7683713e-07, 2.9802322e-08, -1, 1.4863612e-07, -4.7683713e-07, -1.4863616e-07, -1, 0.18801343, 0.16078731, -8.940697e-08)
-material_overlay = ExtResource("4_jtyv1")
+material_override = ExtResource("4_jtyv1")
 
 [node name="Cylinder_003" parent="enemy_robot2/Armature/Skeleton3D/arm_l" parent_id_path=PackedInt32Array(1625498306, 1377060280) index="0" unique_id=829354653]
 material_overlay = ExtResource("5_a33f8")

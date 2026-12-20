@@ -6,12 +6,29 @@ extends WeaponBase
 var triple_warheads := 0
 var friendly_explosions := 0
 
+const TRI_SIZE := 0.3
+const TRI_ANGLE := 4.0
+
 
 func _ready() -> void:
 	super()
 
 func get_bullet_scene() -> PackedScene:
 	return bullet[1] if non_lethal else bullet[0]
+
+func on_gun_modified() -> void:
+	super()
+	if triple_warheads >= 1:
+		magazine_size = 1
+		current_ammo = mini(current_ammo, 1)
+
+func _spawn_projectile(offset := Vector3.ZERO, angle := 0.0) -> void:
+	if triple_warheads < 1:
+		super(offset, angle)
+		return
+	for i in 3:
+		var a := PI / 2.0 + TAU * i / 3.0
+		super(offset + Vector3(cos(a), sin(a), 0.0) * TRI_SIZE, TRI_ANGLE)
 
 func _animate_shooting() -> void:
 	super()
