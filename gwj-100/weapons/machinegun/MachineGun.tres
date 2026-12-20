@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://xh1e36vqjq6c"]
 
 [ext_resource type="Script" uid="uid://cr1jig24m4jw0" path="res://weapons/WeaponData.gd" id="1_kery6"]
-[ext_resource type="Texture2D" uid="uid://cnvvbmpdeco1u" path="res://ui/inputs/mouse_move.png" id="1_l6igm"]
+[ext_resource type="Texture2D" uid="uid://cwypdh61esm53" path="res://ui/weapon_icons/machine_gun_silhouette.png" id="1_l6igm"]
 
 [resource]
 script = ExtResource("1_kery6")
