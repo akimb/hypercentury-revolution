@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://cggqt80vipekf"]
 
 [ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_mibo4"]
-[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="2_0ujam"]
+[ext_resource type="Script" uid="uid://c7t6p8qpge6n3" path="res://weapons/machinegun/machine_gun.gd" id="2_0ujam"]
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="2_yl34n"]
 [ext_resource type="Texture2D" uid="uid://dgonfpeyoacsp" path="res://ui/crosshairs/crosshair060.png" id="3_0ujam"]
+[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="3_an0lx"]
 [ext_resource type="Texture2D" uid="uid://dnqrkk37unvq5" path="res://weapons/machinegun/machinegun_machine gun_Base_color.png" id="3_wpr1e"]
 [ext_resource type="PackedScene" uid="uid://bkxh5dfin23uo" path="res://weapons/machinegun/machine_gun_muzzle_flash.tscn" id="6_an0lx"]
 
@@ -50,20 +51,19 @@ shadow_mesh = SubResource("ArrayMesh_517ew")
 
 [node name="Machine Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_mibo4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08375996, -0.3067725)
-weapon_data = ExtResource("2_0ujam")
+script = ExtResource("2_0ujam")
+weapon_data = ExtResource("3_an0lx")
 weapon_mesh = NodePath("machinegun")
 muzzle_flash = [NodePath("Machine Gun Muzzle Flash")]
 weapon_type = 1
 crosshair_type = ExtResource("3_0ujam")
-meter_fill_value = 2.0
-min_damage = 14.0
+min_damage = 15.0
 max_damage = 20.0
-knockback = 2.0
-magazine_size = 500
+magazine_size = 300
 ammo_capacity = 0
-reload_time = 0.0
-recoil_knockback = 2.0
-shake_intensity = 0.4
+rate_of_fire = 10.0
+shake_intensity = 0.5
+tracer_color = Color(0.99215686, 0.6431373, 1, 1)
 
 [node name="machinegun" type="Node3D" parent="." index="3" unique_id=1309093443]
 

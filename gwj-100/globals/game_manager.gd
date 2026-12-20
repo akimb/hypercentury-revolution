@@ -30,7 +30,7 @@ func _ready() -> void:
 func prespawn_instantiated_scenes() -> void:
 	for child in keep_instantiated_scenes:
 		var b = child.instantiate()
-		print(b.name + " has instantiated successfully.")
+		#print(b.name + " has instantiated successfully.")
 		prespawn_scenes.add_child(b)
 		b.queue_free()
 

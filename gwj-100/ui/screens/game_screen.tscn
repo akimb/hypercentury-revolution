@@ -2557,7 +2557,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Main Menu" type="Control" parent="." unique_id=535288545]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2632,6 +2631,7 @@ text = "Exit"
 focus_rotation = 15.0
 
 [node name="Exit Menu" type="Control" parent="." unique_id=376673632]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -6202,6 +6202,7 @@ skeleton = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="character" unique_id=358251332]
 libraries/ = SubResource("AnimationLibrary_1gdp3")
+autoplay = &"idle-stationary"
 
 [connection signal="pressed" from="Main Menu/Button Container/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main Menu/Button Container/Settings" to="." method="_on_settings_pressed"]

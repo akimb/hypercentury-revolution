@@ -12,5 +12,5 @@ weapon_subtext = "[color=lightgreen]Grants a small amount of meter.[/color]
 This gun is clip-fed, meaning that you only get what you get!"
 icon = ExtResource("1_l6igm")
 scene = "uid://cggqt80vipekf"
-price = 400
+price = 500
 metadata/_custom_type_script = "uid://cr1jig24m4jw0"

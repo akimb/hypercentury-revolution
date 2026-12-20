@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b6lnodqrotv02"]
+
+[sub_resource type="GDScript" id="GDScript_yapdl"]
+script/source = "extends Node
+
+var songs: Array[AudioStreamPlayer] = []
+var current_index := -1
+
+func _ready() -> void:
+	if not SoundBus.is_node_ready():
+		await SoundBus.ready
+
+	songs = [
+		SoundBus.lawsons,
+		SoundBus.digboy_,
+		SoundBus.go_go_go,
+		SoundBus.hit_it_,
+		SoundBus.robot_gyration,
+		SoundBus.through_the_hyperspace,
+	]
+
+	for song in songs:
+		song.finished.connect(_play_next)
+
+	songs.shuffle()
+	_play_next()
+
+
+func _play_next() -> void:
+	current_index = (current_index + 1) % songs.size()
+	songs[current_index].play()
+"
+
+[node name="Music Player" type="Node" unique_id=1531475344]
+script = SubResource("GDScript_yapdl")

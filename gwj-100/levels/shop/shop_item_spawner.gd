@@ -118,6 +118,7 @@ func show_item_description() -> void:
 
 
 func buy():
+	SoundBus.kaching.play()
 	item_name.hide()
 	$ItemAnchor.hide()
 	$ItemPrice.hide()

@@ -19,10 +19,13 @@ extends Node
 
 @onready var rpg: AudioStreamPlayer = $SFX/RPG
 @onready var laser_gun: AudioStreamPlayer = $"SFX/Laser Gun"
+@onready var machine_gun: AudioStreamPlayer = $"SFX/Machine Gun"
 @onready var pickup: AudioStreamPlayer = $SFX/Pickup
 
 @onready var power_punch: AudioStreamPlayer = $"SFX/Power Punch"
 @onready var on_hit_sound: AudioStreamPlayer = $"SFX/Robot Clank"
+@onready var portal: AudioStreamPlayer = $SFX/Portal
+@onready var kaching: AudioStreamPlayer = $SFX/Kaching
 
 #endregion
 
@@ -32,6 +35,9 @@ extends Node
 @onready var go_go_go: AudioStreamPlayer = $Music/GoGoGo
 @onready var skating_at_the_mall: AudioStreamPlayer = $Music/SkatingAtTheMall
 @onready var jettisoned_set_radium_futuristic: AudioStreamPlayer = $Music/JettisonedSetRadiumFuturistic
+@onready var robot_gyration: AudioStreamPlayer = $Music/RobotGyration
+@onready var through_the_hyperspace: AudioStreamPlayer = $Music/ThroughTheHyperspace
+@onready var hit_it_: AudioStreamPlayer = $"Music/HitIt!"
 
 #endregion
 

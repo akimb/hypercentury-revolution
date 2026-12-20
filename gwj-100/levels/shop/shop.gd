@@ -11,6 +11,8 @@ var offers: Array[Dictionary] = []
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	SoundBus.stop_all_music()
+	SoundBus.skating_at_the_mall.play()
 	player = get_tree().get_first_node_in_group("player")
 	
 	player.player_ui.player_healthbar.hide()
