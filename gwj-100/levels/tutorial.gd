@@ -7,3 +7,4 @@ func _ready() -> void:
 	if not player.is_node_ready():
 		await player.ready
 	player.weapon_holder.clear_weapons()
+	await Transition.play_transition_change_from_scene()

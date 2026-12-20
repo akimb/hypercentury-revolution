@@ -28,6 +28,8 @@ var player : Player
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	player.ground_pounded.connect(_on_ground_pounded)
+	SoundBus.stop_all_music()
+	SoundBus.hit_it_.play()
 	steps = [
 		{
 			"panel": tut_1,
@@ -115,6 +117,7 @@ func _on_ground_pounded(_combo: int) -> void:
 	if tut_6_passed:
 		return
 	tut_6_passed = true
+	GameManager.played_tutorial = true
 
 func _give_player_weapon() -> void:
 	var pistol := PISTOL.instantiate() as WeaponBase

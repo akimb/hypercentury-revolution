@@ -14,6 +14,8 @@ var current_screen : Control
 var previous_screen : Control
 
 func _ready() -> void:
+	GameManager.new_run()
+	SoundBus.stop_all_music()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	SoundBus.jettisoned_set_radium_futuristic.play()
 	
@@ -39,6 +41,11 @@ func swap_screens(next_screen: Control) -> void:
 
 
 func _on_play_pressed() -> void:
+	GameManager.new_run()
+	await Transition.play_transition_change_to_scene()
+	if not GameManager.played_tutorial:
+		get_tree().change_scene_to_file(TUTORIAL)
+		return
 	main_menu._play_main_game()
 
 

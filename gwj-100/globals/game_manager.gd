@@ -138,3 +138,15 @@ func spawn_enemy_in_front():
 	var enemy = load("uid://bqkbgydmpp8kd").instantiate()
 	get_tree().current_scene.add_child(enemy)
 	enemy.global_position = player.global_position + forward.normalized() * 5 + Vector3.UP
+
+func new_run() -> void:
+	total_money = 0
+	difficulty = 0.0
+	bought = true
+	newbie = true
+	owned.assign(starting_weapons)
+	for w in all_weapons:
+		w.upgrades.clear()
+	weapons_changed.emit()
+	upgrades_changed.emit()
+	on_coins_changed.emit()

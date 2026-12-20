@@ -10,15 +10,14 @@ func _ready() -> void:
 	#hide()
 
 func play_transition_change_to_scene() -> void:
-	control.hide()
+	control.show()
 	SoundBus.fade_out_song(0.25)
 	await animate(0.0, 1.0)
 
 func play_transition_change_from_scene() -> void:
 	control.show()
-	SoundBus.fade_out_song(0.25)
-	control.hide()
 	await animate(1.0, 0.0)
+	control.hide()
 
 func hide_transition() -> void:
 	hide()

@@ -699,21 +699,6 @@ func pound_impact(snap:bool) -> void:
 	weapon_holder.show()
 	ground_pounded.emit(combo)
 
-#func land_trick() -> void:
-#	var lines:PackedStringArray = []
-#	var money:int = 0
-#	# 30 degrees of slack so a slightly short 360 still counts
-#	var spins:int = int((abs(rad_to_deg(air_spin_total)) + 30.0) / 360.0)
-#	if spins > 0:
-#		lines.append(str(spins * 360))
-#		money += SPIN_TRICK_MONEY * spins * spins
-#	if air_time >= BIG_AIR_TIME:
-#		lines.append("BIG AIR %.1fs" % air_time)
-#		money += int(air_time * BIG_AIR_MONEY_PER_SEC)
-#	if money > 0:
-#		GameManager.add_money(money)
-#		player_ui.show_trick("\n".join(lines), money)
-
 func determine_hypercombo() -> void:
 	if meter_bar.value >= 100.0:
 		start_spin_trick()

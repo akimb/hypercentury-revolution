@@ -98,4 +98,5 @@ func go_in(p: Player) -> void:
 	
 	await Transition.play_transition_change_to_scene()
 	SoundBus.stop_all_music()
+	SoundBus.portal.stop()
 	get_tree().change_scene_to_file(SCENES[get_target()])

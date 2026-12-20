@@ -1450,10 +1450,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 23, -64)
 [node name="Apartment11" parent="Buildings" unique_id=336100476 instance=ExtResource("5_aerfg")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 73, 18, 18)
 
+[node name="Apartment21" parent="Buildings" unique_id=1142937387 instance=ExtResource("5_aerfg")]
+transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 76, 18, 24)
+
 [node name="Apartment12" parent="Buildings" unique_id=2138487004 instance=ExtResource("5_aerfg")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 73, 18, 4)
 
-[node name="Apartment16" parent="Buildings" unique_id=1142937387 instance=ExtResource("5_aerfg")]
+[node name="Apartment16" parent="Buildings" unique_id=1835742818 instance=ExtResource("5_aerfg")]
 transform = Transform3D(-5.9604645e-08, 0, -1, 0, 1, 0, 1, 0, -5.9604645e-08, 73, 18, -22)
 
 [node name="Apartment17" parent="Buildings" unique_id=3702788 instance=ExtResource("5_aerfg")]
