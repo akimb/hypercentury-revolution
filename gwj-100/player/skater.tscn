@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://baxwx7bg8qykn"]
 
 [ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
+[ext_resource type="Script" path="res://player/torso_twist.gd" id="1_twist"]
 [ext_resource type="PackedScene" uid="uid://ehj51eh6xrsx" path="res://player/skateboard.glb" id="2_5pfag"]
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
 [ext_resource type="Script" uid="uid://b4iw2ykwc7yu0" path="res://player/camera_shake.gd" id="3_t1uik"]
@@ -450,11 +451,10 @@ material_override = SubResource("StandardMaterial3D_gsljx")
 material_overlay = SubResource("StandardMaterial3D_ae65a")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/rig/Skeleton3D" index="1" unique_id=1434082734]
-bone_name = "DEF-shoulder.R"
-bone_idx = 269
+bone_name = "DEF-hand.R"
 
 [node name="Weapon Holder" type="Marker3D" parent="character/rig/Skeleton3D/BoneAttachment3D" unique_id=1772559528]
-transform = Transform3D(0.7927475, 0.47444963, 0.3826829, 0.32836682, 0.19652343, -0.9238782, -0.5135405, 0.8580637, -1.4901161e-08, -0.34509265, 0.88657206, 0.08517587)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 script = ExtResource("7_gtgpj")
 
 [node name="Pistol" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
@@ -480,6 +480,10 @@ recoil_knockback = 0.0
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="character/rig/Skeleton3D" index="2" unique_id=1703076258]
 target_node = NodePath("../../../../CameraRig")
+
+[node name="Torso Twist" type="SkeletonModifier3D" parent="character/rig/Skeleton3D" index="3" node_paths=PackedStringArray("holder")]
+script = ExtResource("1_twist")
+holder = NodePath("../BoneAttachment3D/Weapon Holder")
 
 [node name="AnimationPlayer" parent="character" index="135" unique_id=1227890792]
 libraries/ = ExtResource("5_ylms7")

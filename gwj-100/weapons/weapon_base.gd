@@ -252,7 +252,8 @@ func ammo_capacity_is_depleted() -> bool:
 	return false
 
 func shoot() -> void:
-	player.animation_player.play("shoot backward")
+	var ap := player.animation_player
+	ap.play(ap.assigned_animation if ap.assigned_animation else &"shoot backward")
 	if not projectile_weapon:
 		_get_hit_collision()
 	else:

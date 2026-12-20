@@ -21,7 +21,6 @@ const FOV_EASE := 4.0
 @onready var main_camera: Camera3D = $"SpringArm3D/Main Camera"
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
-@onready var weapon_holder: Node3D = $"../character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
 
 var yaw := 0.0
 var pitch := 0.0
@@ -101,11 +100,3 @@ func _process(delta: float) -> void:
 
 	global_rotation = Vector3(pitch, yaw, 0.0)
 	global_position = pivot + Basis(Vector3.UP, yaw) * Vector3(shoulder, 0.0, 0.0)
-	
-	#weapon_holder.global_rotation = Vector3(pitch, yaw, 0.0)
-	var aim := target.global_basis.inverse() * -global_basis.z
-	var local_yaw := atan2(-aim.x, -aim.z)
-	var local_pitch := asin(clampf(aim.y, -1.0, 1.0))
-	var roll: float = target.lean * deg_to_rad(target.visual_lean_deg)
-
-	weapon_holder.rotation = Vector3(local_pitch, local_yaw, roll)
