@@ -16,7 +16,7 @@ const REGULAR_ENEMY = preload("uid://d0lad8xehc3ju")
 var enemy_pool : Dictionary = {}
 var active_count := 0
 
-const HARD_CAP := 40
+const HARD_CAP := 30
 const FAR := 90.0
 
 var far_check := 0.0
@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 					spawn_enemy(e)
 	
 func spawn_enemy(e: BaseEnemy = null) -> void:
-	if not e and active_count >= mini(max_enemies_spawned, HARD_CAP):
+	if not e and active_count >= mini(roundi(max_enemies_spawned * GameManager.hard(6.0)), HARD_CAP):
 		return
 	
 	var random_point := player.get_player_vision_cone_point(40.0, 40.0, 50.0, 50.0)

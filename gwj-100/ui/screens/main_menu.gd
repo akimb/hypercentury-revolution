@@ -14,6 +14,7 @@ func _ready() -> void:
 	play_button.grab_focus()
 
 func _play_main_game() -> void:
+	GameManager.reset_difficulty()
 	if  animation_player.current_animation != "idle-thumbs-up":
 		animation_player.play("idle-thumbs-up")
 		await animation_player.animation_finished

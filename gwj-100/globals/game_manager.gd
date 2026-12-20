@@ -18,6 +18,8 @@ signal money_gained(amount: int)
 var total_money := 0
 var max_health := 100
 var meter := 0.0
+var difficulty := 0.0
+var bought := true
 
 var owned: Array[WeaponData] = []
 
@@ -50,7 +52,21 @@ func stacks(item: Buyable, weapon: WeaponData) -> int:
 		return 1 if owns(item) else 0
 	return weapon.stacks(item)
 
+func round_won() -> void:
+	difficulty += 0.25
+	bought = false
+
+func reset_difficulty() -> void:
+	difficulty = 0.0
+	bought = true
+
+func hard(rounds: float) -> float:
+	return 1.0 + difficulty / rounds
+
 func purchased_buyable(item: Buyable, weapon: WeaponData):
+	if not bought:
+		bought = true
+		difficulty += 0.75
 	if item is WeaponData:
 		owned.append(item)
 		weapons_changed.emit()

@@ -36,7 +36,7 @@ func _ready() -> void:
 		shooter = shooter.player
 	else:
 		# enemy shots don't come from a WeaponBase, so use the projectile's own range
-		damage = min_damage
+		damage = min_damage * GameManager.hard(4.0)
 		damage_rand_ratio = max_damage / min_damage if min_damage > 0.0 else 1.0
 
 	if shooter:

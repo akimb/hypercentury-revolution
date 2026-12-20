@@ -6,6 +6,7 @@ extends Node3D
 const GAME_SCREEN = preload("uid://bkj2d523r3wva")
 
 func _ready() -> void:
+	GameManager.reset_difficulty()
 	camera_3d.global_position = marker_3d.global_position
 	camera_3d.current = true
 	await Transition.play_transition_change_from_scene()

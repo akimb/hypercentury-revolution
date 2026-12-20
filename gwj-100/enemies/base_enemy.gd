@@ -66,6 +66,7 @@ var original_mask : int
 const DAMAGE_NUMBER := preload("uid://c830anl422bor")
 const HIT_FX := preload("res://vfx/particles/electric_hit.tscn")
 var no_turning_states : Array[LimboState]
+var base_speed := 0.0
 var current_health : float = max_health:
 	set(value):
 		current_health = value
@@ -75,6 +76,7 @@ func _ready() -> void:
 	no_turning_states = [climb, death]
 	original_layer = collision_layer
 	original_mask = collision_mask
+	base_speed = enemy_speed
 	state_machine.initial_state = chase
 	
 	state_machine.initialize(self)
@@ -82,7 +84,8 @@ func _ready() -> void:
 
 func reset() -> void:
 	state_machine.set_active(false)
-	current_health = max_health
+	current_health = max_health * GameManager.hard(4.0)
+	enemy_speed = base_speed * GameManager.hard(4.0)
 	velocity = Vector3.ZERO
 	knockback = Vector3.ZERO
 	scaling_wall = false
