@@ -11,7 +11,7 @@ title = "Nuclear Rockets"
 icon = ExtResource("1_akl5b")
 stat = &"nuclear"
 amount = 1.0
-description = "Rockets with minature nuclear bombs! Gigantic explosion!
+description = "Tiny nukes! Gigantic explosion!
 
 +100% Explosion radius
 +10% Damage"

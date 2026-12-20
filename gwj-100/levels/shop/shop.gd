@@ -2,6 +2,7 @@ extends Node3D
 @onready var shop_ui: Control = $"Shop UI"
 @onready var spawners: Node = $Spawners
 
+
 const SHOP_SIZE := 4
 
 var player : Player
@@ -15,6 +16,16 @@ func _ready() -> void:
 	player.player_ui.player_healthbar.hide()
 	player.player_ui.meter_progressbar.hide()
 	player.player_ui.level_timer.hide()
+
+	var zc: Label = player.player_ui.coins.get_node("Label")
+	var total: Label = player.player_ui.coins_total
+	for l in [zc, total]:
+		l.anchor_left = 0.0
+		l.anchor_right = 0.0
+		l.position.y -= 95.0
+	zc.position.x = 16.0
+	total.position.x = 62.0
+	total.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	
 	shop_ui.hide()
 	roll_shop()

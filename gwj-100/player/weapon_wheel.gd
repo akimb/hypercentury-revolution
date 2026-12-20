@@ -19,6 +19,8 @@ var scroll := 0.0:
 		_layout()
 
 func _ready() -> void:
+	if !is_inside_tree():
+		return
 	await get_tree().process_frame
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:

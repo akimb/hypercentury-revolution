@@ -11,7 +11,7 @@ title = "Knockback Rounds"
 icon = ExtResource("2_c0it6")
 stat = &"knockback"
 amount = 40.0
-description = "Heavy shotgun rounds pack a punch and forcibly move targets out of the way.  Slam them into walls to do extra damage!
+description = "Heavy shotgun rounds pack a punch and forcibly move targets out of the way.  Slam enemies into walls to do extra damage!
 
 +40 Knockback"
 price = 250

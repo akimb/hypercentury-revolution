@@ -126,8 +126,9 @@ func buy():
 	hide_item_description()
 
 func hide_item_description() -> void:
-	shop_ui.current_spawner = null
-	shop_ui.hide()
+	if shop_ui.current_spawner == self:
+		shop_ui.current_spawner = null
+		shop_ui.hide()
 
 func _on_descriptor_area_body_entered(body: Node3D) -> void:
 	if body is Player && item_type.text != "SOLD!":

@@ -11,7 +11,7 @@ title = "Bigger Batteries"
 icon = ExtResource("2_e65ub")
 stat = &"extra_ammo_laser"
 amount = 1.0
-description = "A bigger battery means you can shoot your laser even longer. Since your lasers last longer, they gain more damage multiplier the longer you shoot!
+description = "A larger battery allows longer continuous fire. The longer duration allows for a higher damage multiplier.
 
 +25% Ammo
 +50% Magazine size

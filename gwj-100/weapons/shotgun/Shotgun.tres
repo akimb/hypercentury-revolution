@@ -9,7 +9,7 @@ weapon_name = "Boomie"
 weapon_description = "Whenever you need a bit of oomph to take out the bigger B.O.Ts, you reach for Boomie. It only holds two rounds, but do you really need any more? "
 weapon_subtext = "[color=lightgreen]Grants a medium amount of meter.[/color]
 
-Powerful, but smaller range and knocks back anything it touches. Including you."
+Powerful, but short range and knocks back anything it touches. Including you."
 icon = ExtResource("1_8po73")
 scene = "uid://cuamw3mvaxnyl"
 price = 300

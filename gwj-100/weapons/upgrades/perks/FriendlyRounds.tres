@@ -11,7 +11,7 @@ title = "Friendly Explosions"
 icon = ExtResource("2_6rbix")
 stat = &"friendly_explosions"
 amount = 1.0
-description = "Special explosions utilize frequencies tuned to only affect the metal of the enemy robots! You can now rocket jump without worry!
+description = "These new explosives create no shrapnel and won't hurt anything squishy. You can now rocket jump without worry. Your ears might ring though!
 
 -100% Self damage"
 price = 200

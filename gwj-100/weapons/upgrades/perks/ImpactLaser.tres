@@ -10,8 +10,8 @@ for_weapon = ExtResource("1_jvjn4")
 title = "Impact Laser"
 icon = ExtResource("2_7llcx")
 stat = &"knockback"
-amount = 10.0
-description = "By formulating the laser through an hyptonuized prism, the laser now physically packs a punch! Slam against walls to do extra damage!
+amount = 5.0
+description = "By formulating the laser through an hypotenusized prism, the laser now physically packs a punch! Slam the enemies against walls to do extra damage!
 
 +5 Knockback"
 price = 250

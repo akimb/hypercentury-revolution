@@ -11,7 +11,7 @@ title = "Extra Ammo"
 icon = ExtResource("2_bcdx3")
 stat = &"extra_ammo_machinegun"
 amount = 1.0
-description = "Smaller rounds that hit the same! Now you can hold more at once and dish out even more damage!
+description = "Smaller rounds that hit just as hard! Now you can carry more and dish out even more damage!
 
 +50% Ammo"
 price = 300
