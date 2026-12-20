@@ -1,5 +1,7 @@
 class_name BaseEnemy extends CharacterBody3D
 
+signal died
+
 @export var max_health := 100.0
 @export var enemy_speed := 6.0
 @export var enemy_projectile : PackedScene
@@ -60,6 +62,9 @@ var vy := 0.0
 var guess := Vector3.ZERO
 var guess_t := 0.0
 
+var original_layer : int
+var original_mask : int
+
 const DAMAGE_NUMBER := preload("uid://c830anl422bor")
 const HIT_FX := preload("res://vfx/particles/electric_hit.tscn")
 var no_turning_states : Array[LimboState]
@@ -70,13 +75,48 @@ var current_health : float = max_health:
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	no_turning_states = [climb, death]
-	previous_state = chase
+	original_layer = collision_layer
+	original_mask = collision_mask
+	
+	#previous_state = chase
 	state_machine.initial_state = chase
 	
 	state_machine.initialize(self)
-	state_machine.set_active(true)
+	#state_machine.set_active(true)
 	
+	#current_health = max_health
+	reset()
+
+func reset() -> void:
+	state_machine.set_active(false)
 	current_health = max_health
+	velocity = Vector3.ZERO
+	knockback = Vector3.ZERO
+	scaling_wall = false
+	player_in_range = false
+	previous_state = chase
+	
+	collision_layer = original_layer
+	collision_mask = original_mask
+	look_at_modifier_3d.active = true
+	get_node("Hitbox/CollisionShape3D").set_deferred("disabled", false)
+	
+	conf = 0.0
+	spd = 0.0
+	head = 0.0
+	raw_head = 0.0
+	has_head = false
+	yaw = 0.0
+	vy = 0.0
+	guess = Vector3.ZERO
+	guess_t = 0.0
+	
+	anim_player.stop()
+	nav_agent.set_velocity(Vector3.ZERO)
+	nav_agent.target_position = global_position
+	
+	reset_physics_interpolation()
+	state_machine.set_active(true)
 
 func switch_to(prev_state : LimboState, state: LimboState) -> void:
 	previous_state = prev_state

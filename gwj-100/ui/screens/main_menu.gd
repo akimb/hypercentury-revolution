@@ -8,7 +8,7 @@ extends Control
 @onready var exit: Button = $"Button Container/Exit"
 @onready var animation_player: AnimationPlayer = $"../character/AnimationPlayer"
 
-const NEXT_LEVEL := preload("uid://bphoe6pcd33mq")
+const NEXT_LEVEL := preload("uid://c7e3bh86jb21d")
 
 func _ready() -> void:
 	play_button.grab_focus()
