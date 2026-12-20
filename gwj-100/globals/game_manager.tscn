@@ -28,7 +28,7 @@
 [node name="Game Manager" type="Node" unique_id=1086046465]
 script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2"), ExtResource("7_wpr0k")])
-starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("5_cy0l5")])
+starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("5_cy0l5"), ExtResource("4_i3211"), ExtResource("6_bwul2"), ExtResource("7_wpr0k")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
 perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("14_cb81y"), ExtResource("13_iwrrc")])
 keep_instantiated_scenes = Array[PackedScene]([ExtResource("13_bcegt"), ExtResource("14_1flef"), ExtResource("15_nux4v"), ExtResource("16_wpr0k"), ExtResource("17_bbcbu"), ExtResource("18_ym6jx"), ExtResource("19_wfsat"), ExtResource("20_o5cta"), ExtResource("24_bbcbu")])

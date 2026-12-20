@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dxu5s11yvid7h"]
+
+[ext_resource type="PackedScene" uid="uid://b5gukqc28fkwk" path="res://environment/lawson_store.tscn" id="1_dn5pv"]
+[ext_resource type="PackedScene" uid="uid://brr6o52hmw6aa" path="res://environment/apartment.tscn" id="2_bl1bw"]
+[ext_resource type="PackedScene" uid="uid://76hkouvs4v1y" path="res://environment/corner_office.tscn" id="3_s4g0u"]
+[ext_resource type="PackedScene" uid="uid://dg0tn8l5nt1en" path="res://environment/brick_house.tscn" id="4_y0cq2"]
+[ext_resource type="PackedScene" uid="uid://b1hd4awu2av20" path="res://environment/bush.tscn" id="5_yrt5p"]
+
+[node name="Spire" type="Node3D" unique_id=1158948509]
+
+[node name="Lawson Store" parent="." unique_id=1909437476 instance=ExtResource("1_dn5pv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -29.92936, 11.999998, 28.63092)
+
+[node name="Apartment3" parent="." unique_id=1142937387 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14, 12, 32)
+
+[node name="Apartment4" parent="." unique_id=1062338729 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 12, 37)
+
+[node name="Corner Office4" parent="." unique_id=992123845 instance=ExtResource("3_s4g0u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16, 28, 34)
+
+[node name="Apartment" parent="." unique_id=1709390896 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22, 26, 35)
+
+[node name="Apartment2" parent="." unique_id=1876410299 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22, 42, 35)
+
+[node name="Apartment6" parent="." unique_id=577181970 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(1, 0, 5.563627e-08, 0, 1, 0, -5.563627e-08, 0, 1, -20, 42, 37)
+
+[node name="Apartment5" parent="." unique_id=1448645379 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -16, 42, 35)
+
+[node name="Apartment7" parent="." unique_id=1651257905 instance=ExtResource("2_bl1bw")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -19, 42, 33)
+
+[node name="Brick House" parent="." unique_id=1657418867 instance=ExtResource("4_y0cq2")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -14.020889, 11.999991, 23.510754)
+
+[node name="Bush5" parent="." unique_id=826086905 instance=ExtResource("5_yrt5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 26, 30)
+
+[node name="Bush6" parent="." unique_id=1476575634 instance=ExtResource("5_yrt5p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25, 26, 26)

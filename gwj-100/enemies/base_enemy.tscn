@@ -763,6 +763,13 @@ _data = {
 &"walk_to_shoot": SubResource("Animation_35jd6")
 }
 
+[sub_resource type="Curve" id="Curve_uh23o"]
+_data = [Vector2(0, 0.62500006), 0.0, 0.0, 0, 0, Vector2(0.31034482, 0.5588236), 0.0, 0.0, 0, 0, Vector2(0.5488506, 0.4338236), 0.0, 0.0, 0, 0, Vector2(0.77586204, 0.24264711), 0.0, 0.0, 0, 0, Vector2(0.99999, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_r0yif"]
+colors = PackedColorArray(0, 1, 1, 1, 1, 1, 1, 1)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ksxm"]
 radius = 0.35498047
 height = 1.8120117
@@ -912,6 +919,13 @@ forward_axis = 0
 [node name="AnimationPlayer" parent="enemy_robot2" index="2" unique_id=729130563]
 libraries/ = SubResource("AnimationLibrary_jtyv1")
 
+[node name="Trail3D" type="Trail3D" parent="enemy_robot2" unique_id=375777888]
+transform = Transform3D(0.83333313, -1.258298e-07, -1.258298e-07, 1.258298e-07, -3.6426147e-08, 0.83333313, -1.258298e-07, -0.83333313, -3.642613e-08, -5.2721642e-08, 0.37772197, 0.20943649)
+custom_aabb = AABB(-0.28, -0.28, -0.28, 0.56, 0.56, 0.56)
+width = 0.28
+width_curve = SubResource("Curve_uh23o")
+color_gradient = SubResource("Gradient_r0yif")
+
 [node name="Enemy Collision" type="CollisionShape3D" parent="." unique_id=1517924104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
 shape = SubResource("CapsuleShape3D_8ksxm")
@@ -976,7 +990,7 @@ debug_path_custom_color = Color(0, 1, 0, 1)
 transform = Transform3D(-1.0000002, 0, -8.7422784e-08, 0, 0.99999994, 0, 8.74228e-08, 0, -1.0000001, 0, 0, 0.7067566)
 
 [node name="Target Tracker" type="Marker3D" parent="." unique_id=2106006480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5709887, 1.9893486)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5709887, 1.0204028)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Target Tracker" unique_id=190340200]
 visible = false

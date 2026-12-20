@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://nvpf2l41m17c" path="res://vfx/particles/laser_muzzle_flash.tscn" id="4_qmq5g"]
 
 [node name="Laser Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_ttshv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068300664, -0.103158884)
 script = ExtResource("2_qmq5g")
 min_cooldown = 0.2
 cooldown_step = 0.05

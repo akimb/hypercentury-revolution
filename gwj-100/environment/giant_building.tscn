@@ -1,0 +1,56 @@
+[gd_scene format=4 uid="uid://gyf3rham6urr"]
+
+[ext_resource type="Texture2D" uid="uid://0hpqy0ruhw73" path="res://assets/environment/building_distant_building_distant.png" id="1_wofdg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4res"]
+resource_name = "building_distant"
+cull_mode = 2
+albedo_texture = ExtResource("1_wofdg")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2p6rr"]
+_surfaces = [{
+"aabb": AABB(-12.000624, -1, -12.000624, 24.001247, 77, 24.001247),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAAAAIAAwAFAAEABAACAAYAAwAHAAUABwAEAAYABwAGAAUA"),
+"name": "building_distant",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD//wAA//8AAP////8AAAAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0xywn"]
+resource_name = "building_distant_Cube_006"
+_surfaces = [{
+"aabb": AABB(-12.000624, -1, -12.000624, 24.001247, 77, 24.001247),
+"attribute_data": PackedByteArray("rhyz9v//AACuHAAA//+z9q4cs/b//wAArhwAAP//s/b//7P2rhwAAP//AACuHLP2//+z9q4cAAD//wAArhyz9g=="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0A"),
+"material": SubResource("StandardMaterial3D_b4res"),
+"name": "building_distant",
+"primitive": 3,
+"uv_scale": Vector4(12.878075, 38.067997, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAP//AAAAAP+//////////7//////AAD/v///AAD///+///8AAP//AIAAAP////8AgP///////wCAAAAAAP//AID/P/9//z//f/8//3//P/9/////f////3////9/////f/9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2p6rr")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x3nw2"]
+size = Vector3(24.001247, 77, 24.001247)
+
+[node name="Giant Building" type="StaticBody3D" unique_id=961849455]
+collision_mask = 3
+
+[node name="building_distant" type="MeshInstance3D" parent="." unique_id=453836775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("ArrayMesh_0xywn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=519433664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.5, 0)
+shape = SubResource("BoxShape3D_x3nw2")

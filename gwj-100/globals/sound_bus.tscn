@@ -96,6 +96,12 @@ volume_db = -5.0
 bus = &"SFX"
 playback_type = 1
 
+[node name="Brians SFX" type="AudioStreamPlayer" parent="SFX" unique_id=704792089]
+stream = ExtResource("9_f8bq7")
+volume_db = -5.0
+bus = &"SFX"
+playback_type = 1
+
 [node name="Music" type="Node" parent="." unique_id=1859014257]
 
 [node name="Lawsons" type="AudioStreamPlayer" parent="Music" unique_id=353295889]

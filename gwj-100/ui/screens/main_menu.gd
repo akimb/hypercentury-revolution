@@ -6,6 +6,7 @@ extends Control
 @onready var tutorial: Button = $"Button Container/Tutorial"
 @onready var credits: Button = $"Button Container/Credits"
 @onready var exit: Button = $"Button Container/Exit"
+@onready var animation_player: AnimationPlayer = $"../character/AnimationPlayer"
 
 const NEXT_LEVEL := preload("uid://bphoe6pcd33mq")
 
@@ -13,4 +14,7 @@ func _ready() -> void:
 	play_button.grab_focus()
 
 func _play_main_game() -> void:
+	animation_player.play("male_character_anims/idle-thumbs-up")
+	await animation_player.animation_finished
+	SoundBus.jettisoned_set_radium_futuristic.stop()
 	get_tree().change_scene_to_packed(NEXT_LEVEL)

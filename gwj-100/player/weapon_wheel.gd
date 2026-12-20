@@ -23,7 +23,7 @@ func _ready() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
-	weapon_holder = player.get_node("Weapon Holder")
+	weapon_holder = player.weapon_holder
 	weapon_holder.weapon_scrolled.connect(_on_weapon_scrolled)
 	GameManager.weapons_changed.connect(_rebuild, CONNECT_DEFERRED)
 	GameManager.upgrades_changed.connect(_layout)

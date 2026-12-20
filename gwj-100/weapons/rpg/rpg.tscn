@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="6_y0uvv"]
 
 [node name="RPG" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_7d5jj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17515683, 0)
 script = ExtResource("2_52sik")
 non_lethal = false
 weapon_data = ExtResource("3_t8q3w")
@@ -30,7 +31,7 @@ bullet = Array[PackedScene]([ExtResource("3_xcnp3"), ExtResource("4_mr3rt")])
 
 [node name="rpg" parent="." index="1" unique_id=1418000857 instance=ExtResource("4_xcnp3")]
 
-[node name="Cylinder" parent="rpg" index="0" unique_id=923125045]
+[node name="Cylinder" parent="rpg" index="0" unique_id=1508826505]
 material_overlay = ExtResource("6_y0uvv")
 
 [node name="Muzzle Flash Base" parent="." index="2" unique_id=1441817659 instance=ExtResource("3_r7aoa")]

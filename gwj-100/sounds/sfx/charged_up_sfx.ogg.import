@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/charged_up_sfx.ogg-7f332f90ba22d3f85993e84c26
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

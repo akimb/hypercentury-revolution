@@ -138,7 +138,7 @@ void light() {
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiiax"]
-render_priority = 10
+render_priority = 0
 next_pass = SubResource("StandardMaterial3D_xiiax")
 shader = SubResource("Shader_7l66d")
 shader_parameter/albedo = Color(1, 1, 1, 1)

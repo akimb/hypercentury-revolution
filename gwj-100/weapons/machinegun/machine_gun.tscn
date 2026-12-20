@@ -49,6 +49,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_517ew")
 
 [node name="Machine Gun" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_mibo4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08375996, -0.3067725)
 weapon_data = ExtResource("2_0ujam")
 weapon_mesh = NodePath("machinegun")
 muzzle_flash = [NodePath("Machine Gun Muzzle Flash")]

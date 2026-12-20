@@ -8,7 +8,7 @@ transparency = 1
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 grow = true
-grow_amount = 0.02
+grow_amount = 0.01
 stencil_mode = 3
 stencil_flags = 1
 stencil_compare = 5
@@ -18,7 +18,6 @@ metadata/_stencil_owned = true
 next_pass = SubResource("StandardMaterial3D_cobjq")
 stencil_mode = 1
 stencil_flags = 2
-stencil_outline_thickness = 0.02
 
 [sub_resource type="Shader" id="Shader_7l66d"]
 code = "// Manga screentone toon shader for Godot 4
@@ -102,7 +101,7 @@ void light() {
 "
 
 [resource]
-render_priority = 10
+render_priority = 0
 next_pass = SubResource("StandardMaterial3D_xiiax")
 shader = SubResource("Shader_7l66d")
 shader_parameter/albedo = Color(1, 1, 1, 1)

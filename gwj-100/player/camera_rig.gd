@@ -21,7 +21,7 @@ const FOV_EASE := 4.0
 @onready var main_camera: Camera3D = $"SpringArm3D/Main Camera"
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
-@onready var weapon_holder: Node3D = $"../Weapon Holder"
+@onready var weapon_holder: Node3D = $"../character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
 
 var yaw := 0.0
 var pitch := 0.0

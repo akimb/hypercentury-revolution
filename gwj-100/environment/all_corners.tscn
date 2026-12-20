@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dvcx5mmfxc8dp"]
+
+[ext_resource type="PackedScene" uid="uid://76hkouvs4v1y" path="res://environment/corner_office.tscn" id="1_80fie"]
+
+[node name="All Corners" type="Node3D" unique_id=1630642784]
+
+[node name="Corner Office" parent="." unique_id=992123845 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 0.7071067, 23, -0.7071068)
+
+[node name="Corner Office2" parent="." unique_id=14261338 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 0.7071066, 2, -0.7071066)
+
+[node name="Corner Office4" parent="." unique_id=1445159879 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 0.7071067, 13, -0.7071068)
+
+[node name="Corner Office13" parent="." unique_id=1563092109 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -9.192388, 13, 9.192389)
+
+[node name="Corner Office14" parent="." unique_id=1963585872 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -9.192388, 23, 9.192389)
+
+[node name="Corner Office16" parent="." unique_id=1180792564 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, -0.70710665, -16.263456, 23, 2.1213229)
+
+[node name="Corner Office17" parent="." unique_id=803521426 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, -0.70710665, -16.263454, 13, 2.1213245)
+
+[node name="Corner Office18" parent="." unique_id=888013282 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, -0.70710665, -16.263456, 2, 2.121323)
+
+[node name="Corner Office19" parent="." unique_id=758696931 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, -0.7071069, 0, -0.70710665, -6.363962, 2, -7.7781734)
+
+[node name="Corner Office20" parent="." unique_id=349600011 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, -0.7071069, 0, -0.70710665, -6.363962, 23, -7.7781734)
+
+[node name="Corner Office21" parent="." unique_id=1397408509 instance=ExtResource("1_80fie")]
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, -0.7071069, 0, -0.70710665, -6.363962, 13, -7.7781734)
+
+[node name="Corner Office15" parent="." unique_id=1048719469 instance=ExtResource("1_80fie")]
+transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -9.899495, 2, 8.485282)

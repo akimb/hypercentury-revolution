@@ -16,6 +16,7 @@ extends Node
 @onready var pickup: AudioStreamPlayer = $SFX/Pickup
 
 @onready var power_punch: AudioStreamPlayer = $"SFX/Power Punch"
+@onready var brians_sfx: AudioStreamPlayer = $"SFX/Brians SFX"
 
 #endregion
 

@@ -36,7 +36,6 @@ func swap_screens(next_screen: Control) -> void:
 
 
 func _on_play_pressed() -> void:
-	SoundBus.jettisoned_set_radium_futuristic.stop()
 	main_menu._play_main_game()
 
 
