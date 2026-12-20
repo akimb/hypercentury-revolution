@@ -4,27 +4,43 @@ const AIR_MISS := 1.5
 
 var shoot_time := 0.0
 var shoot_once := true
+var ready_at := 0
 
 func _enter() -> void:
 	shoot_once = true
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0
-	#agent.anim_player.play("walk_to_shoot", 0.5)
-	shoot_time = agent.shooting_delay_time
+	var anim: AnimationPlayer = agent.anim_player
+	shoot_time = 0.4
+	if not firing(anim):
+		anim.play(&"shoot", 0.3, 0.0)
+	var cooldown := (ready_at - Time.get_ticks_msec()) / 1000.0
+	if cooldown > 0.0:
+		shoot_time = maxf(shoot_time, cooldown)
+		shoot_once = false
 
 func _update(delta: float) -> void:
-	if not agent.player_in_range and not shoot_once:
+	var anim: AnimationPlayer = agent.anim_player
+	if not agent.player_in_range and not shoot_once and not firing(anim):
 		agent.switch_to(self, agent.chase)
+		return
+	
+	if anim.assigned_animation == &"shoot" and not anim.is_playing():
+		anim.play(&"shoot", 0.25, 0.0)
 	
 	shoot_time -= delta
 	if shoot_time <= 0.0:
-		shoot_time += agent.shooting_delay_time
+		shoot_time = agent.shooting_delay_time * randf_range(0.8, 1.2)
+		ready_at = Time.get_ticks_msec() + int(shoot_time * 1000.0)
 		shoot_at_player()
+
+func firing(anim: AnimationPlayer) -> bool:
+	return anim.assigned_animation == &"shoot" and anim.is_playing() and anim.get_playing_speed() > 0.0
 
 func shoot_at_player() -> void:
 	if not agent.enemy_projectile:
 		return
-	agent.anim_player.play("shoot", 0.5)
+	agent.anim_player.play(&"shoot", 0.1, 1.0)
 	var b := agent.enemy_projectile.instantiate() as Node3D
 	var xf: Transform3D = agent.bullet_spawner.global_transform
 	var aim: Vector3 = agent.player.global_position

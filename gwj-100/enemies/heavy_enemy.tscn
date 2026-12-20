@@ -7,11 +7,16 @@
 [ext_resource type="Material" uid="uid://pudpxjjw238o" path="res://enemies/metal_cartoon_shader.tres" id="4_mrpp6"]
 [ext_resource type="Material" uid="uid://dmbammsoijqng" path="res://enemies/green_cartoon_shader.tres" id="5_mrpp6"]
 [ext_resource type="Material" uid="uid://d0slumvytmsd0" path="res://enemies/yellow_cartoon_shader.tres" id="6_mrpp6"]
+[ext_resource type="PackedScene" path="res://enemies/heavy_enemy_bullet.tscn" id="9_hbullet"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_range"]
+radius = 20.0
 
 [node name="Heavy Enemy" unique_id=1342956148 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_sd2v4")]
 coins_given = 20
 death_meter_value = 5.0
-shooting_delay_time = 6.0
+enemy_projectile = ExtResource("9_hbullet")
+shooting_delay_time = 9.0
 anim_player = NodePath("enemy_robot_heavy/AnimationPlayer")
 
 [node name="enemy_robot_heavy" parent="." index="0" unique_id=1590095687 instance=ExtResource("2_10jjb")]
@@ -82,5 +87,8 @@ surface_material_override/4 = ExtResource("6_mrpp6")
 
 [node name="Cylinder_031" parent="enemy_robot_heavy" index="1" unique_id=554557666]
 visible = false
+
+[node name="CollisionShape3D" parent="Attack Range" index="0"]
+shape = SubResource("SphereShape3D_range")
 
 [editable path="enemy_robot_heavy"]

@@ -4,11 +4,12 @@ signal time_changed(time_left: float)
 
 @export var song_name : String = "" # replace this later w/ the music player
 @export var gate_body : Node3D
-@export var level_time := 10.0
+@export var level_time := 120.0
 
 var current_song : AudioStreamPlayer
 var level_timer : Timer
 var last_second_left := -1
+var time_up := false
 
 func _ready() -> void:
 	var env: Environment = $WorldEnvironment.environment
@@ -37,5 +38,6 @@ func _activate_win_condition() -> void:
 		gate_body._display_end_goal()
 
 func _on_level_timer_timeout() -> void:
+	time_up = true
 	GameManager.update_timer.emit(0.0)
 	_activate_win_condition()

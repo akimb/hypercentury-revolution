@@ -1941,6 +1941,7 @@ script = SubResource("GDScript_yapdl")
 
 [editable path="Background/hills"]
 [editable path="Skater"]
+[editable path="Skater/character2"]
 [editable path="Skater/character"]
 [editable path="Skater/skateboard"]
 [editable path="terrain"]

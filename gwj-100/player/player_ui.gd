@@ -20,6 +20,14 @@ var bar_tween : Tween
 var scale_tween : Tween
 var flash_tween : Tween
 
+var gain: Label
+var fade: Tween
+var beep: AudioStreamPlayer
+var pending := 0
+var pending_start := 0
+var idle := 0.0
+var tick := 0.0
+
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	player_healthbar._initialize_healthbar(player.player_max_health)
@@ -27,6 +35,30 @@ func _ready() -> void:
 	GameManager.update_timer.connect(_display_time_left)
 
 	coins_total.text = str( GameManager.total_money)
+
+	gain = coins_total.duplicate()
+	coins_total.add_child(gain)
+	gain.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	gain.offset_top = 34.0
+	gain.offset_bottom = 34.0
+	gain.hide()
+	GameManager.money_gained.connect(_on_money_gained)
+
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = 22050
+	var n := 700
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	for i in n:
+		var v := sin(TAU * 660.0 * i / 22050.0) * (1.0 - float(i) / n) * 0.35
+		data.encode_s16(i * 2, int(v * 32767.0))
+	wav.data = data
+	beep = AudioStreamPlayer.new()
+	beep.stream = wav
+	beep.bus = &"UI SFX"
+	beep.max_polyphony = 4
+	add_child(beep)
 
 	player.spin_combo_changed.connect(on_spin_combo_changed)
 	player.spin_progress_changed.connect(on_spin_progress_changed)
@@ -126,7 +158,39 @@ func show_trick(text: String, money: int) -> void:
 	pass
 
 func set_coin_text():
-	coins_total.text =str( GameManager.total_money)
+	coins_total.text = str(GameManager.total_money - pending)
+
+func _on_money_gained(amount: int) -> void:
+	if fade:
+		fade.kill()
+	pending += amount
+	pending_start = pending
+	idle = 0.0
+	gain.text = "+" + str(pending)
+	gain.horizontal_alignment = coins_total.horizontal_alignment
+	gain.modulate.a = 1.0
+	gain.show()
+	set_coin_text()
+
+func _process(delta: float) -> void:
+	if pending <= 0:
+		return
+	idle += delta
+	if idle < 1.2:
+		return
+	tick -= delta
+	if tick > 0.0:
+		return
+	tick = 0.03
+	pending = maxi(pending - maxi(1, ceili(pending_start / 25.0)), 0)
+	beep.pitch_scale = lerpf(1.0, 2.2, 1.0 - float(pending) / pending_start)
+	beep.play()
+	set_coin_text()
+	gain.text = "+" + str(pending)
+	if pending == 0:
+		fade = create_tween()
+		fade.tween_property(gain, "modulate:a", 0.0, 0.25)
+		fade.tween_callback(gain.hide)
 
 func validate_full_meter() -> bool:
 	if meter_progressbar.meter_bar.value >= meter_progressbar.meter_bar.max_value:

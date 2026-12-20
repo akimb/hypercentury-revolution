@@ -9,6 +9,7 @@ func _enter() -> void:
 	free_time = FREE_DELAY
 	agent.velocity = Vector3.ZERO
 	agent.player.build_meter(agent.death_meter_value)
+	GameManager.add_money(randi_range(25, 50))
 	agent.anim_player.play("DEATH")
 	
 	var fx := DEATH_FX.instantiate() as Node3D

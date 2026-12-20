@@ -2,6 +2,7 @@ extends Node
 signal weapons_changed
 signal upgrades_changed
 signal on_coins_changed
+signal money_gained(amount: int)
 @warning_ignore("unused_signal") signal update_timer
 
 
@@ -14,7 +15,7 @@ signal on_coins_changed
 @export var keep_instantiated_scenes : Array[PackedScene] = []
 @onready var prespawn_scenes: Node3D = $"Prespawn Scenes"
 
-var total_money := 1000
+var total_money := 0
 var max_health := 100
 var meter := 0.0
 
@@ -33,6 +34,7 @@ func prespawn_instantiated_scenes() -> void:
 
 func add_money(amount:int):
 	total_money += amount
+	money_gained.emit(amount)
 	on_coins_changed.emit()
 	pass
 
