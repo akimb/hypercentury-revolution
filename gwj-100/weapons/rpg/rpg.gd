@@ -5,10 +5,12 @@ extends WeaponBase
 
 var triple_warheads := 0
 var friendly_explosions := 0
+var nuclear := 0
 
 const TRI_SIZE := 0.3
 const TRI_ANGLE := 4.0
 
+var blast_mult := 1.0
 
 func _ready() -> void:
 	super()
@@ -21,7 +23,12 @@ func on_gun_modified() -> void:
 	if triple_warheads >= 1:
 		magazine_size = 1
 		current_ammo = mini(current_ammo, 1)
-
+	if nuclear >= 1:
+		blast_mult = 2.0
+		damage = damage * 1.1
+	else:
+		blast_mult = 1.0
+		
 func _spawn_projectile(offset := Vector3.ZERO, angle := 0.0) -> void:
 	if triple_warheads < 1:
 		super(offset, angle)

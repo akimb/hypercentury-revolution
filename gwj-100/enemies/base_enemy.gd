@@ -98,7 +98,7 @@ func reset() -> void:
 	
 	collision_layer = original_layer
 	collision_mask = original_mask
-	look_at_modifier_3d.active = true
+	#look_at_modifier_3d.active = true
 	get_node("Hitbox/CollisionShape3D").set_deferred("disabled", false)
 	
 	conf = 0.0

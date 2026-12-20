@@ -7,6 +7,12 @@
 [resource]
 script = ExtResource("1_wcnky")
 for_weapon = ExtResource("1_1fs46")
-title = "Friendly Rounds"
+title = "Friendly Explosions"
 icon = ExtResource("2_6rbix")
+stat = &"friendly_explosions"
+amount = 1.0
+description = "Special explosions utilize frequencies tuned to only affect the metal of the enemy robots! You can now rocket jump without worry!
+
+-100% Self damage"
+price = 200
 metadata/_custom_type_script = "uid://cag25s246uo3t"

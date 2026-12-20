@@ -29,3 +29,6 @@ func on_gun_modified():
 		spread_shot = false
 		damage = damage * 15
 	super()
+	
+	print("pellets: ", pellets)
+	print("meter fill: ", meter_fill_value)

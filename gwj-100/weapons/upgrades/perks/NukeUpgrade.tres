@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bkka2d1wdadu6"]
+
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_3hehs"]
+[ext_resource type="Texture2D" uid="uid://bb2xbibmqkdya" path="res://weapons/upgrades/perks/mushroom-cloud.png" id="1_akl5b"]
+
+[resource]
+script = ExtResource("1_3hehs")
+title = "Nuclear Rockets"
+icon = ExtResource("1_akl5b")
+stat = &"nuclear"
+amount = 1.0
+description = "Rockets with minature nuclear bombs! Gigantic explosion!
+
++100% Explosion radius
++10% Damage"
+price = 400
+metadata/_custom_type_script = "uid://cag25s246uo3t"

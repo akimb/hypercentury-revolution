@@ -27,6 +27,8 @@ var shooter:Node3D
 
 func _ready() -> void:
 	if shooter is WeaponBase:
+		if explosion_on_hit and "blast_mult" in shooter:
+			explosion_on_hit.radius *= shooter.blast_mult
 		damage = shooter.damage
 		damage_rand_ratio = shooter.damage_rand_ratio
 		shooter = shooter.player

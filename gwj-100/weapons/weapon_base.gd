@@ -71,6 +71,8 @@ var charge := 0.0
 var reloading := false
 var trigger_locked := false
 var spun := false
+var base_meter := 0.0
+var base_knock := 0.0
 var player : Player
 var max_ammo_capacity := 0
 
@@ -102,6 +104,8 @@ func _ready() -> void:
 	max_ammo_capacity = ammo_capacity
 	charge_ready_particle.hide()
 	
+	base_meter = meter_fill_value
+	base_knock = knockback
 	GameManager.upgrades_changed.connect(apply_upgrades)
 	apply_upgrades()
 
@@ -124,6 +128,8 @@ func _physics_process(delta: float) -> void:
 		update_trigger(delta)
 		
 func apply_upgrades() -> void:
+	meter_fill_value = base_meter
+	knockback = base_knock
 	damage = min_damage
 	damage_rand_ratio = max_damage/min_damage
 	var added: Dictionary[StringName, float] = {}

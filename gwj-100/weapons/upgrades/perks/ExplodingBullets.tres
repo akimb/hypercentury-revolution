@@ -11,6 +11,9 @@ title = "Explosive Ammo"
 icon = ExtResource("2_m3s3s")
 stat = &"exploding_bullets"
 amount = 1.0
-description = "Extra highly unstable gunpowder is stuffed throughout the entire bullet. Causes your shots to explode on impact. Be careful!"
-price = 350
+description = "Extra highly unstable gunpowder is stuffed throughout the entire bullet. Causes your shots to explode on impact. Be careful!
+
++1 Small explosion on impact
++50% Explosion damage"
+price = 500
 metadata/_custom_type_script = "uid://cag25s246uo3t"
