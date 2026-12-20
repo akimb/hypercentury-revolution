@@ -672,6 +672,7 @@ func pound_impact(snap:bool) -> void:
 	spin_combo = 0
 	spin_combo_progress = 0.0
 	spin_combo_changed.emit(0, 0.0)
+	meter_bar.value = 0.0
 
 	var keep:Vector3 = Vector3(pre_spin_velocity.x, 0.0, pre_spin_velocity.z) * pound_keep_speed
 	velocity = keep + Vector3.UP * (pound_bounce + pound_bounce_per_combo * (combo - 1))

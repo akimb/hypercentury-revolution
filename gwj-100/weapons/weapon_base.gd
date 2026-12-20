@@ -253,7 +253,7 @@ func ammo_capacity_is_depleted() -> bool:
 
 func shoot() -> void:
 	var ap := player.animation_player
-	ap.play(ap.assigned_animation if ap.assigned_animation else &"shoot backward")
+	ap.play(ap.assigned_animation if ap.assigned_animation in [TorsoTwist.FWD, TorsoTwist.BACK] else TorsoTwist.FWD)
 	if not projectile_weapon:
 		_get_hit_collision()
 	else:
@@ -332,11 +332,12 @@ func _get_hit_collision() -> void:
 
 	var from := camera.project_ray_origin(center)
 	var aim := camera.project_ray_normal(center)
+	from += aim * maxf(aim.dot(player.global_position - from) - 1.0, 0.0)
 
 	var query := PhysicsRayQueryParameters3D.new()
 	query.from = from
 	query.exclude = [camera.owner.get_rid()] if camera.owner is CollisionObject3D else []
-	query.collision_mask = 0xFFFFFFFF & ~(1 << 4)
+	query.collision_mask = 0xFFFFFFFF & ~(1 << 4) & ~(1 << 1)
 	query.collide_with_areas = true
 	var space := get_world_3d().direct_space_state
 
@@ -371,16 +372,17 @@ func _spawn_projectile(offset := Vector3.ZERO, angle := 0.0) -> void:
 	var cam := get_viewport().get_camera_3d()
 	var mid := get_viewport().get_visible_rect().size / 2.0
 	var from := cam.project_ray_origin(mid)
-	var to := from + cam.project_ray_normal(mid) * weapon_range
-	var q := PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF & ~(1 << 4))
+	var n := cam.project_ray_normal(mid)
+	from += n * maxf(n.dot(player.global_position - from) - 1.0, 0.0)
+	var to := from + n * weapon_range
+	var q := PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF & ~(1 << 4) & ~(1 << 1))
 	q.exclude = [cam.owner.get_rid()] if cam.owner is CollisionObject3D else []
 	q.collide_with_areas = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 
 	var xf := projectile_spawn_point.global_transform
 	var dir := xf.origin.direction_to(hit.position if hit else to)
-	if dir.dot(-xf.basis.z) > 0.0:
-		xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
+	xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
 	if offset != Vector3.ZERO:
 		var out := xf.basis * offset.normalized()
 		xf.origin += xf.basis * offset
