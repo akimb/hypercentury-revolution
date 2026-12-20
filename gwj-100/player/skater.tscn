@@ -448,7 +448,7 @@ top_level = true
 script = ExtResource("2_ud3an")
 target = NodePath("..")
 min_pitch_deg = -60.0
-shoulder_offset = 0.0
+shoulder_offset = -0.3
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=551409217]
 shape = SubResource("SphereShape3D_k672g")

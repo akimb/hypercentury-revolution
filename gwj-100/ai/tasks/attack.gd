@@ -1,5 +1,7 @@
 extends LimboState
 
+const AIR_MISS := 1.5
+
 var shoot_time := 0.0
 var shoot_once := true
 
@@ -34,6 +36,11 @@ func shoot_at_player() -> void:
 			aim = agent.predict(t * agent.conf)
 			t = xf.origin.distance_to(aim) / spd
 		aim -= 0.5 * grav * t * t
+	if not agent.player.is_grounded:
+		var fwd := xf.origin.direction_to(aim)
+		var side := fwd.cross(Vector3.UP).normalized()
+		var up := side.cross(fwd)
+		aim += side * randf_range(-AIR_MISS, AIR_MISS) + up * randf_range(-AIR_MISS, AIR_MISS)
 	var dir := xf.origin.direction_to(aim)
 	if not dir.is_zero_approx():
 		xf.basis = Basis.looking_at(dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)
