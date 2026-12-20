@@ -2,6 +2,8 @@ extends Node
 signal weapons_changed
 signal upgrades_changed
 signal on_coins_changed
+@warning_ignore("unused_signal") signal update_timer
+
 
 @export var all_weapons: Array[WeaponData] = [] 
 @export var starting_weapons: Array[WeaponData] = []

@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://c1xus6r17nfdj" path="res://assets/environment/alley.glb" id="11_iu150"]
 [ext_resource type="PackedScene" uid="uid://i7r8weck0uoq" path="res://assets/environment/crate.glb" id="13_2s8ig"]
 [ext_resource type="Texture2D" uid="uid://bambnotnk86ya" path="res://assets/environment/alley_alleywayshop.png" id="14_n7bk4"]
+[ext_resource type="Texture2D" uid="uid://bipcpwvobdjn8" path="res://assets/environment/store_lawson.png" id="14_tcvwx"]
+[ext_resource type="PackedScene" uid="uid://cedbvcutgepss" path="res://levels/goal.tscn" id="15_2s8ig"]
 
 [sub_resource type="Gradient" id="Gradient_7w5nn"]
 colors = PackedColorArray(0.0006946155, 0, 0.068612695, 1, 1, 1, 1, 1)
@@ -86,6 +88,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_67c4n")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ij3ee"]
+albedo_texture = ExtResource("14_tcvwx")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s8ig"]
 resource_name = "Material.006"
@@ -231,8 +236,14 @@ mesh = SubResource("ArrayMesh_1rw7m")
 [node name="alley" parent="." unique_id=610318478 instance=ExtResource("11_iu150")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8787546, 0.5004997, -8.300203)
 
+[node name="LAWSON_2" parent="alley" index="52" unique_id=1283113188]
+material_override = SubResource("StandardMaterial3D_ij3ee")
+
 [node name="Cylinder_009" parent="alley" index="59" unique_id=282546974]
 mesh = SubResource("ArrayMesh_ij3ee")
+
+[node name="Goal" parent="alley" unique_id=1861164953 instance=ExtResource("15_2s8ig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8787546, -0.49999988, 1.6428561)
 
 [editable path="crate"]
 [editable path="alley"]

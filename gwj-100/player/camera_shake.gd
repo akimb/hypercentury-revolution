@@ -3,9 +3,8 @@ extends Camera3D
 var is_shaking := false
 
 func shake(max_rot_deg : float = 2.0, duration : float = 0.25) -> void:
-	if !is_inside_tree():
+	if is_shaking or not is_inside_tree():
 		return
-	if is_shaking: return
 	
 	is_shaking = true
 	
@@ -13,7 +12,7 @@ func shake(max_rot_deg : float = 2.0, duration : float = 0.25) -> void:
 	var time_left := duration
 	var start_rotation := rotation
 	
-	while time_left > 0 and get_tree():
+	while time_left > 0 and is_inside_tree():
 		var offset_x := randf_range(-max_rot, max_rot)
 		var offset_y := randf_range(-max_rot, max_rot)
 		
@@ -22,6 +21,7 @@ func shake(max_rot_deg : float = 2.0, duration : float = 0.25) -> void:
 		
 		time_left -= get_process_delta_time()
 
+	
 		await get_tree().process_frame
 	
 	rotation = start_rotation
