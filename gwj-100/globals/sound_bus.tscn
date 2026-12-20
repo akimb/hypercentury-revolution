@@ -17,14 +17,16 @@
 [ext_resource type="AudioStream" uid="uid://hqiqa5tomcww" path="res://sounds/sfx/power_punch_sfx.ogg" id="12_7suan"]
 [ext_resource type="AudioStream" uid="uid://bxg5dno0e5u0" path="res://sounds/ui/menu_futuristic_clicking.ogg" id="12_bmvmn"]
 [ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="13_nd1oj"]
-[ext_resource type="AudioStream" uid="uid://csvk5f4imn7pd" path="res://sounds/music/LAWSON.ogg" id="14_nd1oj"]
+[ext_resource type="AudioStream" uid="uid://bcwc0pctmrlja" path="res://sounds/music/LAWSON.ogg" id="14_nd1oj"]
 [ext_resource type="AudioStream" uid="uid://cld10vgf7dch3" path="res://sounds/music/Digboy!.ogg" id="15_3y1tf"]
 [ext_resource type="AudioStream" uid="uid://bmmn4ugsho15b" path="res://sounds/sfx/portal.ogg" id="15_u15it"]
 [ext_resource type="AudioStream" uid="uid://dqfgtgo07pme5" path="res://sounds/sfx/kaching.ogg" id="16_0gc8l"]
 [ext_resource type="AudioStream" uid="uid://c63io7pnttolx" path="res://sounds/music/GoGoGo!.ogg" id="16_flt6h"]
 [ext_resource type="AudioStream" uid="uid://bob66u7yvy85c" path="res://sounds/music/Hovving at the Mall.ogg" id="17_5rgrr"]
 [ext_resource type="AudioStream" uid="uid://dmije4kwdulh0" path="res://sounds/ui/ui_close.ogg" id="17_85hhq"]
+[ext_resource type="AudioStream" uid="uid://cu5g0su6paxqo" path="res://sounds/sfx/time_slowdown.ogg" id="17_hrgf6"]
 [ext_resource type="AudioStream" uid="uid://c55mumsri01s2" path="res://sounds/music/Jettisoned Set Radium Futuristic.ogg" id="18_6fsgv"]
+[ext_resource type="AudioStream" uid="uid://b0fodhyrs11cn" path="res://sounds/sfx/time_speedup.ogg" id="18_h14sh"]
 [ext_resource type="AudioStream" uid="uid://b5c5lo0jjnyg0" path="res://sounds/music/RobotGyration.ogg" id="19_flt6h"]
 [ext_resource type="AudioStream" uid="uid://cr4p1o30lc4e1" path="res://sounds/music/ThroughTheHyperspace.ogg" id="20_5rgrr"]
 [ext_resource type="AudioStream" uid="uid://dvno3sf1jbe57" path="res://sounds/music/Hit It!.ogg" id="21_5rgrr"]
@@ -124,6 +126,18 @@ playback_type = 1
 
 [node name="Kaching" type="AudioStreamPlayer" parent="SFX" unique_id=1932265615]
 stream = ExtResource("16_0gc8l")
+volume_db = -5.0
+bus = &"SFX"
+playback_type = 1
+
+[node name="Slowdown" type="AudioStreamPlayer" parent="SFX" unique_id=1791159805]
+stream = ExtResource("17_hrgf6")
+volume_db = -5.0
+bus = &"SFX"
+playback_type = 1
+
+[node name="Speedup" type="AudioStreamPlayer" parent="SFX" unique_id=143085751]
+stream = ExtResource("18_h14sh")
 volume_db = -5.0
 bus = &"SFX"
 playback_type = 1

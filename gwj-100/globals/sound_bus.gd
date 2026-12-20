@@ -26,6 +26,8 @@ extends Node
 @onready var on_hit_sound: AudioStreamPlayer = $"SFX/Robot Clank"
 @onready var portal: AudioStreamPlayer = $SFX/Portal
 @onready var kaching: AudioStreamPlayer = $SFX/Kaching
+@onready var slowdown: AudioStreamPlayer = $SFX/Slowdown
+@onready var speedup: AudioStreamPlayer = $SFX/Speedup
 
 #endregion
 

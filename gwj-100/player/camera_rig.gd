@@ -59,10 +59,14 @@ func _input(event: InputEvent) -> void:
 		)
  
 	if event.is_action_pressed("aim"):
+		SoundBus.slowdown.play()
+		Engine.time_scale = 0.5
 		aim_tweener(-15.0)
 		aiming = true
 		
 	elif event.is_action_released("aim"):
+		SoundBus.speedup.play()
+		Engine.time_scale = 1.0
 		aim_tweener()
 		aiming = false
 
