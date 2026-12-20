@@ -7,6 +7,7 @@ var player : Player
 var nav_rid : RID
 var elapsed_time := 0.0
 
+
 const BASE_ENEMY = preload("uid://bqkbgydmpp8kd")
 
 func _ready() -> void:

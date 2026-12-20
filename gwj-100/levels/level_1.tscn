@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://ble5ng3j4awd7" path="res://assets/environment/road.jpg" id="2_jirdo"]
 [ext_resource type="Environment" uid="uid://dbm8l5et07wku" path="res://environment/main_environment.tres" id="2_ohjdc"]
 [ext_resource type="PackedScene" uid="uid://baxwx7bg8qykn" path="res://player/skater.tscn" id="3_bt44k"]
-[ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="4_kx6l7"]
 [ext_resource type="PackedScene" uid="uid://brr6o52hmw6aa" path="res://environment/apartment.tscn" id="5_aerfg"]
 [ext_resource type="Material" uid="uid://cexemubyblpra" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="6_nmsli"]
 [ext_resource type="PackedScene" uid="uid://b7v2st7ati356" path="res://assets/environment/mountains_distant.glb" id="6_udfhf"]
@@ -176,18 +175,6 @@ environment = ExtResource("2_ohjdc")
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("3_bt44k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.259415, 32.95114, -6.1295433)
 turn_rate_fast = 3.0
-
-[node name="BaseEnemy" parent="." unique_id=1342956148 instance=ExtResource("4_kx6l7")]
-process_mode = 4
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.023737, 1.2766271, -9.521872)
-
-[node name="BaseEnemy2" parent="." unique_id=731464866 instance=ExtResource("4_kx6l7")]
-process_mode = 4
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.19886, 1.2766266, -4.8587694)
-
-[node name="BaseEnemy3" parent="." unique_id=1029010333 instance=ExtResource("4_kx6l7")]
-process_mode = 4
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.460438, 1.2766266, -17.390224)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1603169076]
 navigation_mesh = SubResource("NavigationMesh_n46q3")

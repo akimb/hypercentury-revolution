@@ -416,12 +416,10 @@ func align_for_landing(delta:float) -> void:
 	var hit:Dictionary = predict_landing()
 
 	if vert_hold || vert_air:
-		if global_position.y > launch_y - vert_release_drop:
-			return
 		if !hit || velocity.y > 0.0 || hit.normal.y < vert_exit_min_up:
 			return
-		rotate_board_toward(hit.normal, clamp(delta / max(hit.time - land_align_buffer, delta), 0.0, 1.0))
-		return
+		vert_air = false
+		vert_hold = false
 
 	if hit && hit.normal.y < land_min_up_dot:
 		hit = {}

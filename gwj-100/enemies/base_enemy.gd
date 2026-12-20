@@ -94,32 +94,33 @@ func _physics_process(delta: float) -> void:
 		target_tracker.global_position = player.global_position
 	look_at_player()
 
-	var vel := player.velocity
-	var flat := Vector2(vel.x, vel.z).length()
-	var k := 1.0 - exp(-delta / lag)
-	if flat > MIN_SPD:
-		var raw := atan2(vel.z, vel.x)
-		if not has_head:
-			has_head = true
-			raw_head = raw
-			head = raw
-		var d := wrapf(raw - raw_head, -PI, PI)
-		raw_head += d
-		head = lerpf(head, raw_head, k)
-		yaw = lerpf(yaw, d / delta, k)
-	spd = lerpf(spd, flat, k)
-	vy = lerpf(vy, 0.0 if player.is_on_floor() else vel.y, k)
+	if player:
+		var vel := player.velocity
+		var flat := Vector2(vel.x, vel.z).length()
+		var k := 1.0 - exp(-delta / lag)
+		if flat > MIN_SPD:
+			var raw := atan2(vel.z, vel.x)
+			if not has_head:
+				has_head = true
+				raw_head = raw
+				head = raw
+			var d := wrapf(raw - raw_head, -PI, PI)
+			raw_head += d
+			head = lerpf(head, raw_head, k)
+			yaw = lerpf(yaw, d / delta, k)
+		spd = lerpf(spd, flat, k)
+		vy = lerpf(vy, 0.0 if player.is_on_floor() else vel.y, k)
 
-	guess_t -= delta
-	if guess_t <= 0.0:
-		guess_t += STEP
-		var moved := vel.length() * STEP
-		if moved > 1.0:
-			if player.global_position.distance_to(guess) < moved * TOL:
-				conf = minf(conf + STEP / LEAD_TIME, 1.0)
-			else:
-				conf = maxf(conf - JUKE, 0.0)
-		guess = predict(STEP)
+		guess_t -= delta
+		if guess_t <= 0.0:
+			guess_t += STEP
+			var moved := vel.length() * STEP
+			if moved > 1.0:
+				if player.global_position.distance_to(guess) < moved * TOL:
+					conf = minf(conf + STEP / LEAD_TIME, 1.0)
+				else:
+					conf = maxf(conf - JUKE, 0.0)
+			guess = predict(STEP)
 	
 	
 	velocity += knockback
