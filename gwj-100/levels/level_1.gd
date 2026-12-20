@@ -4,9 +4,10 @@ class_name LevelHandler extends Node3D
 @export var gate_body : Node3D
 @onready var timer: Timer = $Timer
 
-func _ready() -> void:
-	SoundBus.song_name.play()
+var current_song : AudioStreamPlayer
 
+func _ready() -> void:
+	SoundBus.play_song(song_name)
 	var env: Environment = $WorldEnvironment.environment
 	env.sky = env.sky.duplicate()
 

@@ -16,6 +16,8 @@ metadata/_stencil_owned = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xiiax"]
 next_pass = SubResource("StandardMaterial3D_cobjq")
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
 stencil_mode = 1
 stencil_flags = 2
 
@@ -156,7 +158,7 @@ data = PackedVector3Array(-2, 3, 6, -2, 0, 5, -2, 3, 5, -2, 3, 6, -2, 0, 6, -2, 
 [node name="Corner Office" type="StaticBody3D" unique_id=992123845]
 
 [node name="office" type="MeshInstance3D" parent="." unique_id=1758809103]
-material_overlay = SubResource("ShaderMaterial_toluw")
+material_override = SubResource("ShaderMaterial_toluw")
 mesh = SubResource("ArrayMesh_ouvkd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1663417991]

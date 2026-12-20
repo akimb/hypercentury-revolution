@@ -38,3 +38,17 @@ extends Node
 #region Misc
 
 #endregion
+
+var current_song : AudioStreamPlayer
+
+func play_song(song_id: String) -> void:
+	var song_player := get(song_id) as AudioStreamPlayer
+	if song_player == null:
+		push_error("SoundBus has no song called '%s'" % song_id)
+		return
+	
+	if current_song and current_song != song_player:
+		current_song.stop()
+	
+	current_song = song_player
+	song_player.play()
