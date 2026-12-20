@@ -24,6 +24,7 @@ var damage_rand_ratio:=0.0
 var on_hit_damage := 0.0
 var entities : Node3D
 var shooter:Node3D
+const SMALL_BOOM := preload("res://sounds/music/enemyexp.ogg")
 
 func _ready() -> void:
 	if shooter is WeaponBase:
@@ -31,12 +32,15 @@ func _ready() -> void:
 			explosion_on_hit.radius *= shooter.blast_mult
 		if explosion_on_hit and "friendly_explosions" in shooter and shooter.friendly_explosions >= 1:
 			explosion_on_hit.hit_mask &= ~shooter.player.collision_layer
+			explosion_on_hit.color = Color(0.4, 1.0, 0.35)
 		damage = shooter.damage
 		damage_rand_ratio = shooter.damage_rand_ratio
 		shooter = shooter.player
 	else:
 		# enemy shots don't come from a WeaponBase, so use the projectile's own range
 		damage = min_damage * GameManager.hard(4.0)
+		if GameManager.newbie:
+			damage *= 0.5
 		damage_rand_ratio = max_damage / min_damage if min_damage > 0.0 else 1.0
 
 	if shooter:
@@ -61,6 +65,12 @@ func on_object_hit(body:Node, collision_point:Vector3 = global_position, n := Ve
 		n_on_hit.global_position = collision_point
 	if explosion_on_hit != null:
 		explosion_on_hit.spawn(get_parent(), collision_point, on_hit_damage)
+		var r := explosion_on_hit.radius
+		var db := -12.0 + 12.0 * minf(r / 20.0, 1.0)
+		if r <= 1.0:
+			SoundBus.play_once(SMALL_BOOM, collision_point, db)
+		else:
+			SoundBus.play_once(SoundBus.explosion.stream, collision_point, db - 10.0)
 	
 	
 	queue_free()

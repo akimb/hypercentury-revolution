@@ -44,20 +44,11 @@ func _ready() -> void:
 	gain.hide()
 	GameManager.money_gained.connect(_on_money_gained)
 
-	var wav := AudioStreamWAV.new()
-	wav.format = AudioStreamWAV.FORMAT_16_BITS
-	wav.mix_rate = 22050
-	var n := 700
-	var data := PackedByteArray()
-	data.resize(n * 2)
-	for i in n:
-		var v := sin(TAU * 660.0 * i / 22050.0) * (1.0 - float(i) / n) * 0.35
-		data.encode_s16(i * 2, int(v * 32767.0))
-	wav.data = data
 	beep = AudioStreamPlayer.new()
-	beep.stream = wav
+	beep.stream = preload("res://sounds/sfx/blip.ogg")
 	beep.bus = &"UI SFX"
-	beep.max_polyphony = 4
+	beep.max_polyphony = 12
+	beep.volume_db = -4.0
 	add_child(beep)
 
 	player.spin_combo_changed.connect(on_spin_combo_changed)

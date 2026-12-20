@@ -26,14 +26,15 @@ expand_mode = 1
 stretch_mode = 5
 flip_h = true
 
-[node name="Upgrades" type="HBoxContainer" parent="Icon"]
+[node name="Upgrades" type="HFlowContainer" parent="Icon"]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-grow_horizontal = 0
+grow_horizontal = 2
 mouse_filter = 2
-theme_override_constants/separation = 1
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+alignment = 2
 
 [node name="Name" type="Label" parent="."]
 layout_mode = 2

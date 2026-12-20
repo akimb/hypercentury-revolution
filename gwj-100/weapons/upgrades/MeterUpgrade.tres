@@ -12,5 +12,5 @@ amount = 0.5
 description = "Adds 0.5 Meter gain on hit!"
 price = 125
 price_increase = 50
-max_stacks = 5
+max_stacks = 20
 metadata/_custom_type_script = "uid://ptmogfk63kui"

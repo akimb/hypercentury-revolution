@@ -208,7 +208,8 @@ func calculate_damage(damage : float, show_number := true) -> void:
 	if state_machine.get_active_state() == death:
 		return
 
-	SoundBus.on_hit_sound.play()
+	if not GameManager.warming:
+		SoundBus.on_hit_sound.play()
 	current_health -= damage
 	if show_number:
 		spawn_damage_number(damage)

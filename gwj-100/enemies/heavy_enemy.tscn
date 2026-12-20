@@ -17,6 +17,7 @@ coins_given = 20
 death_meter_value = 5.0
 enemy_projectile = ExtResource("9_hbullet")
 shooting_delay_time = 9.0
+max_health = 150.0
 anim_player = NodePath("enemy_robot_heavy/AnimationPlayer")
 
 [node name="enemy_robot_heavy" parent="." index="0" unique_id=1590095687 instance=ExtResource("2_10jjb")]

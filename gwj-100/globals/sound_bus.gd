@@ -94,3 +94,15 @@ func fade_out_song(duration := 1.0) -> void:
 	await _fade_tween.finished
 	song_player.stop()
 	song_player.volume_db = 0.0
+
+func play_once(stream: AudioStream, pos: Vector3, db := 0.0) -> void:
+	if GameManager.warming:
+		return
+	var s := AudioStreamPlayer3D.new()
+	s.stream = stream
+	s.volume_db = db
+	s.bus = &"SFX"
+	add_child(s)
+	s.global_position = pos
+	s.finished.connect(s.queue_free)
+	s.play()

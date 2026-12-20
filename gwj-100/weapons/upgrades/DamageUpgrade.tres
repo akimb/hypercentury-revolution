@@ -13,5 +13,5 @@ percent = true
 description = "Adds 25% damage boost!"
 price = 150
 price_increase = 75
-max_stacks = 5
+max_stacks = 20
 metadata/_custom_type_script = "uid://ptmogfk63kui"

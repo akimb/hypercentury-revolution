@@ -130,7 +130,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6dvxx")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ahf06"]
-size = Vector3(6, 4, 4)
+size = Vector3(4.5, 4, 4)
 
 [node name="Goal" type="Node3D" unique_id=1861164953]
 script = ExtResource("1_ahf06")
@@ -185,10 +185,9 @@ shape = SubResource("BoxShape3D_ahf06")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.274545)
 billboard = 2
 modulate = Color(1, 0.798921, 0, 1)
-text = "Press E to Leave"
+text = "Drive In"
 font = ExtResource("6_fkh42")
 font_size = 64
 outline_size = 20
 
 [connection signal="body_entered" from="End Area" to="." method="_on_end_area_body_entered"]
-[connection signal="body_exited" from="End Area" to="." method="_on_end_area_body_exited"]

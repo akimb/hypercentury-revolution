@@ -7,17 +7,14 @@ var shoot_once := true
 var ready_at := 0
 
 func _enter() -> void:
-	shoot_once = true
 	agent.velocity.x = 0.0
 	agent.velocity.z = 0.0
 	var anim: AnimationPlayer = agent.anim_player
-	shoot_time = 0.4
 	if not firing(anim):
 		anim.play(&"shoot", 0.3, 0.0)
-	var cooldown := (ready_at - Time.get_ticks_msec()) / 1000.0
-	if cooldown > 0.0:
-		shoot_time = maxf(shoot_time, cooldown)
-		shoot_once = false
+	if agent.previous_state == agent.chase:
+		shoot_once = true
+		shoot_time = clampf((ready_at - Time.get_ticks_msec()) / 1000.0, 0.4, 1.0)
 
 func _update(delta: float) -> void:
 	var anim: AnimationPlayer = agent.anim_player

@@ -324,6 +324,7 @@ func _stop_charge_full_auto_sfx() -> void:
 	pass
 
 func replenish_ammo() -> void:
+	current_ammo = magazine_size
 	ammo_capacity = max_ammo_capacity
 
 func _get_hit_collision() -> void:

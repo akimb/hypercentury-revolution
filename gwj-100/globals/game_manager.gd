@@ -19,7 +19,9 @@ var total_money := 0
 var max_health := 100
 var meter := 0.0
 var difficulty := 0.0
+var warming := true
 var bought := true
+var newbie := true
 
 var owned: Array[WeaponData] = []
 
@@ -33,6 +35,9 @@ func prespawn_instantiated_scenes() -> void:
 		#print(b.name + " has instantiated successfully.")
 		prespawn_scenes.add_child(b)
 		b.queue_free()
+	for i in 3:
+		await get_tree().physics_frame
+	warming = false
 
 func add_money(amount:int):
 	total_money += amount
@@ -59,11 +64,13 @@ func round_won() -> void:
 func reset_difficulty() -> void:
 	difficulty = 0.0
 	bought = true
+	newbie = true
 
 func hard(rounds: float) -> float:
 	return 1.0 + difficulty / rounds
 
 func purchased_buyable(item: Buyable, weapon: WeaponData):
+	newbie = false
 	if not bought:
 		bought = true
 		difficulty += 0.75
@@ -85,9 +92,22 @@ func owns(w: WeaponData) -> bool:
 func _process(_delta: float) -> void:
 	pass
 
-# debug keys, f5 shop f6 level 1 f7 money f8 enemy
+# debug keys, tap ~ 5 times fast to unlock, f5 shop f6 level 1 f7 money f8 enemy 9 timer to 6s
+var debug := false
+var taps := 0
+var last_tap := 0
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_QUOTELEFT and not debug:
+			var now := Time.get_ticks_msec()
+			taps = taps + 1 if now - last_tap < 400 else 1
+			last_tap = now
+			if taps >= 5:
+				debug = true
+				SoundBus.explosion.play()
+		if not debug:
+			return
 		if event.keycode == KEY_F5:
 			get_tree().change_scene_to_file("uid://c7lhygkoai1ih")
 		elif event.keycode == KEY_F6:
@@ -96,6 +116,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			add_money(1000)
 		elif event.keycode == KEY_F8:
 			spawn_enemy_in_front()
+		elif event.keycode == KEY_9:
+			var level := get_tree().current_scene as LevelHandler
+			if level and not level.level_timer.is_stopped():
+				level.level_timer.start(6.0)
 
 func spawn_enemy_in_front():
 	var player = get_tree().get_first_node_in_group("player")

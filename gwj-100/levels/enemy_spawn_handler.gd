@@ -1,7 +1,7 @@
 class_name EnemySpawnHandler extends Node3D
 
 @export var spawn_time := 2.0
-@export var max_enemies_spawned := 12
+@export var max_enemies_spawned := 7
 @export_range(0.0, 1.0) var heavy_chance := 0.2
 
 var player : Player

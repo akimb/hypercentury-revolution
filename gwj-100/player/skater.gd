@@ -127,8 +127,7 @@ const DEATH_SCREEN = preload("uid://vj1lrybcu3")
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	health_bar.max_value = player_max_health
-	health_bar.value = player_max_health
-	meter_bar.value = 0.0
+	refill()
 
 	player_ui.show()
 
@@ -301,7 +300,7 @@ func _physics_process(delta:float) -> void:
 @export var pound_bounce_per_combo:float = 1.5
 @export_range(0.0, 1.0) var pound_keep_speed:float = 0.25
 @export var pound_explosion_data:ExplosionData
-@export var pound_damage:float = 20.0
+@export var pound_damage:float = 13.0
 @export_group("")
 
 const SPIN_DMG:float = 0.1
@@ -409,6 +408,13 @@ func snap_to_ground(grounded:bool, delta:float) -> void:
 
 func ray_height(ray:RayCast3D) -> float:
 	return (global_position - ray.get_collision_point()).dot(global_basis.y)
+
+func refill() -> void:
+	health_bar.value = player_max_health
+	meter_bar.value = 0.0
+	for w in weapon_holder.get_children():
+		if w is WeaponBase:
+			w.replenish_ammo()
 
 func get_current_weapon() -> WeaponBase:
 	return weapon_holder.get_active_weapon()
@@ -668,7 +674,7 @@ func pound_impact(snap:bool) -> void:
 	pound_explosion_data.radius = 2 + combo * 0.75
 	pound_explosion_data.duration = 0.2 + 0.1 * combo
 
-	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0), pound_damage * combo)
+	pound_explosion_data.spawn(get_parent(), global_position - Vector3(0,1,0), pound_damage * combo * GameManager.hard(4.0))
 
 	$SpinComboTimer.stop()
 	spin_combo = 0
