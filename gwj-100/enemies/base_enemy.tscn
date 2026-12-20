@@ -17,7 +17,7 @@
 [ext_resource type="Script" uid="uid://b8by0e3bs3w77" path="res://ai/tasks/hurt.gd" id="12_7on22"]
 [ext_resource type="Script" uid="uid://6u0c5xr0oup" path="res://ai/tasks/stun.gd" id="13_katke"]
 [ext_resource type="Script" uid="uid://dbfa7irrflow6" path="res://ai/tasks/death.gd" id="14_qcwwv"]
-[ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metalhit.ogg" id="18_r0yif"]
+[ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="18_r0yif"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8w3p2"]
 shading_mode = 0

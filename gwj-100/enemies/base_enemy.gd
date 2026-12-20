@@ -212,7 +212,7 @@ func calculate_damage(damage : float, show_number := true) -> void:
 	if state_machine.get_active_state() == death:
 		return
 
-	on_hit_sound.play(0)
+	SoundBus.on_hit_sound.play()
 	current_health -= damage
 	if show_number:
 		spawn_damage_number(damage)

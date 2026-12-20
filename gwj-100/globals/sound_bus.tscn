@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://hqiqa5tomcww" path="res://sounds/sfx/power_punch_sfx.ogg" id="12_7suan"]
 [ext_resource type="AudioStream" uid="uid://bxg5dno0e5u0" path="res://sounds/ui/menu_futuristic_clicking.ogg" id="12_bmvmn"]
 [ext_resource type="AudioStream" uid="uid://kvqqpao27d5u" path="res://sounds/music/LAWSON.ogg" id="12_peomd"]
+[ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="13_nd1oj"]
 [ext_resource type="AudioStream" uid="uid://xof5bkvmk7kx" path="res://sounds/music/DIGBOY.ogg" id="13_t0eno"]
 [ext_resource type="AudioStream" uid="uid://y82pws70rq62" path="res://sounds/music/GoGoGo.ogg" id="14_b4sfc"]
 [ext_resource type="AudioStream" uid="uid://fkevwxhyp1jy" path="res://sounds/music/Skating at the Mall.ogg" id="15_7suan"]
@@ -96,8 +97,8 @@ volume_db = -5.0
 bus = &"SFX"
 playback_type = 1
 
-[node name="Brians SFX" type="AudioStreamPlayer" parent="SFX" unique_id=704792089]
-stream = ExtResource("9_f8bq7")
+[node name="Robot Clank" type="AudioStreamPlayer" parent="SFX" unique_id=1143499494]
+stream = ExtResource("13_nd1oj")
 volume_db = -5.0
 bus = &"SFX"
 playback_type = 1
