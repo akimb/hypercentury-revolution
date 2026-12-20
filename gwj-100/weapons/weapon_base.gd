@@ -10,6 +10,8 @@ enum WEAPON_TYPE {
 	CHARGE_FULL_AUTO,
 }
 
+var extra_ammo_machinegun:= 0
+var rapid_bullets_machinegun:=0
 
 #@export var weapon_name : String
 @export var weapon_data:WeaponData
@@ -73,6 +75,8 @@ var trigger_locked := false
 var spun := false
 var base_meter := 0.0
 var base_knock := 0.0
+var base_rof := 0.0
+var base_mag := 0
 var player : Player
 var max_ammo_capacity := 0
 
@@ -106,6 +110,8 @@ func _ready() -> void:
 	
 	base_meter = meter_fill_value
 	base_knock = knockback
+	base_rof = rate_of_fire
+	base_mag = magazine_size
 	GameManager.upgrades_changed.connect(apply_upgrades)
 	apply_upgrades()
 
@@ -130,6 +136,8 @@ func _physics_process(delta: float) -> void:
 func apply_upgrades() -> void:
 	meter_fill_value = base_meter
 	knockback = base_knock
+	rate_of_fire = base_rof
+	magazine_size = base_mag
 	damage = min_damage
 	damage_rand_ratio = max_damage/min_damage
 	var added: Dictionary[StringName, float] = {}
@@ -150,6 +158,13 @@ func apply_upgrades() -> void:
 	on_gun_modified()
 
 func on_gun_modified():
+	if rapid_bullets_machinegun >= 1:
+		rate_of_fire = rate_of_fire * 1.5
+		pass
+	if extra_ammo_machinegun >= 1:
+		magazine_size = int(magazine_size * 1.5)
+		pass
+	
 	if spread_shot:
 		meter_fill_value = meter_fill_value / pellets
 		knockback = knockback / pellets

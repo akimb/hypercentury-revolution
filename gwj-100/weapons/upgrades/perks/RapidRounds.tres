@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://cs57fbrxkp2c8"]
+
+[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="1_cakb6"]
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_dlo7s"]
+[ext_resource type="Texture2D" uid="uid://cmu6emsrqv24q" path="res://weapons/upgrades/perks/supersonic-bullet.png" id="2_8dul6"]
+
+[resource]
+script = ExtResource("1_dlo7s")
+for_weapon = ExtResource("1_cakb6")
+title = "Rapid Rounds"
+icon = ExtResource("2_8dul6")
+stat = &"rapid_bullets_machinegun"
+amount = 1.0
+description = "Crank the gun into overdrive with 1.5x the fire rate. Just try not to waste all of your ammo right away.
+
+x1.5 Fire rate"
+price = 250
+metadata/_custom_type_script = "uid://cag25s246uo3t"

@@ -29,6 +29,8 @@ func _ready() -> void:
 	if shooter is WeaponBase:
 		if explosion_on_hit and "blast_mult" in shooter:
 			explosion_on_hit.radius *= shooter.blast_mult
+		if explosion_on_hit and "friendly_explosions" in shooter and shooter.friendly_explosions >= 1:
+			explosion_on_hit.hit_mask &= ~shooter.player.collision_layer
 		damage = shooter.damage
 		damage_rand_ratio = shooter.damage_rand_ratio
 		shooter = shooter.player

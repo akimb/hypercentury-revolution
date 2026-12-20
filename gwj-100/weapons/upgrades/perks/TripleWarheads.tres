@@ -14,6 +14,7 @@ amount = 1.0
 description = "We broke space-time to fit 3 tims the amount of warheads in your rpg! Now go and cause mayhem!
 
 +2 Projectiles per shot
--1 Ammo per reload"
+-1 Ammo per reload
+-50% Damage per bullet"
 price = 500
 metadata/_custom_type_script = "uid://cag25s246uo3t"

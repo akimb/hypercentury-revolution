@@ -14,7 +14,8 @@ func _ready() -> void:
 	play_button.grab_focus()
 
 func _play_main_game() -> void:
-	animation_player.play("male_character_anims/idle-thumbs-up")
-	await animation_player.animation_finished
-	SoundBus.jettisoned_set_radium_futuristic.stop()
-	get_tree().change_scene_to_packed(NEXT_LEVEL)
+	if  animation_player.current_animation != "male_character_anims/idle-thumbs-up":
+		animation_player.play("male_character_anims/idle-thumbs-up")
+		await animation_player.animation_finished
+		SoundBus.jettisoned_set_radium_futuristic.stop()
+		get_tree().change_scene_to_packed(NEXT_LEVEL)

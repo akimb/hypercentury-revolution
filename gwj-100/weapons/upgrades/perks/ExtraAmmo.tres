@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Perk" format=3 uid="uid://bkewet0m8kmv"]
+
+[ext_resource type="Script" uid="uid://cag25s246uo3t" path="res://weapons/upgrades/perks/Perk.gd" id="1_hnh3u"]
+[ext_resource type="Resource" uid="uid://xh1e36vqjq6c" path="res://weapons/machinegun/MachineGun.tres" id="1_pmx6m"]
+[ext_resource type="Texture2D" uid="uid://bl5ivkxks52ea" path="res://weapons/upgrades/perks/ammo.png" id="2_bcdx3"]
+
+[resource]
+script = ExtResource("1_hnh3u")
+for_weapon = ExtResource("1_pmx6m")
+title = "Extra Ammo"
+icon = ExtResource("2_bcdx3")
+stat = &"extra_ammo_machinegun"
+amount = 1.0
+price = 300
+metadata/_custom_type_script = "uid://cag25s246uo3t"

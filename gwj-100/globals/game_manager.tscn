@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" uid="uid://d1a77b61bvrhk" path="res://vfx/particles/shotgun_muzzle_flash.tscn" id="16_wpr0k"]
 [ext_resource type="Resource" uid="uid://hi8w800w1g8h" path="res://weapons/upgrades/perks/TripleWarheads.tres" id="16_ym6jx"]
 [ext_resource type="PackedScene" uid="uid://cduq68n4pq35k" path="res://weapons/rpg/rpg_bullet.tscn" id="17_bbcbu"]
+[ext_resource type="Resource" uid="uid://bmap8jor512eq" path="res://weapons/upgrades/perks/FriendlyRounds.tres" id="17_o5cta"]
+[ext_resource type="Resource" uid="uid://bkka2d1wdadu6" path="res://weapons/upgrades/perks/NukeUpgrade.tres" id="18_j1sjo"]
 [ext_resource type="PackedScene" uid="uid://c3sq43ir4da1j" path="res://weapons/rpg/rpg_non_lethal_bullet.tscn" id="18_ym6jx"]
 [ext_resource type="PackedScene" uid="uid://ccit7omj6agry" path="res://pickups/pickup.tscn" id="19_wfsat"]
 [ext_resource type="PackedScene" uid="uid://bqkbgydmpp8kd" path="res://enemies/base_enemy.tscn" id="20_o5cta"]
@@ -31,7 +33,7 @@ script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2"), ExtResource("7_wpr0k")])
 starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
-perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("14_cb81y"), ExtResource("13_iwrrc"), ExtResource("16_ym6jx")])
+perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("14_cb81y"), ExtResource("13_iwrrc"), ExtResource("16_ym6jx"), ExtResource("17_o5cta"), ExtResource("18_j1sjo")])
 keep_instantiated_scenes = Array[PackedScene]([ExtResource("13_bcegt"), ExtResource("14_1flef"), ExtResource("15_nux4v"), ExtResource("16_wpr0k"), ExtResource("17_bbcbu"), ExtResource("18_ym6jx"), ExtResource("19_wfsat"), ExtResource("20_o5cta"), ExtResource("24_bbcbu")])
 
 [node name="Prespawn Scenes" type="Node3D" parent="." unique_id=477664567]

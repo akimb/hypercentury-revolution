@@ -21,8 +21,9 @@ func get_bullet_scene() -> PackedScene:
 func on_gun_modified() -> void:
 	super()
 	if triple_warheads >= 1:
-		magazine_size = 1
-		current_ammo = mini(current_ammo, 1)
+		magazine_size = 2
+		current_ammo = min(current_ammo, 2)
+		damage = damage * 0.5
 	if nuclear >= 1:
 		blast_mult = 2.0
 		damage = damage * 1.1
