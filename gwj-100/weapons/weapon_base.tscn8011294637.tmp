@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://6m5w4276usji"]
+
+[ext_resource type="Script" uid="uid://b6udfva6em23e" path="res://weapons/weapon_base.gd" id="1_7e6sf"]
+
+[node name="Weapon Base" type="Node3D" unique_id=1448404196]
+script = ExtResource("1_7e6sf")
+
+[node name="Cooldown Timer" type="Timer" parent="." unique_id=1237986117]

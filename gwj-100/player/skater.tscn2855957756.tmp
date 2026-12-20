@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://baxwx7bg8qykn"]
+
+[ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
+[ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
+[ext_resource type="Script" uid="uid://b4iw2ykwc7yu0" path="res://player/camera_shake.gd" id="3_t1uik"]
+[ext_resource type="PackedScene" uid="uid://brfdsaqnwxcr7" path="res://weapons/pistol/pistol.tscn" id="3_ud3an"]
+[ext_resource type="Shader" uid="uid://dxc6wixo4ofh8" path="res://vfx/shaders/speed_lines.gdshader" id="4_57vsy"]
+[ext_resource type="Script" uid="uid://cvrd7nuxb0nkd" path="res://player/speed_liner.gd" id="5_cf0fi"]
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="7_8ksxm"]
+[ext_resource type="Script" uid="uid://ccrprkaph7qqc" path="res://player/weapon_holder.gd" id="7_gtgpj"]
+[ext_resource type="FontFile" uid="uid://bv0ltibptf1y5" path="res://ui/fonts/Hybrid_b.ttf" id="7_tgaqg"]
+[ext_resource type="PackedScene" uid="uid://cuamw3mvaxnyl" path="res://weapons/shotgun/shotgun.tscn" id="8_tiwp1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eqiye"]
+size = Vector3(0.30055237, 0.034942627, 1.0020142)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k672g"]
+radius = 0.3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cf0fi"]
+frequency = 0.1355
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ytq3j"]
+noise = SubResource("FastNoiseLite_cf0fi")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ksod"]
+shader = ExtResource("4_57vsy")
+shader_parameter/noise = SubResource("NoiseTexture2D_ytq3j")
+shader_parameter/line_count = 2.0
+shader_parameter/distortion_power = 0.034
+shader_parameter/line_falloff = 1.0
+shader_parameter/mask_size = 0.175
+shader_parameter/mask_edge = 0.195
+shader_parameter/animation_speed = 20.0
+shader_parameter/blur_strength = 0.00999999977648
+shader_parameter/effect_power = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frk5s"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tits"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.27398866, 0.21327004, 1)
+border_width_bottom = 2
+border_color = Color(0.6277908, 1.9131974e-06, 3.3691526e-07, 1)
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_gtgpj"]
+font = ExtResource("7_8ksxm")
+font_size = 32
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ksxm"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+shadow_size = 2
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgaqg"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6, 1, 0.6, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_right = 10
+corner_detail = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_map7a"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qnw3k"]
+radius = 0.26660156
+height = 1.1311035
+
+[node name="Skater" type="CharacterBody3D" unique_id=260090058 node_paths=PackedStringArray("skateboard_mesh", "ray_correctors") groups=["entity", "player"]]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+wall_min_slide_angle = 0.0
+floor_stop_on_slope = false
+floor_block_on_wall = false
+floor_max_angle = 1.4503686
+floor_snap_length = 0.3
+script = ExtResource("1_qnw3k")
+skateboard_mesh = NodePath("CSGBox3D")
+ray_correctors = [NodePath("LeftCorrector"), NodePath("RightCorrector"), NodePath("ForwardCorrector"), NodePath("BackwardCorrector"), NodePath("UpCorrector")]
+ride_height = 0.2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=78791389]
+smoothing_angle = 0.0
+size = Vector3(0.29785156, 0.03463745, 1)
+
+[node name="RayCastBack" type="RayCast3D" parent="." unique_id=2080465909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, 0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastFront" type="RayCast3D" parent="." unique_id=1387842521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.131, 0, -0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastBack2" type="RayCast3D" parent="." unique_id=1350636170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, 0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="RayCastFront2" type="RayCast3D" parent="." unique_id=86377661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.131, 0, -0.48)
+target_position = Vector3(0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1476795201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004348755, 0.0017852783, 0.00015258789)
+shape = SubResource("BoxShape3D_eqiye")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=2095325600 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.056011)
+top_level = true
+script = ExtResource("2_ud3an")
+target = NodePath("..")
+shoulder_offset = 0.0
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig" unique_id=551409217]
+shape = SubResource("SphereShape3D_k672g")
+spring_length = 3.0
+
+[node name="Main Camera" type="Camera3D" parent="CameraRig/SpringArm3D" unique_id=561666921]
+current = true
+script = ExtResource("3_t1uik")
+
+[node name="Player UI" type="Control" parent="CameraRig/SpringArm3D/Main Camera" unique_id=1166496996]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=915761513]
+material = SubResource("ShaderMaterial_4ksod")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_cf0fi")
+
+[node name="Crosshair" type="TextureRect" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=169482644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.000183
+offset_top = -24.0
+offset_right = 23.999817
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="Player Healthbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=896368011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1819531618]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 68.0
+offset_right = 517.0
+offset_bottom = 96.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_tgaqg")
+theme_override_styles/background = SubResource("StyleBoxFlat_frk5s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8tits")
+step = 1.0
+value = 95.0
+
+[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar" unique_id=1775248400]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 20.0
+offset_right = 274.0
+offset_bottom = 53.0
+text = "HEALTH"
+label_settings = SubResource("LabelSettings_gtgpj")
+vertical_alignment = 1
+
+[node name="Meter Progressbar" type="Control" parent="CameraRig/SpringArm3D/Main Camera/Player UI" unique_id=2143443486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=164351887]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -191.0
+offset_right = -81.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_8ksxm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tgaqg")
+step = 1.0
+value = 54.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar" unique_id=198791833]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -191.0
+offset_right = -24.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "METER"
+label_settings = SubResource("LabelSettings_gtgpj")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="LeftCorrector" type="RayCast3D" parent="." unique_id=626190353]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="RightCorrector" type="RayCast3D" parent="." unique_id=999596195]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.40918636, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="ForwardCorrector" type="RayCast3D" parent="." unique_id=858392643]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4731278, 0)
+target_position = Vector3(0, -0.6, 0)
+
+[node name="BackwardCorrector" type="RayCast3D" parent="." unique_id=1157381251]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.40918636, 0)
+
+[node name="UpCorrector" type="RayCast3D" parent="." unique_id=1242062414]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.40918636, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1657148989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11261204, -0.41326147)
+radius = 0.1
+material = SubResource("StandardMaterial3D_map7a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1338422775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5766398, 0)
+mesh = SubResource("CapsuleMesh_qnw3k")
+
+[node name="Weapon Holder" type="Marker3D" parent="." unique_id=1772559528 node_paths=PackedStringArray("weapon_1", "weapon_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7015346, 0)
+script = ExtResource("7_gtgpj")
+weapon_1 = NodePath("Pistol")
+weapon_2 = NodePath("Shotgun")
+
+[node name="Pistol" parent="Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47221965, 0, -0.23926055)
+
+[node name="Shotgun" parent="Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46997803, 0, -0.54155827)

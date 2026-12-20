@@ -20,7 +20,6 @@ signal died
 @onready var wall_checker: RayCast3D = $"Wall Checker"
 @onready var wall_checker_2: RayCast3D = $"Wall Checker2"
 @onready var bullet_spawner: Marker3D = $"Bullet Spawner"
-@onready var powerup_spawner: Marker3D = $"Powerup Spawner"
 
 @onready var state_machine: LimboHSM = $"State Machine"
 @onready var chase: LimboState = $"State Machine/Chase"

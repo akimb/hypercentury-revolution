@@ -1,7 +1,7 @@
 extends Control
 
 
-@onready var weapon_holder: Marker3D = $"../../../../../character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
+@onready var weapon_holder: Marker3D = $"../../../../../character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
 @onready var current_magazine: Label = $"Current Magazine"
 @onready var max_ammo: Label = $"Max Ammo"
 

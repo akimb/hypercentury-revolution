@@ -38,7 +38,7 @@ script = ExtResource("1_dmcod")
 all_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5"), ExtResource("4_i3211"), ExtResource("5_cy0l5"), ExtResource("6_bwul2"), ExtResource("7_wpr0k")])
 starting_weapons = Array[ExtResource("2_75cf7")]([ExtResource("3_t7ep5")])
 upgrades = Array[ExtResource("7_aaxrh")]([ExtResource("8_xo2a5"), ExtResource("9_elunc")])
-perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("14_cb81y"), ExtResource("13_iwrrc"), ExtResource("16_ym6jx"), ExtResource("17_o5cta"), ExtResource("18_j1sjo"), ExtResource("19_1cnyj"), ExtResource("20_fmh3u"), ExtResource("21_1472m"), ExtResource("22_dc44w"), ExtResource("12_4rkhh")])
+perks = Array[ExtResource("11_perk")]([ExtResource("10_xo2a5"), ExtResource("12_4rkhh"), ExtResource("14_cb81y"), ExtResource("13_iwrrc"), ExtResource("16_ym6jx"), ExtResource("17_o5cta"), ExtResource("18_j1sjo"), ExtResource("19_1cnyj"), ExtResource("20_fmh3u"), ExtResource("21_1472m"), ExtResource("22_dc44w")])
 keep_instantiated_scenes = Array[PackedScene]([ExtResource("13_bcegt"), ExtResource("14_1flef"), ExtResource("15_nux4v"), ExtResource("16_wpr0k"), ExtResource("17_bbcbu"), ExtResource("18_ym6jx"), ExtResource("19_wfsat"), ExtResource("24_bbcbu"), ExtResource("31_dc44w"), ExtResource("32_me1kq")])
 
 [node name="Prespawn Scenes" type="Node3D" parent="." unique_id=477664567]

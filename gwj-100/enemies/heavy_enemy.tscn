@@ -17,7 +17,7 @@ anim_player = NodePath("enemy_robot_heavy/AnimationPlayer")
 [node name="enemy_robot_heavy" parent="." index="0" unique_id=1590095687 instance=ExtResource("2_10jjb")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, 0.10896343)
 
-[node name="Skeleton3D" parent="enemy_robot_heavy/Armature_001" parent_id_path=PackedInt32Array(1590095687, 189046225) index="0" unique_id=1517108720]
+[node name="Skeleton3D" parent="enemy_robot_heavy/Armature_001" parent_id_path=PackedInt32Array(1590095687, 863276146) index="0" unique_id=498674920]
 bones/0/rotation = Quaternion(0.99959505, 0.01655281, 0.016552845, -0.016179834)
 bones/2/rotation = Quaternion(0.49999997, 0.50000006, 0.5000001, 0.4999999)
 bones/4/position = Vector3(-0.09139787, 0.2795867, -0.060110282)
@@ -73,14 +73,14 @@ bones/51/rotation = Quaternion(0.9226117, -0.2084211, -0.11063569, -0.3051361)
 bones/51/scale = Vector3(0.9999998, 0.9999998, 0.9999999)
 bones/52/rotation = Quaternion(0.0036786625, 0.004472033, -0.09823094, 0.9951468)
 
-[node name="Cube_016" parent="enemy_robot_heavy/Armature_001/Skeleton3D" index="0" unique_id=213087966]
+[node name="Cube_016" parent="enemy_robot_heavy/Armature_001/Skeleton3D" index="0" unique_id=770291976]
 surface_material_override/0 = ExtResource("3_tbdrm")
 surface_material_override/1 = ExtResource("4_kn4me")
 surface_material_override/2 = ExtResource("4_mrpp6")
 surface_material_override/3 = ExtResource("5_mrpp6")
 surface_material_override/4 = ExtResource("6_mrpp6")
 
-[node name="Cylinder_031" parent="enemy_robot_heavy" index="1" unique_id=892348158]
+[node name="Cylinder_031" parent="enemy_robot_heavy" index="1" unique_id=554557666]
 visible = false
 
 [editable path="enemy_robot_heavy"]
