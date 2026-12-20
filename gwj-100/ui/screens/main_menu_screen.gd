@@ -21,6 +21,7 @@ func _ready() -> void:
 	
 	current_screen = title_screen
 	current_screen.show()
+	Transition.play_transition_change_from_scene()
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_anything_pressed() and current_screen == title_screen:
