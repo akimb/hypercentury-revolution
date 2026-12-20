@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://clv2t8tgrrm8s" path="res://environment/footbridge.tscn" id="32_ohjdc"]
 [ext_resource type="Script" uid="uid://dx0pklu2apuar" path="res://addons/road-generator/nodes/road_intersection.gd" id="33_rf48r"]
 [ext_resource type="Script" uid="uid://cob3ih0wpthwf" path="res://addons/road-generator/procgen/intersection_ngon.gd" id="34_toluw"]
+[ext_resource type="PackedScene" uid="uid://cedbvcutgepss" path="res://levels/goal.tscn" id="36_5t0se"]
 [ext_resource type="PackedScene" uid="uid://dc5rip301lcwp" path="res://levels/enemy_spawn_handler.tscn" id="36_dp1ib"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_n46q3"]
@@ -1693,6 +1694,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -9, 
 [node name="Timer" type="Timer" parent="." unique_id=13504765]
 autostart = true
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Goal" parent="." unique_id=1861164953 instance=ExtResource("36_5t0se")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -44, 11.999994, 64.28918)
 
 [editable path="Background/hills"]

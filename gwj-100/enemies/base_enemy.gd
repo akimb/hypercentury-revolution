@@ -35,7 +35,6 @@ signal died
 var knockback := Vector3.ZERO
 const KNOCKBACK_DECAY := 30.0
 const WALL_SLAM_MIN_SPEED := 6.0
-# damage per m/s over the min speed
 const WALL_SLAM_DAMAGE := 4.0
 
 static var _damage_number_pool: Array = []

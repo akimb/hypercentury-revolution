@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://cedbvcutgepss"]
 
+[ext_resource type="Script" uid="uid://b4dbdv163o2c0" path="res://levels/goal.gd" id="1_ahf06"]
 [ext_resource type="Texture2D" uid="uid://cjvtdfs3gaxsy" path="res://environment/textures/tile.png" id="1_pttd0"]
 [ext_resource type="Script" uid="uid://bjm6f0gc4f53x" path="res://addons/csg_blockout/scripts/shapes/csg_arch_3d.gd" id="2_qt7p8"]
 [ext_resource type="Shader" uid="uid://b1s25gmfyxoe7" path="res://portal.gdshader" id="3_ahf06"]
 [ext_resource type="Material" uid="uid://cexemubyblpra" path="res://addons/csg_blockout/res/materials/mat_grid_light.tres" id="3_qt7p8"]
+[ext_resource type="FontFile" uid="uid://c1u1t6vs01amr" path="res://ui/fonts/moonhouse.ttf" id="6_fkh42"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_toluw"]
 render_priority = 10
@@ -32,6 +34,9 @@ shader_parameter/fade_amount = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_dp1ib"]
 size = Vector2(4.5, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fae7q"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt7p8"]
 render_priority = 1
@@ -124,7 +129,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6dvxx")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ahf06"]
+size = Vector3(6, 4, 4)
+
 [node name="Goal" type="Node3D" unique_id=1861164953]
+script = ExtResource("1_ahf06")
 
 [node name="Arch" type="CSGPolygon3D" parent="." unique_id=956775039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
@@ -148,12 +157,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4088945, -0.4995)
 material_override = SubResource("ShaderMaterial_tqj1w")
 mesh = SubResource("QuadMesh_dp1ib")
 
-[node name="Cube" type="MeshInstance3D" parent="." unique_id=30150845]
+[node name="Disabled Portal" type="MeshInstance3D" parent="." unique_id=28935471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4088945, -0.15465471)
+material_override = SubResource("StandardMaterial3D_fae7q")
+mesh = SubResource("QuadMesh_dp1ib")
+
+[node name="End Marker" type="Node3D" parent="." unique_id=1089624382]
+
+[node name="Cube" type="MeshInstance3D" parent="End Marker" unique_id=30150845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 4)
 material_overlay = SubResource("StandardMaterial3D_fkh42")
 mesh = SubResource("ArrayMesh_h7nyb")
 
-[node name="Quadsphere" type="MeshInstance3D" parent="." unique_id=644596461]
+[node name="Quadsphere" type="MeshInstance3D" parent="End Marker" unique_id=644596461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 4)
 material_overlay = SubResource("StandardMaterial3D_fkh42")
 mesh = SubResource("ArrayMesh_ldjkq")
+
+[node name="End Area" type="Area3D" parent="." unique_id=1939514699]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="End Area" unique_id=2110021265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1)
+shape = SubResource("BoxShape3D_ahf06")
+
+[node name="Hint Label" type="Label3D" parent="." unique_id=336573907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.274545)
+billboard = 2
+modulate = Color(1, 0.798921, 0, 1)
+text = "Press E to Leave"
+font = ExtResource("6_fkh42")
+font_size = 64
+outline_size = 20
+
+[connection signal="body_entered" from="End Area" to="." method="_on_end_area_body_entered"]
+[connection signal="body_exited" from="End Area" to="." method="_on_end_area_body_exited"]

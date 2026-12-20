@@ -4,10 +4,18 @@ extends Node3D
 
 const SHOP_SIZE := 4
 
+var player : Player
+
 var offers: Array[Dictionary] = []
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	
+	player.player_ui.player_healthbar.hide()
+	player.player_ui.meter_progressbar.hide()
+	player.player_ui.level_timer.hide()
+	
 	shop_ui.hide()
 	roll_shop()
 

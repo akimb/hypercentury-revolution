@@ -4,11 +4,16 @@ class_name PlayerUI extends Control
 @onready var meter_progressbar: Control = $"Meter Progressbar"
 @onready var coins: Control = $Coins
 @onready var ammo: Control = $Ammo
+@onready var weapon_wheel: Control = $"Weapon Wheel"
+@onready var level_timer: Control = $"Level Timer"
 @onready var coins_total: Label = $Coins/CoinsTotal
 @onready var spin_combo_label: Label = $SpinComboLabel
 @onready var combo_fire: Panel = $ComboFire
 @onready var spin_combo_bar: ProgressBar = $SpinComboBar
 @onready var spam_label: Label = $SpinComboBar/SpamLabel
+@onready var timer_countdown: Label = $"Level Timer/Timer Countdown"
+
+@onready var checklist: Control = $Checklist
 
 var player : Player
 var tween : Tween
@@ -21,8 +26,9 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 	player_healthbar._initialize_healthbar(player.player_max_health)
 	GameManager.connect("on_coins_changed", set_coin_text)
+	GameManager.update_timer.connect(_display_time_left)
 
-	coins_total.text =str( GameManager.total_money)
+	coins_total.text = str( GameManager.total_money)
 
 	player.spin_combo_changed.connect(on_spin_combo_changed)
 	player.spin_progress_changed.connect(on_spin_progress_changed)
@@ -124,7 +130,6 @@ func show_trick(text: String, money: int) -> void:
 func set_coin_text():
 	coins_total.text =str( GameManager.total_money)
 
-
 func validate_full_meter() -> bool:
 	if meter_progressbar.meter_bar.value >= meter_progressbar.meter_bar.max_value:
 		return true
@@ -187,3 +192,6 @@ func animate_health(added_health_value: float) -> void:
 		player_healthbar.health_bar.value + added_health_value, 
 		0.2)\
 	.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+
+func _display_time_left(time_left : float) -> void:
+	timer_countdown.text = str("%.2f" % time_left)
