@@ -14,8 +14,8 @@ func _ready() -> void:
 	play_button.grab_focus()
 
 func _play_main_game() -> void:
-	if  animation_player.current_animation != "male_character_anims/idle-thumbs-up":
-		animation_player.play("male_character_anims/idle-thumbs-up")
+	if  animation_player.current_animation != "idle-thumbs-up":
+		animation_player.play("idle-thumbs-up")
 		await animation_player.animation_finished
 		SoundBus.jettisoned_set_radium_futuristic.stop()
 		await Transition.play_transition_change_to_scene()

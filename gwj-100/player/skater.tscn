@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://baxwx7bg8qykn"]
 
 [ext_resource type="Script" uid="uid://duqe7q6kpnmie" path="res://player/skater.gd" id="1_qnw3k"]
-[ext_resource type="Script" path="res://player/torso_twist.gd" id="1_twist"]
+[ext_resource type="Script" uid="uid://bqtdgcmef3lu8" path="res://player/torso_twist.gd" id="1_twist"]
 [ext_resource type="PackedScene" uid="uid://ehj51eh6xrsx" path="res://player/skateboard.glb" id="2_5pfag"]
 [ext_resource type="Script" uid="uid://t4gykt6itj1x" path="res://player/camera_rig.gd" id="2_ud3an"]
 [ext_resource type="Script" uid="uid://b4iw2ykwc7yu0" path="res://player/camera_shake.gd" id="3_t1uik"]
@@ -28,8 +28,6 @@ radius = 10.0
 explosion_scene = ExtResource("9_seismic")
 metadata/_custom_type_script = "uid://s3iw5auyhe07"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsljx"]
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yeb21"]
 render_priority = 0
 shader = ExtResource("5_ae65a")
@@ -38,6 +36,8 @@ shader_parameter/size = 0.01999999955296
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ae65a"]
 next_pass = SubResource("ShaderMaterial_yeb21")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsljx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n80ai"]
 emission_enabled = true
@@ -90,10 +90,70 @@ pound_bounce = 5.0
 pound_bounce_per_combo = 1.4
 pound_explosion_data = SubResource("Resource_dchvb")
 
-[node name="character" parent="." unique_id=1716600842 instance=ExtResource("15_kbj0g")]
+[node name="character2" parent="." unique_id=29105212 instance=ExtResource("15_kbj0g")]
 transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0.064118624, 0.0630787, 0.050721765)
 
-[node name="Skeleton3D" parent="character/rig" parent_id_path=PackedInt32Array(1716600842, 58107385) index="0" unique_id=1714104202]
+[node name="male_character_003" parent="character2/rig/Skeleton3D" parent_id_path=PackedInt32Array(29105212, 654341318) index="0" unique_id=59469995]
+material_overlay = SubResource("StandardMaterial3D_ae65a")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character2/rig/Skeleton3D" parent_id_path=PackedInt32Array(29105212, 654341318) index="1" unique_id=1434082734]
+bone_name = "DEF-hand.R"
+bone_idx = 274
+
+[node name="Weapon Holder" type="Marker3D" parent="character2/rig/Skeleton3D/BoneAttachment3D" unique_id=1772559528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+script = ExtResource("7_gtgpj")
+
+[node name="Pistol" parent="character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
+transform = Transform3D(0.9955339, 0, 0.09440514, 0, 1, 0, -0.09440514, 0, 0.9955339, -0.05048573, 0.027402012, -0.053656667)
+bullet = Array[PackedScene]([])
+
+[node name="Shotgun" parent="character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
+visible = false
+
+[node name="RPG" parent="character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
+visible = false
+crosshair_type = ExtResource("12_tdpj1")
+meter_fill_value = 1.0
+
+[node name="Laser Gun" parent="character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1019435613 instance=ExtResource("17_ylms7")]
+visible = false
+
+[node name="Machine Gun" parent="character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1073003495 instance=ExtResource("15_8523m")]
+visible = false
+magazine_size = 300
+rate_of_fire = 10.0
+recoil_knockback = 0.0
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="character2/rig/Skeleton3D" parent_id_path=PackedInt32Array(29105212, 654341318) index="2" unique_id=1703076258]
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0.064118624, 0.0630787, 0.050721765)
+target_node = NodePath("../../../../CameraRig")
+
+[node name="Torso Twist" type="SkeletonModifier3D" parent="character2/rig/Skeleton3D" parent_id_path=PackedInt32Array(29105212, 654341318) index="3" unique_id=1431574182 node_paths=PackedStringArray("holder")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0.064118624, 0.0630787, 0.050721765)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("1_twist")
+holder = NodePath("../BoneAttachment3D/Weapon Holder")
+
+[node name="character" parent="." unique_id=1716600842 instance=ExtResource("15_kbj0g")]
+transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0.064118624, 0.0630787, 0.050721765)
+visible = false
+
+[node name="Skeleton3D" parent="character/rig" parent_id_path=PackedInt32Array(1716600842, 1375760660) index="0" unique_id=654341318]
 bones/10/rotation = Quaternion(-0.0009289369, -0.2756822, 0.96124834, -0.00026641545)
 bones/20/rotation = Quaternion(0.00092893705, -0.27568218, 0.96124834, -0.00026641547)
 bones/22/rotation = Quaternion(0.0009289369, -0.2756822, 0.96124834, 0.00026641545)
@@ -195,7 +255,7 @@ bones/147/rotation = Quaternion(-1.2811876e-07, 0.013076801, -1.949396e-07, 0.99
 bones/148/rotation = Quaternion(-0.12608072, 0.02150689, -0.72256964, 0.6793631)
 bones/148/scale = Vector3(1.0475702, 0.9501267, 1.0047922)
 bones/149/rotation = Quaternion(9.012789e-08, 0.03633111, -2.676715e-07, 0.9993398)
-bones/150/rotation = Quaternion(0.04216494, 0.030338772, 0.013136039, 0.9985635)
+bones/150/rotation = Quaternion(0.04216494, 0.030338772, 0.013136042, 0.9985636)
 bones/150/scale = Vector3(0.9817834, 1.0371307, 0.9821349)
 bones/151/rotation = Quaternion(0.03976318, 0.9979203, 0.046786297, -0.019623023)
 bones/153/rotation = Quaternion(-0.7573729, -0.065481536, 0.051137358, 0.64767534)
@@ -399,7 +459,7 @@ bones/375/scale = Vector3(1.0003726, 1.0003729, 1.0003725)
 bones/376/rotation = Quaternion(0.17994969, 0.30232322, 0.029065823, 0.9356142)
 bones/377/rotation = Quaternion(0.017549487, 0.000856712, 0.22193877, 0.9749023)
 bones/377/scale = Vector3(1.0000006, 1.0000001, 1.0000005)
-bones/379/rotation = Quaternion(-0.14081682, 0.6748601, 0.1724395, 0.7035618)
+bones/379/rotation = Quaternion(-0.14081681, 0.6748601, 0.17243946, 0.7035617)
 bones/379/scale = Vector3(0.9999646, 0.999964, 0.9999644)
 bones/380/scale = Vector3(1.0000359, 1.0000362, 1.0000359)
 bones/381/rotation = Quaternion(-3.0537976e-07, -0.378067, -5.939285e-10, 0.9257783)
@@ -440,58 +500,24 @@ bones/410/position = Vector3(-0.14977245, -0.18252419, 0.6366158)
 bones/410/rotation = Quaternion(-0.3639604, 0.18036433, 0.8399867, 0.35975552)
 bones/410/scale = Vector3(1.0000001, 16.697042, 1)
 bones/411/position = Vector3(0.37011695, 0.011434726, 1.3035876)
-bones/411/rotation = Quaternion(0.60219437, 0.42825282, 0.0007658816, 0.6737663)
+bones/411/rotation = Quaternion(0.6021943, 0.42825282, 0.0007658453, 0.67376626)
 bones/411/scale = Vector3(1.0000001, 24.91913, 1)
 bones/412/position = Vector3(-0.52738273, -0.15292042, 1.5079379)
 bones/412/rotation = Quaternion(0.41883716, -0.42192018, 0.010757684, 0.8040169)
 bones/412/scale = Vector3(1, 19.540693, 1)
 
-[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=1754575473]
+[node name="male_character_003" parent="character/rig/Skeleton3D" index="0" unique_id=59469995]
 material_override = SubResource("StandardMaterial3D_gsljx")
 material_overlay = SubResource("StandardMaterial3D_ae65a")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/rig/Skeleton3D" index="1" unique_id=1434082734]
-bone_name = "DEF-hand.R"
-
-[node name="Weapon Holder" type="Marker3D" parent="character/rig/Skeleton3D/BoneAttachment3D" unique_id=1772559528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
-script = ExtResource("7_gtgpj")
-
-[node name="Pistol" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
-transform = Transform3D(0.9955339, 0, 0.09440514, 0, 1, 0, -0.09440514, 0, 0.9955339, -0.05048573, 0.027402012, -0.053656667)
-bullet = Array[PackedScene]([])
-
-[node name="Shotgun" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
-visible = false
-
-[node name="RPG" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=260367370 instance=ExtResource("11_tgaqg")]
-visible = false
-crosshair_type = ExtResource("12_tdpj1")
-meter_fill_value = 1.0
-
-[node name="Laser Gun" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1019435613 instance=ExtResource("17_ylms7")]
-visible = false
-
-[node name="Machine Gun" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1073003495 instance=ExtResource("15_8523m")]
-visible = false
-magazine_size = 300
-rate_of_fire = 10.0
-recoil_knockback = 0.0
-
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="character/rig/Skeleton3D" index="2" unique_id=1703076258]
-target_node = NodePath("../../../../CameraRig")
-
-[node name="Torso Twist" type="SkeletonModifier3D" parent="character/rig/Skeleton3D" index="3" node_paths=PackedStringArray("holder")]
-script = ExtResource("1_twist")
-holder = NodePath("../BoneAttachment3D/Weapon Holder")
-
-[node name="AnimationPlayer" parent="character" index="135" unique_id=1227890792]
+[node name="AnimationPlayer" parent="character" index="1" unique_id=2005038928]
 libraries/ = ExtResource("5_ylms7")
+autoplay = &"shoot backward"
 
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=981746639]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="Trail3D" type="Trail3D" parent="skateboard" unique_id=785755302]
@@ -586,5 +612,6 @@ bus = &"SFX"
 [connection signal="body_entered" from="Head Hitter" to="." method="_on_head_hitter_body_entered"]
 [connection signal="timeout" from="SpinComboTimer" to="." method="_on_spin_combo_timer_timeout"]
 
+[editable path="character2"]
 [editable path="character"]
 [editable path="skateboard"]

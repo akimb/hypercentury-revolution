@@ -79,11 +79,11 @@ var brake:float = 5.0
 @onready var booster_trail: Trail3D = $skateboard/Trail3D
 @onready var crosshair: TextureRect = $"CameraRig/SpringArm3D/Main Camera/Player UI/Crosshair"
 @onready var main_camera: Camera3D = $"CameraRig/SpringArm3D/Main Camera"
-@onready var weapon_holder: Marker3D = $"character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
+@onready var weapon_holder: Marker3D = $"character2/rig/Skeleton3D/BoneAttachment3D/Weapon Holder"
 
 @onready var health_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Player Healthbar/Health Bar"
 @onready var meter_bar: ProgressBar = $"CameraRig/SpringArm3D/Main Camera/Player UI/Meter Progressbar/Meter Bar"
-@onready var animation_player: AnimationPlayer = $character/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $character2/AnimationPlayer
 
 var vert_air:bool = false
 var vert_dir:Vector3 = Vector3.ZERO

@@ -13,8 +13,6 @@ class_name PlayerUI extends Control
 @onready var spam_label: Label = $SpinComboBar/SpamLabel
 @onready var timer_countdown: Label = $"Level Timer/Timer Countdown"
 
-@onready var checklist: Control = $Checklist
-
 var player : Player
 var tween : Tween
 var combo_tween : Tween
