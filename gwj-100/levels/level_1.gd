@@ -1,8 +1,17 @@
-extends Node3D
+class_name LevelHandler extends Node3D
+
+@export var song_name : String = ""
+@export var gate_body : Node3D
+@onready var timer: Timer = $Timer
 
 func _ready() -> void:
-	SoundBus.lawsons.play()
+	SoundBus.song_name.play()
 
-	# sky ambient goes stale after the menu's sky, so force it to rebuild
 	var env: Environment = $WorldEnvironment.environment
 	env.sky = env.sky.duplicate()
+
+func _activate_win_condition() -> void:
+	pass
+
+func _on_timer_timeout() -> void:
+	_activate_win_condition()
