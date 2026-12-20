@@ -3,62 +3,16 @@
 [ext_resource type="Script" uid="uid://bp1nh24ofgc42" path="res://enemies/base_enemy.gd" id="1_j7qyq"]
 [ext_resource type="PackedScene" uid="uid://cswgdwdhbl032" path="res://enemies/enemy_rpg_bullet.tscn" id="2_7on22"]
 [ext_resource type="PackedScene" uid="uid://cacljbmv34g0j" path="res://assets/enemy_assets/enemy_robot.glb" id="2_bfj6p"]
-[ext_resource type="Material" uid="uid://bk56wao6qt0dc" path="res://enemies/blue_cartoon_shader.tres" id="3_xens1"]
-[ext_resource type="Material" uid="uid://cxkt2s4saypde" path="res://enemies/blue_glow.tres" id="4_a33f8"]
-[ext_resource type="Material" uid="uid://d0slumvytmsd0" path="res://enemies/yellow_cartoon_shader.tres" id="4_jtyv1"]
 [ext_resource type="Script" uid="uid://2t4w0tt7n8ut" path="res://enemies/enemy_hurtbox.gd" id="4_xens1"]
-[ext_resource type="Material" uid="uid://pudpxjjw238o" path="res://enemies/metal_cartoon_shader.tres" id="5_a33f8"]
 [ext_resource type="Animation" uid="uid://djeo4n45ne0ao" path="res://assets/enemy_assets/enemy_robot_animations/running.res" id="8_7on22"]
 [ext_resource type="Script" uid="uid://dmqq6rvd38u2u" path="res://ai/tasks/chase.gd" id="8_315q6"]
 [ext_resource type="Animation" uid="uid://ba6pdiunbk1g3" path="res://assets/enemy_assets/enemy_robot_animations/DEATH.res" id="8_qcwwv"]
-[ext_resource type="Shader" uid="uid://e8eku78wm8dc" path="res://vfx/shaders/cartoon_shader_spatial.gdshader" id="8_uh23o"]
 [ext_resource type="Script" uid="uid://pmse3kq4khxw" path="res://ai/tasks/climb.gd" id="9_j2d0b"]
 [ext_resource type="Script" uid="uid://bhaloya3502l0" path="res://ai/tasks/attack.gd" id="10_fngk5"]
 [ext_resource type="Script" uid="uid://b8by0e3bs3w77" path="res://ai/tasks/hurt.gd" id="12_7on22"]
 [ext_resource type="Script" uid="uid://6u0c5xr0oup" path="res://ai/tasks/stun.gd" id="13_katke"]
 [ext_resource type="Script" uid="uid://dbfa7irrflow6" path="res://ai/tasks/death.gd" id="14_qcwwv"]
 [ext_resource type="AudioStream" uid="uid://ehr444r5awsp" path="res://sounds/sfx/metal_hit.ogg" id="18_r0yif"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8w3p2"]
-shading_mode = 0
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35jd6"]
-render_priority = 1
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0, 0, 0, 1)
-grow = true
-grow_amount = 0.01
-stencil_mode = 3
-stencil_flags = 1
-stencil_compare = 5
-metadata/_stencil_owned = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtyv1"]
-next_pass = SubResource("StandardMaterial3D_35jd6")
-transparency = 1
-albedo_color = Color(1, 1, 1, 0)
-stencil_mode = 1
-stencil_flags = 2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qcwwv"]
-render_priority = 0
-next_pass = SubResource("StandardMaterial3D_jtyv1")
-shader = ExtResource("8_uh23o")
-shader_parameter/albedo = Color(1, 0.67058825, 0, 1)
-shader_parameter/greyscale = 0.0
-shader_parameter/shadow_color = Color(0.12616313, 0.12564868, 0.15520525, 1)
-shader_parameter/shadow_threshold = 0.5
-shader_parameter/edge_softness = 0.01
-shader_parameter/pattern = 1
-shader_parameter/pattern_color = Color(0, 0, 0, 1)
-shader_parameter/pattern_size = 6.0
-shader_parameter/pattern_angle = 45.0
-shader_parameter/pattern_reach = 0.6
-shader_parameter/pattern_strength = 0.9
-shader_parameter/highlight_color = Color(1, 1, 1, 1)
-shader_parameter/highlight_size = 0.02
 
 [sub_resource type="Animation" id="Animation_xens1"]
 resource_name = "shoot"
@@ -925,6 +879,12 @@ custom_aabb = AABB(-0.28, -0.28, -0.28, 0.56, 0.56, 0.56)
 width = 0.28
 width_curve = SubResource("Curve_uh23o")
 color_gradient = SubResource("Gradient_r0yif")
+
+[node name="enemy_robot2_Armature_Skeleton3D#LookAtModifier3D" type="LookAtModifier3D" parent="." unique_id=859503660]
+target_node = NodePath("../../../../Target Tracker")
+bone_name = "torso"
+bone = 13
+forward_axis = 0
 
 [node name="Enemy Collision" type="CollisionShape3D" parent="." unique_id=1517924104]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09399414, 0)
