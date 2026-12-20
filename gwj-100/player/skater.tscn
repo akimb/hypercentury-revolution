@@ -92,10 +92,10 @@ pound_explosion_data = SubResource("Resource_dchvb")
 [node name="character" parent="." unique_id=219212362 instance=ExtResource("15_kbj0g")]
 transform = Transform3D(-3.4969112e-08, 0, -0.8, 0, 0.8, 0, 0.8, 0, -3.4969112e-08, 0.064118624, 0.0630787, 0.050721765)
 
-[node name="male_character_003" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1182319110) index="0" unique_id=1403545427]
+[node name="male_character_003" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1402238636) index="0" unique_id=1027120410]
 material_overlay = SubResource("StandardMaterial3D_ae65a")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1182319110) index="1" unique_id=1434082734]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1402238636) index="1" unique_id=1434082734]
 bone_name = "DEF-hand.R"
 bone_idx = 274
 
@@ -105,7 +105,6 @@ script = ExtResource("7_gtgpj")
 
 [node name="Pistol" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=1448404196 instance=ExtResource("3_ud3an")]
 transform = Transform3D(0.9955339, 0, 0.09440514, 0, 1, 0, -0.09440514, 0, 0.9955339, -0.05048573, 0.027402012, -0.053656667)
-bullet = Array[PackedScene]([])
 
 [node name="Shotgun" parent="character/rig/Skeleton3D/BoneAttachment3D/Weapon Holder" unique_id=425305123 instance=ExtResource("8_tiwp1")]
 visible = false
@@ -124,10 +123,10 @@ magazine_size = 300
 rate_of_fire = 10.0
 recoil_knockback = 0.0
 
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1182319110) index="2" unique_id=1703076258]
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1402238636) index="2" unique_id=1703076258]
 target_node = NodePath("../../../../CameraRig")
 
-[node name="Torso Twist" type="SkeletonModifier3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1182319110) index="3" unique_id=72154838 node_paths=PackedStringArray("holder")]
+[node name="Torso Twist" type="SkeletonModifier3D" parent="character/rig/Skeleton3D" parent_id_path=PackedInt32Array(219212362, 1402238636) index="3" unique_id=72154838 node_paths=PackedStringArray("holder")]
 unique_name_in_owner = false
 process_mode = 0
 process_priority = 0
@@ -150,7 +149,7 @@ holder = NodePath("../BoneAttachment3D/Weapon Holder")
 [node name="skateboard" parent="." unique_id=1439358108 instance=ExtResource("2_5pfag")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="hoverboard" parent="skateboard" index="0" unique_id=1249988906]
+[node name="hoverboard" parent="skateboard" index="0" unique_id=1061008156]
 surface_material_override/1 = SubResource("StandardMaterial3D_n80ai")
 
 [node name="Trail3D" type="Trail3D" parent="skateboard" unique_id=785755302]
