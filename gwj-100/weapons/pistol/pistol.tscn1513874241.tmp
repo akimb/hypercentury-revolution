@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://brfdsaqnwxcr7"]
+
+[ext_resource type="PackedScene" uid="uid://6m5w4276usji" path="res://weapons/weapon_base.tscn" id="1_5icxk"]
+[ext_resource type="Script" uid="uid://bb7odjd8a0ha4" path="res://weapons/pistol/pistol.gd" id="2_fcwqf"]
+[ext_resource type="Texture2D" uid="uid://6havoj6afbiu" path="res://ui/crosshairs/crosshair020.png" id="3_ie44i"]
+[ext_resource type="Resource" uid="uid://b1mlxf0k8c6pl" path="res://weapons/pistol/Pistol.tres" id="3_v4702"]
+[ext_resource type="PackedScene" uid="uid://buc15fvay01iw" path="res://vfx/particles/pistol_muzzle_flash.tscn" id="4_fcwqf"]
+[ext_resource type="PackedScene" uid="uid://dx7tm0512stma" path="res://weapons/pistol/pistol.glb" id="4_ie44i"]
+[ext_resource type="PackedScene" uid="uid://dpe5n4srdhc25" path="res://weapons/pistol/pistol_exploding_bullet.tscn" id="5_hip5h"]
+[ext_resource type="Material" uid="uid://tj3l4hwq0bta" path="res://weapons/weapon_outline.tres" id="5_r7pee"]
+
+[node name="Pistol" unique_id=1448404196 node_paths=PackedStringArray("weapon_mesh", "muzzle_flash") instance=ExtResource("1_5icxk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027401924, -0.13080706)
+script = ExtResource("2_fcwqf")
+weapon_data = ExtResource("3_v4702")
+weapon_mesh = NodePath("pistol2")
+muzzle_flash = [NodePath("Muzzle Flash")]
+weapon_type = 1
+crosshair_type = ExtResource("3_ie44i")
+weapon_range = 20.0
+bullet = Array[PackedScene]([ExtResource("5_hip5h")])
+infinite_ammo = true
+tracer_color = Color(0.5176471, 0.8509804, 1, 1)
+
+[node name="pistol2" parent="." index="1" unique_id=429073958 instance=ExtResource("4_ie44i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05223334, 0)
+
+[node name="pistol_battery" parent="pistol2" index="0" unique_id=1808343875]
+material_overlay = ExtResource("5_r7pee")
+
+[node name="pistol" parent="pistol2" index="1" unique_id=1999580678]
+material_overlay = ExtResource("5_r7pee")
+
+[node name="Muzzle Flash" parent="." index="2" unique_id=1441817659 instance=ExtResource("4_fcwqf")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.10127966, -0.22678448)
+
+[editable path="pistol2"]

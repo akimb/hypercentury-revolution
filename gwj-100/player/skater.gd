@@ -122,6 +122,7 @@ var air_spin_total:float = 0.0
 const SPIN_TRICK_MONEY:int = 25
 const BIG_AIR_TIME:float = 1.0
 const BIG_AIR_MONEY_PER_SEC:int = 20
+const DEATH_SCREEN = preload("uid://vj1lrybcu3")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -479,7 +480,8 @@ func rotate_board_toward(target_up:Vector3, weight:float) -> void:
 
 func calculate_damage(dmg:float) -> void:
 	if dead or dmg <= 0.0:
-		return
+		await Transition.play_transition_change_to_scene()
+		get_tree().change_scene_to_packed(DEATH_SCREEN)
 	if is_spinning_attack:
 		dmg *= SPIN_DMG
 	health_bar.value = max(health_bar.value - dmg, 0.0)
@@ -756,4 +758,4 @@ func get_player_vision_cone_point(
 	var actual_distance := (max_cone_z + max_cone_x) - (min_cone_z + min_cone_x)
 	var random_distance := actual_distance * randf_range(0.0, 1.0)
 	
-	return (min_cone_z + random_distance).normalized()
+	return (min_cone_z + random_distance)

@@ -2,14 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://kytw6pe733fu" path="res://weapons/pistol/pistol_pistol.png" id="1_3hcp7"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hcp7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ly8v6"]
 resource_name = "Material"
 cull_mode = 2
 albedo_texture = ExtResource("1_3hcp7")
 roughness = 0.97636366
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ly8v6"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_rgsbw"]
 _surfaces = [{
 "aabb": AABB(-0.038348794, -0.16755031, -0.29337808, 0.07669759, 0.2426232, 0.45107704),
 "format": 34896613377,
@@ -31,7 +31,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 288,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACwAJAAgACQALAAwADQAKAAkACgANAA4ADQAPAA4ADgAPABAADwARABAADwASABEAEwAUABUAEwAWABQAFwAYABkAGQAYABoAGAAXABsAGwAXABwAHAAXAB0AGgAeABkAHwAeABoAHgAfACAAHgAgACEAIgAjACQAIgAlACMAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMgAzADQAMgA1ADMANgA3ADgANgA5ADcAOgA7ADwAOgA9ADsAPgA/AEAAPgBBAD8AQgA+AEAAQgBDAD4ARABDAEIARABFAEMARgBHAEgARgBJAEcASgBLAEwASgBNAEsATgBNAEoATgBPAE0AUABPAE4AUABRAE8AUABSAFEAUABTAFIAVABVAFYAVABXAFUAWABZAFoAWABbAFkAXABdAF4AXABfAF0AYABfAFwAYABcAGEAYgBjAGQAYgBlAGMAZgBnAGgAZgBoAGkAaABqAGkAaABrAGoAbABtAG4AbABvAG0AcABxAHIAcABzAHEAdAB1AHYAdAB3AHUAeAB5AHoAeAB7AHkAfAB9AH4AfAB/AH0AgACBAIIAgACDAIEAhACFAIYAhgCFAIcAhACIAIUAhgCHAIkAigCIAIQAiQCHAIsAigCMAIgAjQCMAIoAjQCOAIwAiQCLAI8AjwCLAJAAjwCQAJEAkgCTAJQAkwCSAJUAlQCSAJYAkwCVAJcA"),
-"material": SubResource("StandardMaterial3D_3hcp7"),
+"material": SubResource("StandardMaterial3D_ly8v6"),
 "name": "Material",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -39,4 +39,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("rgsAAGq7//9Q9AAA/////1D0AABqu///rgsAAP/////Tw0+DlORgwa4LAAD//2DBKzxPg5TkYMFQ9AAA//9gwSs8T4OU5GTYuybbWGq7s9krPE+DEsdw2a4LAAD//+3XrgsAAGq7zdcrPBVu/6+x1ys8T4Pih0zVKzwVbuKHTNUrPE+D6hBM1Ss8hFLqEEzVKzyEUuKHTNW7JttYarv//1D0AABqu///Q9nbWGq7//+uCwAAarv//0PZ21hqu1bB08NPgxLHF8HTwxVu/69hwdPDT4Pih/+/08NPg5Tknb9Q9AAA//+/v1D0AABquxvA08MVbuKH/7/Tw0+D6hD/v9PDhFLqEP+/08OEUuKH/79D2dtYarv//ys8FW7/r///uybbWGq7///TwxVu/6///9PDFW7/r///KzwVbuKH//8rPBVu/6///9PDFW7ih///KzxPg+oQ/MUAAFWW4of8xSs8T4Pih/zFAABVluoQ/MUrPP//4of8xQAA+ezqEPzFKzz//+oQ/MUAAPns4of8xdPDT4Pih6rp//9VluoQqunTw0+D6hCq6f//VZbih6rp08P//+oQqun///ns4oeq6dPD///ih6rp///57OoQqukAAFWW4of/vwAA+ezqEP+/AAD57OKH/78AAFWW6hD/vwAA+ezih/+/08P//+KH/7////ns4of/vys8///ih/+///9VluKH/78AAFWW4of/v9PDT4Pih/+/KzxPg+KH/7/Tw///6hBU1Ss8///ih1TVKzz//+oQVNXTw///4odU1QAA+ezqEP//08P//+oQ//8rPP//6hD/////+ezqEP//AABVluoQ/////1WW6hD//ys8T4PqEP//08NPg+oQ///Tw4RS6hD//ys8hFLqEP////9VluoQ//////ns4of/////+ezqEP////9VluKH//8rPIRS6hD//9PDhFLih///08OEUuoQ//8rPIRS4of//ys82r+U5P//Kzxk/Nr2//8rPNfoI/v//ys8ZPwSx///KzxPgxLH//8rPE+DlOT//9PDFW7ih/+/KzyEUuKH/78rPBVu4of/v9PDhFLih/+/08NPgxLH/7/Tw0+DlOT/v9PD2r+U5P+/08Nk/BLH/7/Tw2T82vb/v9PD1+gj+/+/KzxPg5Tk/7/Tw9q/lOT/v9PDT4OU5P+/Kzzav5Tk/7/Tw0+DEsf//ys8ZPwSx///KzxPgxLH///Tw2T8Esf//9PDZPza9oDBKzzX6CP7gMErPGT82vaAwdPD1+gj+4DBKzzav5TkJ8bTw9foI/snxtPD2r+U5CfGKzzX6CP7J8bTw2T8Esf/vys8ZPza9v+/Kzxk/BLH/7/Tw2T82vb/vys8T4MSx1TV08NPg+KHVNXTw0+DEsdU1Ss8T4Pih1TVsCb00eoQjOL/f0HiAAD///9/QeLqEP//Ttn00QAAjOKwJvTRAACM4k7Z9NHqEIzisCZaseoQSspO2VqxAABKyrAmWrEAAErK/38NoeoQ/7//fw2hAAD/v07ZWrHqEErK/38NoQAA/7//fw2h6hD/v7Am9NEAAP//Ttn00QAA////f0HiAAD///9/DaEAAP//sCZasQAA//9O2VqxAAD///9//z//f/8//3//P/9//z+O7nARju5wEY7ucBGO7nARHlkZrP5Y76wEWeCsaljZq+hXzau7VgusWVWzqllVs6pZVbOqWVWzqllVs6r/f////3////9/////f///dZD2By2Q8wfihx4EFIAqAB6PGwe1jOMFNYsqBRSAKgAUgCoAFIAqABSAKgB8pf//fKX//3yl//98pf///3//P/9//z//f/8//3//PwFG/+IBRv/iAUb/4gFG/+L+nADG/pwAxv6cAMb+nADG9hX6yvYV+sr2FfrK9hX6ygS19ZUEtfWVBLX1lQS19ZX/f////3////9/////f////3//f/9//3//f/9//3//f/9//3//f/9//3//f/9//3+qqqqqqqqqqqqqqqqqqqqq////f////3////9/////f////3////9/////f////3////9/////f/+//3//v/9//7//f/+//3//f/8//3//P/9//z//f/8//z//f/8//3//P/9//z//f/8//3//P/9//3//f/9//3//f/9//3//f/9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9//3//f/9//3//f/9//3////9/////f////3////9/+u0EEvrtBBL67QQS+u0EEr5ivmK+Yr5ivmK+Yr5ivmL///9/////f////3////9/VNWqKlTVqipU1aoqVNWqKlNjqbH/f/+//3//v6kxrBxTY6mxqTGsHJdES6JLImc7l0RLogAA/38AAP9/SyJnOwAA/38AAP9/8uQMm/LkDJvy5Ayb8uQMm/LkDJvy5Ayb")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ly8v6")
+shadow_mesh = SubResource("ArrayMesh_rgsbw")

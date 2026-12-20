@@ -11,7 +11,7 @@
 [node name="Heavy Enemy" unique_id=1342956148 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_sd2v4")]
 coins_given = 20
 death_meter_value = 5.0
-shooting_delay_time = 10.0
+shooting_delay_time = 6.0
 anim_player = NodePath("enemy_robot_heavy/AnimationPlayer")
 
 [node name="enemy_robot_heavy" parent="." index="0" unique_id=1590095687 instance=ExtResource("2_10jjb")]

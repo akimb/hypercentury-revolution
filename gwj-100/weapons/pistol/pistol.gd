@@ -2,7 +2,8 @@ class_name Pistol extends WeaponBase
 
 var ammo_on_hit := 0
 var exploding_bullets := 0
-const PISTOL_EXPLODING_BULLET = preload("uid://dpe5n4srdhc25")
+const PISTOL_EXPLODING_BULLET = preload("uid://bb7odjd8a0ha4")
+
 
 
 

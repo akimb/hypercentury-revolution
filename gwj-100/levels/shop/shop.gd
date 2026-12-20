@@ -43,7 +43,7 @@ func roll_shop() -> void:
 		for u in GameManager.upgrades + GameManager.perks:
 			if u is Perk and u.for_weapon != w:
 				continue
-			var stacks := w.stacks(u)
+			var stacks : int = w.stacks(u)
 			if stacks >= u.max_stacks:
 				continue
 			var offer := {"item": u, "weapon": w, "weight": 1.0 / (1.0 + 0.5 * log(1.0 + stacks))}
