@@ -27,12 +27,15 @@ extends Node
 #endregion
 
 #region Music
-@onready var lawsons: AudioStreamPlayer = $Music/Lawsons
-@onready var digboy_: AudioStreamPlayer = $"Music/Digboy!"
-@onready var go_go_go: AudioStreamPlayer = $Music/GoGoGo
 @onready var skating_at_the_mall: AudioStreamPlayer = $Music/SkatingAtTheMall
 @onready var jettisoned_set_radium_futuristic: AudioStreamPlayer = $Music/JettisonedSetRadiumFuturistic
 
+@onready var lawsons: AudioStreamPlayer = $Music/Lawsons
+@onready var digboy_: AudioStreamPlayer = $"Music/Digboy!"
+@onready var go_go_go: AudioStreamPlayer = $Music/GoGoGo
+@onready var hit_it_: AudioStreamPlayer = $"Music/HitIt!"
+@onready var robot_gyration: AudioStreamPlayer = $Music/RobotGyration
+@onready var through_the_hyperspace: AudioStreamPlayer = $Music/ThroughTheHyperspace
 #endregion
 
 #region UI SFX

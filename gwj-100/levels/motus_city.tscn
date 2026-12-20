@@ -48,6 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://dqw3xqii4cnvc" path="res://environment/textures/concrete.png" id="44_30rao"]
 [ext_resource type="PackedScene" uid="uid://3n5v81a4gfuy" path="res://environment/fountain.tscn" id="46_op3bj"]
 [ext_resource type="PackedScene" uid="uid://dc5rip301lcwp" path="res://levels/enemy_spawn_handler.tscn" id="48_0uvd6"]
+[ext_resource type="Script" uid="uid://bjqigg231tnk2" path="res://levels/music_player.gd" id="49_x1pxs"]
 
 [sub_resource type="Gradient" id="Gradient_b36vh"]
 colors = PackedColorArray(0.12857676, 0.12253917, 0, 1, 1, 1, 1, 1)
@@ -1461,13 +1462,13 @@ transform = Transform3D(-8.742278e-07, 0, 20, 0, 20, 0, -20, 0, -8.742278e-07, 2
 [node name="hills" parent="Background" unique_id=491185346 instance=ExtResource("29_cp4dc")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 128, -16.087486, 61)
 
-[node name="MountainBack" parent="Background/hills" index="0" unique_id=1429645387]
+[node name="MountainBack" parent="Background/hills" index="0" unique_id=72491831]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
-[node name="MountainBack_001" parent="Background/hills" index="1" unique_id=465931220]
+[node name="MountainBack_001" parent="Background/hills" index="1" unique_id=1419532562]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
-[node name="MountainBack_002" parent="Background/hills" index="2" unique_id=134534549]
+[node name="MountainBack_002" parent="Background/hills" index="2" unique_id=1593356662]
 material_override = SubResource("StandardMaterial3D_xbgw3")
 
 [node name="MountainBack2" type="MeshInstance3D" parent="Background/hills" unique_id=2044769436]
@@ -1546,7 +1547,7 @@ mesh = SubResource("PlaneMesh_1vmvs")
 [node name="Skater" parent="." unique_id=260090058 instance=ExtResource("22_v6w7x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.4843, 4.2576323, -42.99523)
 
-[node name="Skeleton3D" parent="Skater/character/rig" parent_id_path=PackedInt32Array(260090058, 219212362, 206414712) index="0" unique_id=1182319110]
+[node name="Skeleton3D" parent="Skater/character/rig" parent_id_path=PackedInt32Array(260090058, 1716600842, 1110405854) index="0" unique_id=2014644262]
 bones/25/position = Vector3(-1.9431887e-09, 8.865013e-10, 5.3926614e-09)
 bones/25/rotation = Quaternion(-0.27507716, 0.228373, -0.71375716, 0.60226995)
 bones/28/position = Vector3(1.9431887e-09, 8.865013e-10, 5.3926614e-09)
@@ -1890,7 +1891,7 @@ mesh = SubResource("QuadMesh_236am")
 
 [node name="terrain" parent="." unique_id=1049463630 instance=ExtResource("41_30rao")]
 
-[node name="MeshInstance3D_002" parent="terrain" index="0" unique_id=207811307]
+[node name="MeshInstance3D_002" parent="terrain" index="0" unique_id=1627348728]
 surface_material_override/0 = SubResource("StandardMaterial3D_u1asl")
 surface_material_override/1 = SubResource("StandardMaterial3D_xdrg5")
 surface_material_override/2 = SubResource("StandardMaterial3D_7emmw")
@@ -1902,8 +1903,12 @@ shape = SubResource("ConcavePolygonShape3D_30rao")
 
 [node name="EnemySpawnHandler" parent="." unique_id=845696355 instance=ExtResource("48_0uvd6")]
 
+[node name="Music Player" type="Node" parent="." unique_id=616992195]
+script = ExtResource("49_x1pxs")
+
 [editable path="Background/hills"]
 [editable path="Skater"]
+[editable path="Skater/character2"]
 [editable path="Skater/character"]
 [editable path="Skater/skateboard"]
 [editable path="terrain"]

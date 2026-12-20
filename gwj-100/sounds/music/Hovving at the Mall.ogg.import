@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bob66u7yvy85c"
+path="res://.godot/imported/Hovving at the Mall.ogg-7b165b16d8086e058d778151a2825e84.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/music/Hovving at the Mall.ogg"
+dest_files=["res://.godot/imported/Hovving at the Mall.ogg-7b165b16d8086e058d778151a2825e84.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
