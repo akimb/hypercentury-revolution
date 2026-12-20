@@ -8,7 +8,11 @@
 [ext_resource type="Material" uid="uid://dmbammsoijqng" path="res://enemies/green_cartoon_shader.tres" id="5_mrpp6"]
 [ext_resource type="Material" uid="uid://d0slumvytmsd0" path="res://enemies/yellow_cartoon_shader.tres" id="6_mrpp6"]
 
-[node name="Heavy Enemy" unique_id=1342956148 instance=ExtResource("1_sd2v4")]
+[node name="Heavy Enemy" unique_id=1342956148 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_sd2v4")]
+coins_given = 20
+death_meter_value = 5.0
+shooting_delay_time = 10.0
+anim_player = NodePath("enemy_robot_heavy/AnimationPlayer")
 
 [node name="enemy_robot_heavy" parent="." index="0" unique_id=1590095687 instance=ExtResource("2_10jjb")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -1, 0.10896343)

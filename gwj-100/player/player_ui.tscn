@@ -136,16 +136,6 @@ font_size = 64
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2qnd"]
-content_margin_left = 10.0
-content_margin_right = 5.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_s5c30"]
-font = ExtResource("4_l1xbc")
-font_size = 24
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_ggnpw"]
 font = ExtResource("13_g0o1p")
 font_size = 36
@@ -545,67 +535,6 @@ offset_bottom = 74.666664
 grow_horizontal = 2
 text = "time left:"
 label_settings = SubResource("LabelSettings_uqv5h")
-
-[node name="Checklist" type="Control" parent="." unique_id=1810238695]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Label" type="Label" parent="Checklist" unique_id=1994779813]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -152.0
-offset_right = 130.0
-offset_bottom = -120.0
-grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_y2qnd")
-text = "Goals!"
-label_settings = SubResource("LabelSettings_s5c30")
-
-[node name="Label2" type="Label" parent="Checklist" unique_id=300095296]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -122.66666
-offset_right = 164.0
-offset_bottom = -79.33333
-grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_y2qnd")
-text = "• Destroy 100 B.O.T.s"
-label_settings = SubResource("LabelSettings_s5c30")
-
-[node name="Label3" type="Label" parent="Checklist" unique_id=2112197786]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -79.0
-offset_right = 164.0
-offset_bottom = -35.666656
-grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_y2qnd")
-text = "• To Do:"
-label_settings = SubResource("LabelSettings_s5c30")
-
-[node name="Label4" type="Label" parent="Checklist" unique_id=2640157]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -36.0
-offset_right = 164.0
-offset_bottom = 7.3333435
-grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_y2qnd")
-text = "• To Do:"
-label_settings = SubResource("LabelSettings_s5c30")
 
 [node name="TrickLabel" type="Label" parent="." unique_id=47768689]
 visible = false

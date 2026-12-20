@@ -1965,7 +1965,9 @@ _data = {
 &"walk_to_shoot_001": SubResource("Animation_5afj7")
 }
 
-[node name="Regular Enemy" unique_id=1342956148 instance=ExtResource("1_mt1la")]
+[node name="Regular Enemy" unique_id=1342956148 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_mt1la")]
+coins_given = 10
+anim_player = NodePath("enemy_robot/AnimationPlayer")
 
 [node name="enemy_robot" parent="." index="0" unique_id=1387825801 instance=ExtResource("2_j33gu")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.6180419, 0.13076967)
